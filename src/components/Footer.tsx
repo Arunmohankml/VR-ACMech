@@ -76,12 +76,20 @@ export function Footer() {
               </li>
               <li className="flex items-start gap-2.5">
                 <Phone className="mt-1 h-4 w-4 shrink-0 text-slate-400" strokeWidth={1.75} aria-hidden="true" />
-                <a
-                  href={BUSINESS_INFO.phoneHref}
-                  className="font-semibold text-white no-underline hover:underline"
-                >
-                  {BUSINESS_INFO.phoneDisplay}
-                </a>
+                <div className="flex flex-col">
+                  <a
+                    href={BUSINESS_INFO.phoneHref}
+                    className="font-semibold text-white no-underline hover:underline"
+                  >
+                    {BUSINESS_INFO.phoneDisplay}
+                  </a>
+                  <a
+                    href={BUSINESS_INFO.secondaryPhoneHref}
+                    className="mt-0.5 text-slate-300 no-underline hover:text-white hover:underline"
+                  >
+                    {BUSINESS_INFO.secondaryPhoneDisplay}
+                  </a>
+                </div>
               </li>
               <li className="flex items-start gap-2.5">
                 <WhatsAppIcon variant="brand" className="mt-0.5 h-5 w-5 shrink-0" />

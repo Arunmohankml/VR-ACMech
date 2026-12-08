@@ -127,7 +127,7 @@ export default function AboutPage() {
                 <table className="site-table">
                   <thead>
                     <tr>
-                      <th colSpan={2}>Business Details (Editable Placeholders)</th>
+                      <th colSpan={2}>Business Details</th>
                     </tr>
                   </thead>
                   <tbody>

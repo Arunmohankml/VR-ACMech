@@ -30,12 +30,19 @@ export default function ContactPage() {
               <div>
                 <div className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-slate-500">
                   <Phone className="h-4 w-4 text-warm" strokeWidth={1.75} aria-hidden="true" />
-                  <span>Phone Number</span>
+                  <span>Phone Numbers</span>
                 </div>
                 <p className="mt-2 text-xl font-bold text-navy-dark">
                   {BUSINESS_INFO.phoneDisplay}
                 </p>
-                <p className="mt-1 text-sm text-slate-600">Editable phone placeholder</p>
+                <p className="mt-1 text-base font-semibold text-navy-dark">
+                  <a
+                    href={BUSINESS_INFO.secondaryPhoneHref}
+                    className="text-navy-dark no-underline hover:underline"
+                  >
+                    {BUSINESS_INFO.secondaryPhoneDisplay}
+                  </a>
+                </p>
               </div>
               <a href={BUSINESS_INFO.phoneHref} className="site-btn-warm mt-4 w-full">
                 <Phone className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
@@ -145,10 +152,10 @@ export default function ContactPage() {
                     <div className="mt-5 flex h-56 flex-col items-center justify-center rounded border border-dashed border-slate-300 bg-ice-bg p-6 text-center">
                       <MapPin className="h-8 w-8 text-navy-dark" strokeWidth={1.75} aria-hidden="true" />
                       <p className="mt-3 text-lg font-bold text-navy-dark">
-                        {BUSINESS_INFO.name}, {BUSINESS_INFO.city}
+                        {BUSINESS_INFO.name}, Selayur
                       </p>
                       <p className="mt-1 text-sm text-slate-600">
-                        [Google Maps Embed Placeholder · Chennai, Tamil Nadu]
+                        U V Swaminathan Street, Selayur, Chennai - 600 073
                       </p>
                       <a
                         href={BUSINESS_INFO.mapLinkUrl}
@@ -156,7 +163,7 @@ export default function ContactPage() {
                         rel="noopener noreferrer"
                         className="site-btn-outline mt-4"
                       >
-                        <span>Open Chennai in Google Maps</span>
+                        <span>Open in Google Maps</span>
                         <ExternalLink className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
                       </a>
                     </div>
@@ -164,7 +171,7 @@ export default function ContactPage() {
 
                   <div className="mt-6 border-t border-slate-200 pt-4">
                     <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-                      Address Placeholder
+                      Address
                     </p>
                     <p className="mt-1 text-base text-slate-800">
                       {BUSINESS_INFO.addressPlaceholder}

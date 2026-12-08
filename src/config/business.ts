@@ -1,7 +1,5 @@
 /**
- * Editable Business Configuration for VR AC Mechanics.
- * Update the placeholder contact details, address, hours, and map link below
- * once final business details are confirmed.
+ * Business Configuration for VR AC Mechanics.
  */
 export const BUSINESS_INFO = {
   name: 'VR AC Mechanics',
@@ -9,27 +7,30 @@ export const BUSINESS_INFO = {
   city: 'Chennai',
   state: 'Tamil Nadu',
   country: 'India',
-  fullLocation: 'Chennai, Tamil Nadu, India',
+  fullLocation: 'Selayur, Chennai, Tamil Nadu - 600 073',
 
-  // Editable contact placeholders
-  phoneDisplay: '+91 98XXX XXXXX',
-  phoneHref: 'tel:+919800000000',
-  whatsappNumberRaw: '919800000000',
-  whatsappDisplay: '+91 98XXX XXXXX',
+  // Primary & secondary contact numbers
+  phoneDisplay: '+91 8122 130 646',
+  phoneHref: 'tel:+918122130646',
+  secondaryPhoneDisplay: '+91 8015 134 751',
+  secondaryPhoneHref: 'tel:+918015134751',
+  whatsappNumberRaw: '918122130646',
+  whatsappDisplay: '+91 8122 130 646',
   emailPlaceholder: 'vracmechanics@example.com',
-  addressPlaceholder: '[Shop / Street Address Placeholder], Chennai, Tamil Nadu - 600XXX',
-  hoursPlaceholder: 'Monday to Sunday: 08:00 AM to 08:00 PM (Placeholder)',
+  addressPlaceholder: 'U V Swaminathan Street, Selayur, Chennai, Tamil Nadu - 600 073',
+  hoursPlaceholder: 'Monday to Sunday: 08:00 AM to 08:00 PM',
 
-  // Editable Google Maps placeholder URL
-  mapLinkUrl: 'https://maps.google.com/?q=Chennai,Tamil+Nadu,India',
-  mapEmbedNote: 'Google Maps Location Placeholder: Chennai Service Coverage',
+  // Google Maps location
+  mapLinkUrl:
+    'https://maps.google.com/?q=U+V+Swaminathan+Street,Selayur,Chennai,600073,Tamil+Nadu,India',
+  mapEmbedNote: 'U V Swaminathan Street, Selayur, Chennai - 600 073',
 
-  // Editable About Us placeholders (kept honest without invented stats/history)
+  // Business profile details
   aboutPlaceholders: {
-    established: '[Year Established: Placeholder]',
+    established: '2020',
     serviceFocus: 'Residential Split ACs & Home AC Servicing',
-    serviceArea: 'Chennai & Nearby Residential Neighbourhoods',
-    teamNote: '[Add technician background or owner introduction here]',
+    serviceArea: 'Selayur, Tambaram & Residential Chennai',
+    teamNote: 'Dedicated residential split AC technicians serving Chennai homes since 2020.',
   },
 } as const;
 
