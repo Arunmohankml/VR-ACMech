@@ -1,0 +1,352 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { ArrowRight, Check, Phone } from 'lucide-react';
+import { CtaBanner } from '../components/CtaBanner';
+import { HeroPhotoBackdrop } from '../components/HeroPhotoBackdrop';
+import { LocalityCoverage } from '../components/LocalityCoverage';
+import { MarqueeStrip } from '../components/MarqueeStrip';
+import { RevealSection } from '../components/RevealSection';
+import { ServiceCard } from '../components/ServiceCard';
+import { SolidIcon } from '../components/SolidIcon';
+import { VisitPhotoCycle } from '../components/VisitPhotoCycle';
+import { WhatsAppIcon } from '../components/WhatsAppIcon';
+import { BUSINESS_INFO, getWhatsAppUrl } from '../config/business';
+import {
+  AC_SERVICES,
+  HOW_IT_WORKS_STEPS,
+  TRUST_HIGHLIGHTS,
+  WHY_CHOOSE_REASONS,
+} from '../data/services';
+
+export const metadata: Metadata = {
+  title: 'VR AC Mechanics | Home & Split AC Service in Chennai',
+  description:
+    'Reliable residential split AC installation, cleaning, gas refilling, maintenance, and home AC repair services in Chennai by VR AC Mechanics.',
+};
+
+const TRUST_ICON_NAMES = ['home', 'handshake', 'shield', 'check'] as const;
+const WHY_ICON_NAMES = ['wrench', 'handshake', 'clipboard', 'phone'] as const;
+
+const INCLUDED_CHECKS = [
+  'Complete Indoor & Outdoor Check',
+  'Air Filter Cleaning',
+  'Cooling Coil Cleaning',
+  'Condensate Drain Pipe Clearing',
+  'Gas Pressure Check',
+  'Electrical Terminal Inspection',
+  'Airflow & Cooling Test',
+  'Clear Plain-Language Guidance',
+];
+
+export default function HomePage() {
+  const previewServices = AC_SERVICES.slice(0, 6);
+
+  return (
+    <div className="vr-page-enter">
+      {/* HERO SECTION */}
+      <section
+        aria-label="Home AC service hero"
+        className="relative min-h-[440px] overflow-hidden border-b border-slate-800 bg-navy-dark lg:min-h-[500px]"
+      >
+        <HeroPhotoBackdrop />
+        <div className="site-hero-service-overlay" />
+
+        <div className="site-container relative flex min-h-[440px] items-center py-12 lg:min-h-[500px] lg:py-16">
+          <div className="max-w-2xl">
+            <p className="text-sm font-semibold uppercase tracking-wider text-slate-200">
+              Residential Split AC Service · {BUSINESS_INFO.fullLocation}
+            </p>
+
+            <h1 className="mt-3 text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl lg:text-[2.75rem]">
+              Reliable Home &amp; Split AC Service in Chennai
+            </h1>
+
+            <p className="mt-4 text-lg leading-relaxed text-slate-200">
+              Dependable doorstep servicing, cleaning, installation, gas refilling, and repairs for
+              home split ACs, explained clearly for families and older homeowners.
+            </p>
+
+            <div className="mt-7 flex flex-wrap items-center gap-3.5">
+              <a href={BUSINESS_INFO.phoneHref} className="site-btn-warm">
+                <Phone className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+                <span>Call Now: {BUSINESS_INFO.phoneDisplay}</span>
+              </a>
+              <Link href="/services" className="site-btn-white">
+                <span>Our Services</span>
+                <ArrowRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+              </Link>
+            </div>
+
+            <p className="mt-5 text-base text-slate-200">
+              Prefer WhatsApp?{' '}
+              <a
+                href={getWhatsAppUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 font-semibold text-white underline underline-offset-4 hover:text-slate-200"
+              >
+                <WhatsAppIcon variant="brand" className="h-5 w-5" />
+                <span>Send a quick WhatsApp message</span>
+              </a>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* TRUST & HIGHLIGHTS BAR */}
+      <section aria-label="Service highlights" className="border-b border-slate-200 bg-ice-bg">
+        <div className="site-container">
+          <div className="grid divide-y divide-slate-200 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
+            {TRUST_HIGHLIGHTS.map((item, idx) => (
+              <div
+                key={item.title}
+                className="flex items-start gap-3.5 py-5 sm:px-5 lg:first:pl-0 lg:last:pr-0"
+              >
+                <SolidIcon
+                  name={TRUST_ICON_NAMES[idx] ?? 'shield'}
+                  className="mt-0.5 h-6 w-6 shrink-0 text-navy-dark"
+                />
+                <div>
+                  <h2 className="text-base font-bold text-navy-dark">{item.title}</h2>
+                  <p className="mt-0.5 text-sm leading-snug text-slate-600">{item.subtitle}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* MARQUEE STRIP */}
+      <MarqueeStrip />
+
+      {/* ATOZ SECTION 2 PATTERN: Checklist + Service Table + Photo Grid */}
+      <RevealSection>
+        <section aria-label="Home AC service overview" className="site-section bg-white">
+          <div className="site-container">
+            <div className="grid gap-8 lg:grid-cols-12">
+              <div className="lg:col-span-4">
+                <div className="site-panel h-full p-6">
+                  <h2 className="text-lg font-bold text-navy-dark">What We Check &amp; Cover</h2>
+                  <p className="mt-1 text-sm text-slate-600">
+                    Standard residential split AC care steps
+                  </p>
+                  <ul className="mt-5 space-y-3 border-t border-slate-100 pt-4">
+                    {INCLUDED_CHECKS.map((point) => (
+                      <li key={point} className="flex items-start gap-3 text-[15px] text-slate-700">
+                        <Check
+                          className="mt-1 h-4 w-4 shrink-0 text-steel"
+                          strokeWidth={2}
+                          aria-hidden="true"
+                        />
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="mt-6 border-t border-slate-200 pt-4 text-sm font-medium text-navy-dark">
+                    Straightforward home service: no app or online account required.
+                  </div>
+                </div>
+              </div>
+
+              <div className="lg:col-span-4">
+                <h2 className="text-lg font-bold text-navy-dark">Home AC Services in Chennai</h2>
+                <p className="mt-1 text-sm text-slate-600">
+                  Select a service to read details or call directly
+                </p>
+                <div className="mt-4 overflow-hidden rounded border border-slate-200 bg-white">
+                  <table className="site-table">
+                    <thead>
+                      <tr>
+                        <th>Service</th>
+                        <th className="text-right">Details</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {AC_SERVICES.map((svc) => (
+                        <tr key={svc.id}>
+                          <td className="font-medium text-navy-dark">{svc.title}</td>
+                          <td className="text-right">
+                            <Link
+                              href={`/services#${svc.id}`}
+                              className="text-sm font-semibold text-steel no-underline hover:underline"
+                            >
+                              View
+                            </Link>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                <a href={BUSINESS_INFO.phoneHref} className="site-btn-warm mt-5 w-full">
+                  <Phone className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+                  <span>Call to Enquire: {BUSINESS_INFO.phoneDisplay}</span>
+                </a>
+              </div>
+
+              <div className="lg:col-span-4">
+                <h2 className="text-lg font-bold text-navy-dark">Our Home AC Work</h2>
+                <p className="mt-1 text-sm text-slate-600">
+                  Filter washing, cooling coil care &amp; split AC inspection
+                </p>
+                <div className="mt-4 grid grid-cols-2 gap-2.5">
+                  <div className="group relative overflow-hidden rounded border border-slate-200 bg-ice-bg">
+                    <img
+                      src="/images/ref-ac-filter-clean.jpg"
+                      alt="Split AC air filter inspection and cleaning"
+                      className="aspect-[4/3] w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                      loading="lazy"
+                    />
+                    <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-dark/85 to-transparent px-2.5 pb-2 pt-5 text-xs font-semibold text-white">
+                      Filter Care
+                    </span>
+                  </div>
+                  <div className="group relative overflow-hidden rounded border border-slate-200 bg-ice-bg">
+                    <img
+                      src="/images/ref-ac-filter-mesh.png"
+                      alt="Clean turquoise split AC indoor filter mesh"
+                      className="aspect-[4/3] w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                      loading="lazy"
+                    />
+                    <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-dark/85 to-transparent px-2.5 pb-2 pt-5 text-xs font-semibold text-white">
+                      Mesh Wash
+                    </span>
+                  </div>
+                  <div className="group relative overflow-hidden rounded border border-slate-200 bg-ice-bg">
+                    <img
+                      src="/images/ref-ac-technician-smile.png"
+                      alt="Home AC mechanic servicing a residential split AC"
+                      className="aspect-[4/3] w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
+                      loading="lazy"
+                    />
+                    <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-dark/85 to-transparent px-2.5 pb-2 pt-5 text-xs font-semibold text-white">
+                      Home Visit
+                    </span>
+                  </div>
+                  <div className="group relative overflow-hidden rounded border border-slate-200 bg-ice-bg">
+                    <img
+                      src="/images/ref-ac-blower-clean.jpg"
+                      alt="Cleaned split AC blower fan and indoor drain channel"
+                      className="aspect-[4/3] w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                      loading="lazy"
+                    />
+                    <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-dark/85 to-transparent px-2.5 pb-2 pt-5 text-xs font-semibold text-white">
+                      Blower &amp; Drain
+                    </span>
+                  </div>
+                </div>
+                <p className="mt-3 text-sm leading-relaxed text-slate-600">
+                  Clean indoor filters, blowers, and cooling coils help your AC cool steadily while
+                  keeping indoor air fresh for your family.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </RevealSection>
+
+      {/* SERVICES PREVIEW GRID */}
+      <RevealSection>
+        <section aria-labelledby="home-services-heading" className="site-section border-t border-slate-200 bg-ice-bg">
+          <div className="site-container">
+            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+              <div>
+                <h2 id="home-services-heading" className="site-heading">
+                  Major Services We Offer
+                </h2>
+                <p className="site-subheading">
+                  Practical, residential split AC support for Chennai homeowners.
+                </p>
+              </div>
+              <Link href="/services" className="site-btn-primary shrink-0">
+                <span>View All 8 Services</span>
+                <ArrowRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+              </Link>
+            </div>
+
+            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {previewServices.map((service) => (
+                <ServiceCard key={service.id} service={service} variant="preview" />
+              ))}
+            </div>
+          </div>
+        </section>
+      </RevealSection>
+
+      {/* HOW IT WORKS (Blended Editorial Split with AC Photo) */}
+      <RevealSection>
+        <section aria-labelledby="how-heading" className="site-section border-t border-slate-200 bg-white">
+          <div className="site-container">
+            <div className="grid items-center gap-10 lg:grid-cols-12">
+              <div className="lg:col-span-7">
+                <h2 id="how-heading" className="site-heading">
+                  How a Home Visit Works
+                </h2>
+                <p className="site-subheading">
+                  Four straightforward steps from your phone call to a working, cool room.
+                </p>
+
+                <div className="mt-8 grid gap-7 sm:grid-cols-2">
+                  {HOW_IT_WORKS_STEPS.map((item) => (
+                    <div key={item.step} className="border-t-2 border-navy-dark pt-4">
+                      <p className="text-sm font-bold tracking-wide text-steel">
+                        STEP 0{item.step}
+                      </p>
+                      <h3 className="mt-1.5 text-lg font-bold text-navy-dark">{item.title}</h3>
+                      <p className="mt-2 text-base leading-relaxed text-slate-700">{item.text}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="lg:col-span-5">
+                <VisitPhotoCycle />
+              </div>
+            </div>
+          </div>
+        </section>
+      </RevealSection>
+
+      {/* WHY CHOOSE US */}
+      <RevealSection>
+        <section aria-labelledby="why-heading" className="site-section border-t border-slate-200 bg-white pt-4">
+          <div className="site-container">
+            <h2 id="why-heading" className="site-heading">
+              Why Homeowners Choose {BUSINESS_INFO.name}
+            </h2>
+            <p className="site-subheading">
+              Clear communication and careful residential service without unnecessary complexity.
+            </p>
+
+            <div className="mt-8 grid overflow-hidden rounded border border-slate-200 bg-white md:grid-cols-2">
+              {WHY_CHOOSE_REASONS.map((reason, idx) => {
+                const borderClasses = [
+                  'border-b border-slate-200 md:border-r',
+                  'border-b border-slate-200',
+                  'border-b border-slate-200 md:border-b-0 md:border-r',
+                  '',
+                ][idx];
+                return (
+                  <article key={reason.title} className={`vr-surface-hover flex items-start gap-4 p-6 sm:p-7 ${borderClasses}`}>
+                    <SolidIcon
+                      name={WHY_ICON_NAMES[idx] ?? 'shield'}
+                      className="mt-0.5 h-6 w-6 shrink-0 text-navy-dark"
+                    />
+                    <div>
+                      <h3 className="text-lg font-bold text-navy-dark">{reason.title}</h3>
+                      <p className="mt-1.5 text-base leading-relaxed text-slate-700">{reason.text}</p>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      </RevealSection>
+
+      <LocalityCoverage />
+
+      <CtaBanner />
+    </div>
+  );
+}
