@@ -28,7 +28,8 @@ export const metadata: Metadata = {
     'AC gas refilling Chennai',
   ],
   icons: {
-    icon: '/favicon.svg',
+    icon: '/images/vr-logo.png',
+    apple: '/images/vr-logo.png',
   },
 };
 

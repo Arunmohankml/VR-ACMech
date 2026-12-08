@@ -94,7 +94,7 @@ export function Header() {
         </div>
       </div>
 
-      <div className="flex h-16 items-center justify-between border-b border-slate-200 bg-white px-4 lg:hidden">
+      <div className="flex h-14 items-center justify-between border-b border-slate-200 bg-white px-3 lg:hidden">
         <Link href="/" aria-label={`${BUSINESS_INFO.name} Home`} className="no-underline">
           <BrandLogo />
         </Link>
@@ -103,26 +103,18 @@ export function Header() {
           {isAdmin && (
             <Link
               href="/admin"
-              className="vr-pill-sweep inline-flex h-10 items-center gap-1 rounded border border-navy-dark bg-steel-soft px-2.5 text-xs font-bold text-navy-dark no-underline hover:text-white"
+              aria-label="Admin Panel"
+              className="vr-pill-sweep inline-flex h-9 w-9 items-center justify-center rounded border border-navy-dark bg-steel-soft text-navy-dark no-underline hover:text-white"
             >
-              <Lock className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Admin</span>
+              <Lock className="h-4 w-4" aria-hidden="true" />
             </Link>
           )}
-          <a
-            href={BUSINESS_INFO.phoneHref}
-            aria-label={`Call ${BUSINESS_INFO.name}`}
-            className="site-btn-warm !min-h-[40px] !px-3.5 !py-1.5 !text-sm"
-          >
-            <Phone className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
-            <span>Call</span>
-          </a>
           <button
             type="button"
             onClick={toggleMobile}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="vr-pill-sweep inline-flex h-10 w-10 items-center justify-center rounded border border-slate-300 bg-white text-navy-dark [--btn-fill:var(--color-steel-soft)]"
+            className="vr-pill-sweep inline-flex h-9 w-9 items-center justify-center rounded border border-slate-300 bg-white text-navy-dark [--btn-fill:var(--color-steel-soft)]"
           >
             <span className="transition-transform duration-200 ease-out">
               {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}

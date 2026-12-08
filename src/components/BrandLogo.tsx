@@ -5,31 +5,32 @@ interface BrandLogoProps {
 }
 
 /**
- * Clean, mature monogram & wordmark for VR AC Mechanics.
+ * Official VR AC Mechanics logo + wordmark.
  */
 export function BrandLogo({ inverted = false }: BrandLogoProps) {
   return (
-    <span className="inline-flex items-center gap-3">
+    <span className="inline-flex items-center gap-2 lg:gap-3">
       <span
-        className={`flex h-10 w-10 shrink-0 items-center justify-center rounded border text-sm font-extrabold tracking-tight ${
-          inverted
-            ? 'border-slate-500 bg-navy text-white'
-            : 'border-navy-dark bg-navy-dark text-white'
+        className={`inline-flex shrink-0 items-center justify-center overflow-hidden rounded ${
+          inverted ? 'bg-white px-2 py-1' : ''
         }`}
-        aria-hidden="true"
       >
-        VR
+        <img
+          src="/images/vr-logo.png"
+          alt="VR AC Mechanics logo"
+          className="h-7 w-auto object-contain lg:h-10"
+        />
       </span>
       <span className="flex flex-col leading-tight">
         <span
-          className={`text-lg font-bold tracking-tight ${
+          className={`whitespace-nowrap text-[15px] font-bold tracking-tight lg:text-lg ${
             inverted ? 'text-white' : 'text-navy-dark'
           }`}
         >
           {BUSINESS_INFO.name}
         </span>
         <span
-          className={`text-xs font-medium ${
+          className={`whitespace-nowrap text-[11px] font-medium lg:text-xs ${
             inverted ? 'text-slate-300' : 'text-slate-600'
           }`}
         >
