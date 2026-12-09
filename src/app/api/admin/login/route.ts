@@ -5,7 +5,8 @@ import {
   clearLoginFailures,
   createSignedSessionToken,
   recordLoginFailure,
-  verifyAdminCredentials,
+  verifyRoleCredentials,
+  type UserRole,
 } from '../../../../lib/adminAuth';
 
 export async function POST(req: NextRequest) {
@@ -24,7 +25,7 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  let body: { username?: string; password?: string };
+  let body: { username?: string; password?: string; role?: string };
   try {
     body = await req.json();
   } catch {
@@ -33,6 +34,7 @@ export async function POST(req: NextRequest) {
 
   const username = typeof body.username === 'string' ? body.username : '';
   const password = typeof body.password === 'string' ? body.password : '';
+  const role: UserRole = body.role === 'staff' ? 'staff' : 'admin';
 
   if (!username || !password) {
     return NextResponse.json(
@@ -41,17 +43,21 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  if (!verifyAdminCredentials(username, password)) {
+  if (!verifyRoleCredentials(role, username, password)) {
     recordLoginFailure(ip);
     return NextResponse.json(
-      { error: 'Invalid username or password.' },
+      { error: `Invalid ${role} username or password.` },
       { status: 401 }
     );
   }
 
   clearLoginFailures(ip);
-  const token = createSignedSessionToken(username.trim());
-  const res = NextResponse.json({ authenticated: true, username: username.trim() });
+  const token = createSignedSessionToken(username.trim(), role);
+  const res = NextResponse.json({
+    authenticated: true,
+    username: username.trim(),
+    role,
+  });
 
   res.cookies.set(ADMIN_COOKIE_NAME, token, {
     httpOnly: true,

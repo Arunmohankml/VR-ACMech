@@ -8,8 +8,10 @@ import { BUSINESS_INFO, getWhatsAppUrl } from '../config/business';
 import {
   ADMIN_AUTH_EVENT,
   getStoredAdminFlag,
-  setStoredAdminFlag,
+  getStoredRole,
+  setStoredAuthState,
 } from '../lib/adminClientAuth';
+import type { UserRole } from '../lib/adminAuth';
 import { BrandLogo } from './BrandLogo';
 import { WhatsAppIcon } from './WhatsAppIcon';
 
@@ -24,22 +26,24 @@ const NAV_ITEMS = [
 export function Header() {
   const [openedPath, setOpenedPath] = useState<string | null>(null);
   const [isAdmin, setIsAdmin] = useState<boolean>(false);
+  const [userRole, setUserRole] = useState<UserRole | null>(null);
   const pathname = usePathname();
   const mobileOpen = openedPath === pathname;
 
   useEffect(() => {
-    const syncFlag = () => setIsAdmin(getStoredAdminFlag());
+    const syncFlag = () => {
+      setIsAdmin(getStoredAdminFlag());
+      setUserRole(getStoredRole());
+    };
     syncFlag();
 
-    // Verify with server session cookie so stale localStorage flags cannot linger
     fetch('/api/admin/session', { cache: 'no-store' })
-      .then((res) => (res.ok ? res.json() : { authenticated: false }))
-      .then((data: { authenticated?: boolean }) => {
-        const authed = Boolean(data.authenticated);
-        if (authed !== getStoredAdminFlag()) {
-          setStoredAdminFlag(authed);
-        }
+      .then((res) => (res.ok ? res.json() : { authenticated: false, role: null }))
+      .then((data: { authenticated?: boolean; role?: UserRole | null }) => {
+        const authed = Boolean(data.authenticated && data.role);
+        setStoredAuthState(authed, data.role ?? null);
         setIsAdmin(authed);
+        setUserRole(authed ? data.role ?? null : null);
       })
       .catch(() => {
         // Keep current state on transient network failure
@@ -153,7 +157,7 @@ export function Header() {
                   className="site-btn-outline !min-h-[44px] !border-navy-dark !bg-steel-soft !px-3.5 !py-2 !text-[15px]"
                 >
                   <Lock className="h-4 w-4" aria-hidden="true" />
-                  <span>Admin</span>
+                  <span>{userRole === 'staff' ? 'Staff' : 'Admin'}</span>
                 </Link>
               )}
               <a
@@ -230,17 +234,17 @@ export function Header() {
               );
             })}
 
-            {isAdmin && (
-              <Link
-                href="/admin"
-                tabIndex={mobileOpen ? 0 : -1}
-                onClick={() => setOpenedPath(null)}
-                className="vr-surface-hover flex min-h-[48px] items-center gap-2 px-3 py-3 text-base font-bold text-navy-dark no-underline"
-              >
-                <Lock className="h-4 w-4 text-steel" aria-hidden="true" />
-                <span>Admin Panel</span>
-              </Link>
-            )}
+              {isAdmin && (
+                <Link
+                  href="/admin"
+                  tabIndex={mobileOpen ? 0 : -1}
+                  onClick={() => setOpenedPath(null)}
+                  className="vr-surface-hover flex min-h-[48px] items-center gap-2 px-3 py-3 text-base font-bold text-navy-dark no-underline"
+                >
+                  <Lock className="h-4 w-4 text-steel" aria-hidden="true" />
+                  <span>{userRole === 'staff' ? 'Staff Receipt Panel' : 'Admin Panel'}</span>
+                </Link>
+              )}
 
             <div className="mt-4 space-y-3 border-t border-slate-200 pt-5">
               <a

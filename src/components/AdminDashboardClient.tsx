@@ -5,6 +5,7 @@ import {
   ChevronDown,
   Eye,
   EyeOff,
+  FileText,
   Lock,
   LogOut,
   Mail,
@@ -13,10 +14,13 @@ import {
   RefreshCw,
   Search,
   Trash2,
+  Users,
 } from 'lucide-react';
 import { AC_SERVICES } from '../data/services';
-import { setStoredAdminFlag } from '../lib/adminClientAuth';
+import type { UserRole } from '../lib/adminAuth';
+import { setStoredAuthState } from '../lib/adminClientAuth';
 import type { EnquiryRecord, EnquiryStatus } from '../lib/enquiryStore';
+import { ReceiptGeneratorClient } from './ReceiptGeneratorClient';
 import { WhatsAppIcon } from './WhatsAppIcon';
 
 type SortOption = 'newest' | 'oldest' | 'name-asc' | 'status';
@@ -68,6 +72,9 @@ function buildCustomerMailHref(item: EnquiryRecord): string {
 export function AdminDashboardClient() {
   const [checkingSession, setCheckingSession] = useState(true);
   const [authenticated, setAuthenticated] = useState(false);
+  const [role, setRole] = useState<UserRole | null>(null);
+  const [loginRole, setLoginRole] = useState<UserRole>('admin');
+  const [adminTab, setAdminTab] = useState<'enquiries' | 'receipt'>('enquiries');
 
   // Login fields
   const [username, setUsername] = useState('');
@@ -105,7 +112,8 @@ export function AdminDashboardClient() {
       const res = await fetch('/api/enquiries', { cache: 'no-store' });
       if (res.status === 401) {
         setAuthenticated(false);
-        setStoredAdminFlag(false);
+        setRole(null);
+        setStoredAuthState(false, null);
         return;
       }
       if (!res.ok) {
@@ -124,16 +132,19 @@ export function AdminDashboardClient() {
   useEffect(() => {
     fetch('/api/admin/session', { cache: 'no-store' })
       .then((res) => res.json())
-      .then((data: { authenticated?: boolean }) => {
-        const authed = Boolean(data.authenticated);
+      .then((data: { authenticated?: boolean; role?: UserRole | null }) => {
+        const authed = Boolean(data.authenticated && data.role);
+        const sessionRole = authed ? data.role ?? null : null;
         setAuthenticated(authed);
-        setStoredAdminFlag(authed);
-        if (authed) {
+        setRole(sessionRole);
+        setStoredAuthState(authed, sessionRole);
+        if (authed && sessionRole === 'admin') {
           void loadEnquiries();
         }
       })
       .catch(() => {
         setAuthenticated(false);
+        setRole(null);
       })
       .finally(() => setCheckingSession(false));
   }, [loadEnquiries]);
@@ -146,20 +157,27 @@ export function AdminDashboardClient() {
       const res = await fetch('/api/admin/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ username, password }),
+        body: JSON.stringify({ username, password, role: loginRole }),
       });
       const data = (await res.json().catch(() => ({}))) as {
         authenticated?: boolean;
+        role?: UserRole;
         error?: string;
       };
-      if (!res.ok || !data.authenticated) {
+      if (!res.ok || !data.authenticated || !data.role) {
         setLoginError(data.error || 'Invalid credentials.');
         return;
       }
       setAuthenticated(true);
-      setStoredAdminFlag(true);
+      setRole(data.role);
+      setStoredAuthState(true, data.role);
       setPassword('');
-      await loadEnquiries();
+      if (data.role === 'admin') {
+        setAdminTab('enquiries');
+        await loadEnquiries();
+      } else {
+        setAdminTab('receipt');
+      }
     } catch {
       setLoginError('Unable to sign in right now. Please try again.');
     } finally {
@@ -167,13 +185,17 @@ export function AdminDashboardClient() {
     }
   }
 
-  async function handleLogout() {
+  async function handleLogout(targetLoginRole?: UserRole) {
     await fetch('/api/admin/logout', { method: 'POST' }).catch(() => undefined);
     setAuthenticated(false);
-    setStoredAdminFlag(false);
+    setRole(null);
+    setStoredAuthState(false, null);
     setEnquiries([]);
     setUsername('');
     setPassword('');
+    if (targetLoginRole) {
+      setLoginRole(targetLoginRole);
+    }
   }
 
   async function handleStatusChange(id: string, status: EnquiryStatus) {
@@ -331,7 +353,7 @@ export function AdminDashboardClient() {
     );
   }
 
-  if (!authenticated) {
+  if (!authenticated || !role) {
     return (
       <section className="site-section bg-ice-bg">
         <div className="site-container">
@@ -341,14 +363,58 @@ export function AdminDashboardClient() {
                 <Lock className="h-5 w-5" aria-hidden="true" />
               </span>
               <div>
-                <h1 className="text-xl font-bold text-navy-dark">Admin Sign In</h1>
+                <h1 className="text-xl font-bold text-navy-dark">
+                  {loginRole === 'admin' ? 'Admin Sign In' : 'Staff Sign In'}
+                </h1>
                 <p className="text-sm text-slate-600">
-                  Authorized VR AC Technicians staff only
+                  {loginRole === 'admin'
+                    ? 'Full access to Enquiries & Receipt Generator'
+                    : 'Staff access for Receipt Generator only'}
                 </p>
               </div>
             </div>
 
-            <form onSubmit={handleLogin} className="mt-6 space-y-4">
+            {/* Role Switcher Tabs */}
+            <div
+              role="tablist"
+              aria-label="Select login role"
+              className="mt-4 grid grid-cols-2 border-b border-slate-200"
+            >
+              <button
+                type="button"
+                role="tab"
+                aria-selected={loginRole === 'admin'}
+                onClick={() => {
+                  setLoginRole('admin');
+                  setLoginError('');
+                }}
+                className={`border-b-2 py-2.5 text-sm font-bold transition ${
+                  loginRole === 'admin'
+                    ? 'border-navy-dark text-navy-dark'
+                    : 'border-transparent text-slate-500 hover:text-navy-dark'
+                }`}
+              >
+                Admin Login
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={loginRole === 'staff'}
+                onClick={() => {
+                  setLoginRole('staff');
+                  setLoginError('');
+                }}
+                className={`border-b-2 py-2.5 text-sm font-bold transition ${
+                  loginRole === 'staff'
+                    ? 'border-navy-dark text-navy-dark'
+                    : 'border-transparent text-slate-500 hover:text-navy-dark'
+                }`}
+              >
+                Staff Login
+              </button>
+            </div>
+
+            <form onSubmit={handleLogin} className="mt-5 space-y-4">
               {loginError && (
                 <div
                   role="alert"
@@ -373,7 +439,7 @@ export function AdminDashboardClient() {
                   required
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
-                  placeholder="Enter admin username"
+                  placeholder={loginRole === 'admin' ? 'Enter admin username' : 'Enter staff username'}
                   className="site-input"
                 />
               </div>
@@ -414,7 +480,13 @@ export function AdminDashboardClient() {
                 className="site-btn-primary w-full disabled:opacity-60"
               >
                 <Lock className="h-4 w-4" aria-hidden="true" />
-                <span>{loggingIn ? 'Signing in...' : 'Sign In to Admin Panel'}</span>
+                <span>
+                  {loggingIn
+                    ? 'Signing in...'
+                    : loginRole === 'admin'
+                    ? 'Sign In as Admin'
+                    : 'Sign In as Staff'}
+                </span>
               </button>
             </form>
           </div>
@@ -426,47 +498,108 @@ export function AdminDashboardClient() {
   return (
     <section className="site-section bg-ice-bg">
       <div className="site-container space-y-6">
-        {/* Top Admin Control Bar */}
-        <div className="flex flex-col justify-between gap-4 rounded border border-slate-200 bg-white p-5 sm:flex-row sm:items-center sm:p-6">
+        {/* Top Control Bar */}
+        <div className="no-print flex flex-col justify-between gap-4 rounded border border-slate-200 bg-white p-5 sm:flex-row sm:items-center sm:p-6">
           <div>
             <p className="text-xs font-semibold uppercase tracking-wider text-steel">
-              VR AC Technicians Management
+              VR AC Technicians · {role === 'admin' ? 'Admin Portal' : 'Staff Portal'}
             </p>
             <h1 className="mt-0.5 text-2xl font-bold text-navy-dark">
-              Customer Enquiries Dashboard
+              {role === 'staff'
+                ? 'Staff Receipt Generator'
+                : adminTab === 'receipt'
+                ? 'Service Receipt Generator'
+                : 'Customer Enquiries Dashboard'}
             </h1>
           </div>
 
           <div className="flex flex-wrap gap-2.5">
+            {role === 'admin' && adminTab === 'enquiries' && (
+              <>
+                <button
+                  type="button"
+                  onClick={() => setShowAddForm((v) => !v)}
+                  className="site-btn-primary !min-h-[42px] !px-4 !text-sm"
+                >
+                  <Plus className="h-4 w-4" aria-hidden="true" />
+                  <span>Add Enquiry</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => void loadEnquiries()}
+                  className="site-btn-outline !min-h-[42px] !px-4 !text-sm"
+                >
+                  <RefreshCw
+                    className={`h-4 w-4 ${loadingEnquiries ? 'animate-spin' : ''}`}
+                    aria-hidden="true"
+                  />
+                  <span>Refresh</span>
+                </button>
+              </>
+            )}
+
             <button
               type="button"
-              onClick={() => setShowAddForm((v) => !v)}
-              className="site-btn-primary !min-h-[44px] !px-4 !text-sm"
+              onClick={() => void handleLogout(role === 'admin' ? 'staff' : 'admin')}
+              className="site-btn-outline !min-h-[42px] !px-4 !text-sm"
             >
-              <Plus className="h-4 w-4" aria-hidden="true" />
-              <span>Add Enquiry</span>
+              <Users className="h-4 w-4" aria-hidden="true" />
+              <span>{role === 'admin' ? 'Switch to Staff' : 'Switch to Admin'}</span>
             </button>
-            <button
-              type="button"
-              onClick={() => void loadEnquiries()}
-              className="site-btn-outline !min-h-[44px] !px-4 !text-sm"
-            >
-              <RefreshCw
-                className={`h-4 w-4 ${loadingEnquiries ? 'animate-spin' : ''}`}
-                aria-hidden="true"
-              />
-              <span>Refresh</span>
-            </button>
+
             <button
               type="button"
               onClick={() => void handleLogout()}
-              className="site-btn-outline !min-h-[44px] !border-red-300 !px-4 !text-sm !text-red-800 hover:!bg-red-50"
+              className="site-btn-outline !min-h-[42px] !border-red-300 !px-4 !text-sm !text-red-800 hover:!bg-red-50"
             >
               <LogOut className="h-4 w-4" aria-hidden="true" />
               <span>Sign Out</span>
             </button>
           </div>
         </div>
+
+        {/* Admin Workspace Tabs (Admin sees both Enquiries & Receipt Generator; Staff sees only Receipt Generator) */}
+        {role === 'admin' && (
+          <div
+            role="tablist"
+            aria-label="Admin sections"
+            className="no-print flex flex-wrap gap-1 border-b border-slate-300 bg-white px-4 pt-2"
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected={adminTab === 'enquiries'}
+              onClick={() => setAdminTab('enquiries')}
+              className={`vr-pill-sweep inline-flex min-h-[44px] items-center gap-2 border-b-2 px-4 py-2 text-sm font-bold [--btn-fill:var(--color-steel-soft)] ${
+                adminTab === 'enquiries'
+                  ? 'border-navy-dark text-navy-dark'
+                  : 'border-transparent text-slate-600 hover:text-navy-dark'
+              }`}
+            >
+              <Users className="h-4 w-4" aria-hidden="true" />
+              <span>Customer Enquiries ({stats.total})</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={adminTab === 'receipt'}
+              onClick={() => setAdminTab('receipt')}
+              className={`vr-pill-sweep inline-flex min-h-[44px] items-center gap-2 border-b-2 px-4 py-2 text-sm font-bold [--btn-fill:var(--color-steel-soft)] ${
+                adminTab === 'receipt'
+                  ? 'border-navy-dark text-navy-dark'
+                  : 'border-transparent text-slate-600 hover:text-navy-dark'
+              }`}
+            >
+              <FileText className="h-4 w-4" aria-hidden="true" />
+              <span>Receipt Generator</span>
+            </button>
+          </div>
+        )}
+
+        {(role === 'staff' || adminTab === 'receipt') && <ReceiptGeneratorClient />}
+
+        {role === 'admin' && adminTab === 'enquiries' && (
+          <div className="space-y-6">
 
         {/* Summary Stats Strip */}
         <div className="grid grid-cols-2 divide-y divide-slate-200 overflow-hidden rounded border border-slate-200 bg-white sm:grid-cols-4 sm:divide-x sm:divide-y-0">
@@ -824,6 +957,8 @@ export function AdminDashboardClient() {
                 </article>
               );
             })}
+          </div>
+        )}
           </div>
         )}
       </div>

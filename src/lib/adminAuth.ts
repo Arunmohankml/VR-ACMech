@@ -2,25 +2,24 @@ import crypto from 'node:crypto';
 import { cookies } from 'next/headers';
 
 export const ADMIN_COOKIE_NAME = 'vr_admin_session';
+export type UserRole = 'admin' | 'staff';
+
 const SESSION_TTL_MS = 1000 * 60 * 60 * 12; // 12 hours
 
-// Process-scoped fallback secret combined with optional env secret
 const EPHEMERAL_SECRET = crypto.randomBytes(32).toString('hex');
 function getSessionSecret(): string {
-  return process.env.ADMIN_SESSION_SECRET || `vr-ac-mech-${EPHEMERAL_SECRET}`;
-}
-
-function getExpectedUsername(): string {
-  return process.env.ADMIN_USERNAME || 'admin';
-}
-
-function getExpectedPassword(): string {
-  return process.env.ADMIN_PASSWORD || 'VRACMECH2026@';
+  return process.env.ADMIN_SESSION_SECRET || `vr-ac-tech-${EPHEMERAL_SECRET}`;
 }
 
 const PASSWORD_SALT = crypto.randomBytes(16).toString('hex');
-const EXPECTED_PASSWORD_DERIVED = crypto.scryptSync(
-  getExpectedPassword(),
+
+const ADMIN_PASS_DERIVED = crypto.scryptSync(
+  process.env.ADMIN_PASSWORD || 'VRACMECH2026@',
+  PASSWORD_SALT,
+  64
+);
+const STAFF_PASS_DERIVED = crypto.scryptSync(
+  process.env.STAFF_PASSWORD || 'staffVRACMECH2026@',
   PASSWORD_SALT,
   64
 );
@@ -31,14 +30,30 @@ function timingSafeTextEqual(a: string, b: string): boolean {
   return crypto.timingSafeEqual(hashA, hashB);
 }
 
-export function verifyAdminCredentials(username: string, password: string): boolean {
-  const userOk = timingSafeTextEqual(username.trim(), getExpectedUsername());
+export function verifyRoleCredentials(
+  requestedRole: UserRole,
+  username: string,
+  password: string
+): boolean {
+  const cleanUser = username.trim();
   const candidateDerived = crypto.scryptSync(password, PASSWORD_SALT, 64);
-  const passOk = crypto.timingSafeEqual(candidateDerived, EXPECTED_PASSWORD_DERIVED);
-  return userOk && passOk;
+
+  if (requestedRole === 'admin') {
+    const expectedUser = process.env.ADMIN_USERNAME || 'admin';
+    return (
+      timingSafeTextEqual(cleanUser, expectedUser) &&
+      crypto.timingSafeEqual(candidateDerived, ADMIN_PASS_DERIVED)
+    );
+  }
+
+  const expectedStaffUser = process.env.STAFF_USERNAME || 'staff';
+  return (
+    timingSafeTextEqual(cleanUser, expectedStaffUser) &&
+    crypto.timingSafeEqual(candidateDerived, STAFF_PASS_DERIVED)
+  );
 }
 
-// Simple in-memory brute-force protection per client IP
+// In-memory brute-force protection per client IP
 const failedAttempts = new Map<string, { count: number; resetAt: number }>();
 const MAX_ATTEMPTS = 8;
 const WINDOW_MS = 10 * 60 * 1000;
@@ -69,14 +84,16 @@ export function clearLoginFailures(ip: string): void {
   failedAttempts.delete(ip);
 }
 
-interface SessionPayload {
+export interface SessionPayload {
   u: string;
+  role: UserRole;
   exp: number;
 }
 
-export function createSignedSessionToken(username: string): string {
+export function createSignedSessionToken(username: string, role: UserRole): string {
   const payload: SessionPayload = {
     u: username,
+    role,
     exp: Date.now() + SESSION_TTL_MS,
   };
   const encoded = Buffer.from(JSON.stringify(payload), 'utf8').toString('base64url');
@@ -104,7 +121,12 @@ export function verifySignedSessionToken(token: string | undefined): SessionPayl
 
   try {
     const parsed = JSON.parse(Buffer.from(encoded, 'base64url').toString('utf8')) as SessionPayload;
-    if (!parsed.u || typeof parsed.exp !== 'number' || Date.now() > parsed.exp) {
+    if (
+      !parsed.u ||
+      (parsed.role !== 'admin' && parsed.role !== 'staff') ||
+      typeof parsed.exp !== 'number' ||
+      Date.now() > parsed.exp
+    ) {
       return null;
     }
     return parsed;
@@ -113,8 +135,14 @@ export function verifySignedSessionToken(token: string | undefined): SessionPayl
   }
 }
 
-export async function getAuthenticatedAdmin(): Promise<SessionPayload | null> {
+export async function getAuthenticatedSession(): Promise<SessionPayload | null> {
   const store = await cookies();
   const token = store.get(ADMIN_COOKIE_NAME)?.value;
   return verifySignedSessionToken(token);
+}
+
+export async function getAuthenticatedAdmin(): Promise<SessionPayload | null> {
+  const session = await getAuthenticatedSession();
+  if (!session || session.role !== 'admin') return null;
+  return session;
 }
