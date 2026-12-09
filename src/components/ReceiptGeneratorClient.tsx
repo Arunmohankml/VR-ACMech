@@ -186,16 +186,7 @@ export function ReceiptGeneratorClient() {
       ctx.font = '600 13px Inter, Arial, sans-serif';
       ctx.fillText(BUSINESS_INFO.shortTagline, 148, 96);
 
-      ctx.fillStyle = '#334155';
-      ctx.font = '13px Inter, Arial, sans-serif';
-      ctx.fillText(BUSINESS_INFO.addressPlaceholder, 48, 134);
-      ctx.fillText(
-        `Phone: ${BUSINESS_INFO.phoneDisplay} / ${BUSINESS_INFO.secondaryPhoneDisplay}`,
-        48,
-        156
-      );
-
-      // Right-aligned SERVICE RECEIPT badge
+      // Right-aligned SERVICE RECEIPT + number only
       ctx.fillStyle = '#102A43';
       ctx.font = 'bold 22px Inter, Arial, sans-serif';
       ctx.textAlign = 'right';
@@ -203,7 +194,7 @@ export function ReceiptGeneratorClient() {
 
       ctx.fillStyle = '#334155';
       ctx.font = '600 14px Inter, Arial, sans-serif';
-      ctx.fillText(`Receipt No: ${receiptNo}`, width - 48, 104);
+      ctx.fillText(receiptNo, width - 48, 104);
       ctx.fillText(`Date: ${formatDisplayDate(receiptDate)}`, width - 48, 126);
       ctx.fillText(`Payment: ${paymentMode}`, width - 48, 148);
       ctx.textAlign = 'left';
@@ -340,12 +331,6 @@ export function ReceiptGeneratorClient() {
       ctx.fillStyle = '#475569';
       ctx.font = '13px Inter, Arial, sans-serif';
       ctx.fillText((notes.trim() || '').slice(0, 92), 48, footerY + 28);
-
-      ctx.fillStyle = '#102A43';
-      ctx.font = 'bold 13px Inter, Arial, sans-serif';
-      ctx.textAlign = 'right';
-      ctx.fillText('Authorized Signature', width - 48, footerY + 46);
-      ctx.textAlign = 'left';
 
       const dataUrl = canvas.toDataURL('image/png');
       const link = document.createElement('a');
@@ -650,30 +635,24 @@ export function ReceiptGeneratorClient() {
           <div className="p-5 sm:p-8">
             {/* Receipt Header */}
             <div className="flex flex-col justify-between gap-5 border-b border-slate-200 pb-6 sm:flex-row sm:items-start">
-              <div>
-                <div className="flex items-center gap-3">
-                  <img
-                    src="/images/vr-logo.png"
-                    alt="VR AC Technicians logo"
-                    className="h-11 w-auto object-contain"
-                  />
-                  <div>
-                    <h3 className="text-xl font-bold text-navy-dark">{BUSINESS_INFO.name}</h3>
-                    <p className="text-xs font-semibold text-slate-600">
-                      {BUSINESS_INFO.shortTagline}
-                    </p>
-                  </div>
+              <div className="flex items-center gap-3">
+                <img
+                  src="/images/vr-logo.png"
+                  alt="VR AC Technicians logo"
+                  className="h-11 w-auto object-contain"
+                />
+                <div>
+                  <h3 className="text-xl font-bold text-navy-dark">{BUSINESS_INFO.name}</h3>
+                  <p className="text-xs font-semibold text-slate-600">
+                    {BUSINESS_INFO.shortTagline}
+                  </p>
                 </div>
-                <p className="mt-3 text-sm text-slate-700">{BUSINESS_INFO.addressPlaceholder}</p>
-                <p className="mt-1 text-sm font-medium text-slate-700">
-                  Phone: {BUSINESS_INFO.phoneDisplay} / {BUSINESS_INFO.secondaryPhoneDisplay}
-                </p>
               </div>
 
-              <div className="sm:text-right">
+              <div className="shrink-0 sm:text-right">
                 <p className="text-lg font-bold tracking-wide text-navy-dark">SERVICE RECEIPT</p>
-                <p className="mt-1.5 text-sm font-semibold text-slate-700">
-                  Receipt No: <span className="text-navy-dark">{receiptNo}</span>
+                <p className="mt-1 whitespace-nowrap text-sm font-semibold text-navy-dark">
+                  {receiptNo}
                 </p>
                 <p className="mt-0.5 text-sm text-slate-700">
                   Date: {formatDisplayDate(receiptDate)}
@@ -761,10 +740,9 @@ export function ReceiptGeneratorClient() {
               </div>
             </div>
 
-            {/* Footer Note & Signature */}
-            <div className="mt-8 flex flex-col justify-between gap-4 border-t border-slate-200 pt-5 text-sm text-slate-600 sm:flex-row sm:items-end">
-              <p className="max-w-md">{notes}</p>
-              <p className="shrink-0 font-bold text-navy-dark">Authorized Signature</p>
+            {/* Footer Note */}
+            <div className="mt-8 border-t border-slate-200 pt-5 text-sm text-slate-600">
+              <p>{notes}</p>
             </div>
           </div>
         </div>
