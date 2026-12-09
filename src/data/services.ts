@@ -55,7 +55,7 @@ export const AC_SERVICES: AcServiceItem[] = [
     id: 'ac-general-service',
     title: 'AC General Service',
     category: 'Cleaning & Care',
-    shortSummary: 'Routine seasonal servicing to keep your home AC fresh and steady.',
+    shortSummary: 'Routine seasonal servicing to keep your split AC fresh and steady.',
     description:
       'Thorough routine checkup of filters, cooling coils, drain line, and airflow to restore smooth cooling and prevent sudden breakdowns.',
     highlights: [
@@ -119,7 +119,7 @@ export const AC_SERVICES: AcServiceItem[] = [
     id: 'ac-maintenance',
     title: 'AC Maintenance',
     category: 'Maintenance',
-    shortSummary: 'Preventive care to keep your home AC dependable through Chennai summers.',
+    shortSummary: 'Preventive care to keep your split AC dependable through Chennai summers.',
     description:
       'Scheduled preventive checks on electrical connections, thermostat response, coils, and outdoor units to avoid peak-summer trouble.',
     highlights: [
@@ -132,31 +132,31 @@ export const AC_SERVICES: AcServiceItem[] = [
     iconKey: 'maintenance',
   },
   {
-    id: 'home-ac-inspection',
-    title: 'Home AC Inspection',
+    id: 'ac-inspection',
+    title: 'Split AC Inspection',
     category: 'Maintenance',
     shortSummary: 'Complete checkup before summer, shifting, or buying a used AC.',
     description:
-      'Detailed health check of your residential AC unit with plain-language advice on cleaning, servicing, or repairs actually needed.',
+      'Detailed health check of your split AC unit with plain-language advice on cleaning, servicing, or repairs actually needed.',
     highlights: [
       'Full indoor & outdoor unit checkup',
       'Gas pressure & cooling output check',
       'Simple, straightforward recommendation',
     ],
     image: '/images/ref-ac-technician-smile.png',
-    imageAlt: 'Friendly home AC technician inspecting a residential split AC',
+    imageAlt: 'Friendly AC technician inspecting a split AC unit',
     iconKey: 'inspection',
   },
 ];
 
 export const TRUST_HIGHLIGHTS = [
   {
-    title: 'Home AC Specialists',
-    subtitle: 'Focused on residential split ACs and family homes',
+    title: 'Split AC Specialists',
+    subtitle: 'Focused on reliable split AC installation and care',
   },
   {
     title: 'Friendly Service',
-    subtitle: 'Polite mechanics who explain everything clearly',
+    subtitle: 'Polite technicians who explain everything clearly',
   },
   {
     title: 'Honest Guidance',
@@ -164,7 +164,7 @@ export const TRUST_HIGHLIGHTS = [
   },
   {
     title: 'Chennai Local Support',
-    subtitle: 'Dependable doorstep care across Chennai homes',
+    subtitle: 'Dependable doorstep service across Chennai',
   },
 ];
 
@@ -176,8 +176,8 @@ export const HOW_IT_WORKS_STEPS = [
   },
   {
     step: '2',
-    title: 'Home Visit',
-    text: 'Our home AC mechanic visits your residence at a convenient time.',
+    title: 'Technician Visit',
+    text: 'Our AC technician visits your location at a convenient time.',
   },
   {
     step: '3',
@@ -193,12 +193,12 @@ export const HOW_IT_WORKS_STEPS = [
 
 export const WHY_CHOOSE_REASONS = [
   {
-    title: 'Split AC & Home Focus',
-    text: 'We specialize in everyday home and split air conditioners, keeping our work practical, careful, and suited to family residences.',
+    title: 'Split AC Expertise',
+    text: 'We specialize in everyday split air conditioners, keeping our work practical, careful, and reliable.',
   },
   {
-    title: 'Respectful, Senior-Friendly Visits',
-    text: 'No confusing jargon or rushed visits. We speak clearly, work neatly around your furniture, and answer every question patiently.',
+    title: 'Respectful, Clear Visits',
+    text: 'No confusing jargon or rushed visits. We speak clearly, work neatly around your space, and answer every question patiently.',
   },
   {
     title: 'Straightforward Process',
@@ -210,7 +210,7 @@ export const WHY_CHOOSE_REASONS = [
   },
 ];
 
-// Adapted from ServiceTree reference ("Common AC issues") for homeowner clarity
+// Adapted from ServiceTree reference ("Common AC issues")
 export const COMMON_AC_ISSUES = [
   {
     title: 'AC not cooling properly',
@@ -241,12 +241,12 @@ export const COMMON_AC_ISSUES = [
 // Adapted from AtoZ Service World reference ("Frequently Asked Questions")
 export const SERVICE_FAQS = [
   {
-    question: 'Do you service split ACs at home across Chennai?',
+    question: 'Do you service split ACs across Chennai?',
     answer:
-      'Yes. VR AC Mechanics focuses on residential split AC and home AC servicing across Chennai neighbourhoods. Call or message us with your locality to confirm visit timing.',
+      'Yes. VR AC Technicians focuses on split AC servicing, installation, and repairs across Chennai neighbourhoods. Call or message us with your locality to confirm visit timing.',
   },
   {
-    question: 'What happens during a Home AC Inspection?',
+    question: 'What happens during a Split AC Inspection?',
     answer:
       'Our technician checks the indoor unit, filters, cooling coils, drain line, outdoor unit, and cooling performance, then explains clearly whether cleaning, gas top-up, or repair is needed.',
   },
@@ -256,14 +256,14 @@ export const SERVICE_FAQS = [
       'No. You can simply call us directly, send a WhatsApp message, or fill in the short Name and Phone form on our Contact Us page.',
   },
   {
-    question: 'How often should a home split AC get general service or cleaning?',
+    question: 'How often should a split AC get general service or cleaning?',
     answer:
-      'For regular household use in Chennai’s warm climate, cleaning filters periodically and getting a proper AC general service before peak summer helps keep cooling steady and airflow fresh.',
+      'For regular use in Chennai’s warm climate, cleaning filters periodically and getting a proper AC general service before peak summer helps keep cooling steady and airflow fresh.',
   },
   {
     question: 'Will the technician explain the issue before doing repairs?',
     answer:
-      'Yes. We always inspect the AC first and explain the problem and required work clearly to the homeowner before proceeding.',
+      'Yes. We always inspect the AC first and explain the problem and required work clearly before proceeding.',
   },
 ];
 

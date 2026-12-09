@@ -2,7 +2,7 @@ import type { MetadataRoute } from 'next';
 import { BLOG_POSTS } from '../data/blogs';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://vracmechanics.example.com';
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://vractechnicians.example.com';
 
   const staticRoutes: MetadataRoute.Sitemap = ['', '/about', '/services', '/blogs', '/contact'].map(
     (route) => ({

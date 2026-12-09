@@ -71,7 +71,7 @@ export function Header() {
       <div className="hidden border-b border-slate-800 bg-navy-dark text-white lg:block">
         <div className="site-container flex h-10 items-center justify-between text-sm">
           <p className="text-slate-200">
-            Residential Split AC &amp; Home AC Service · {BUSINESS_INFO.fullLocation}
+            Split AC Service · {BUSINESS_INFO.fullLocation}
           </p>
           <div className="flex items-center gap-6">
             <a

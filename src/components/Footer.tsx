@@ -15,8 +15,8 @@ export function Footer() {
           <div>
             <BrandLogo inverted />
             <p className="mt-4 text-[15px] leading-relaxed text-slate-300">
-              Residential air-conditioning servicing and home split AC mechanics serving families
-              and homeowners across {BUSINESS_INFO.city}, {BUSINESS_INFO.state}.
+              Dedicated split AC servicing, installation, and repair technicians serving customers
+              across {BUSINESS_INFO.city}, {BUSINESS_INFO.state}.
             </p>
           </div>
 
@@ -112,7 +112,7 @@ export function Footer() {
 
         <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-slate-700 pt-6 text-sm text-slate-300 sm:flex-row">
           <p>© {CURRENT_YEAR} {BUSINESS_INFO.name}. All rights reserved.</p>
-          <p>Serving Residential Homes in {BUSINESS_INFO.city}, {BUSINESS_INFO.state}</p>
+          <p>Serving {BUSINESS_INFO.city}, {BUSINESS_INFO.state}</p>
         </div>
       </div>
     </footer>

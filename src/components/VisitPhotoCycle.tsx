@@ -5,9 +5,9 @@ import { useEffect, useState } from 'react';
 const VISIT_PHOTOS = [
   {
     src: '/images/ref-ac-technician-smile.png',
-    alt: 'Friendly home AC mechanic arriving for a doorstep split AC checkup',
-    title: 'Polite Home Arrival',
-    caption: 'On-time visit scheduled around your family’s convenience.',
+    alt: 'Friendly AC technician arriving for a split AC checkup',
+    title: 'Polite Arrival',
+    caption: 'On-time visit scheduled around your convenience.',
   },
   {
     src: '/images/ref-ac-indoor-repair.jpg',
@@ -17,9 +17,9 @@ const VISIT_PHOTOS = [
   },
   {
     src: '/images/ref-ac-filter-clean.jpg',
-    alt: 'Split AC air filter cleaning during home servicing',
+    alt: 'Split AC air filter cleaning during servicing',
     title: 'Careful Servicing & Cleaning',
-    caption: 'Neat work around your furniture and walls with zero mess.',
+    caption: 'Neat work around your space with zero mess.',
   },
   {
     src: '/images/ref-ac-filter-mesh.png',

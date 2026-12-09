@@ -52,15 +52,15 @@ function buildCustomerWhatsAppHref(item: EnquiryRecord): string {
     digits = `91${digits}`;
   }
   const msg = encodeURIComponent(
-    `Hello ${item.name}, thank you for contacting VR AC Mechanics regarding ${item.service}. How can we assist you today?`
+    `Hello ${item.name}, thank you for contacting VR AC Technicians regarding ${item.service}. How can we assist you today?`
   );
   return `https://wa.me/${digits}?text=${msg}`;
 }
 
 function buildCustomerMailHref(item: EnquiryRecord): string {
-  const subject = encodeURIComponent(`VR AC Mechanics: ${item.service} Enquiry`);
+  const subject = encodeURIComponent(`VR AC Technicians: ${item.service} Enquiry`);
   const body = encodeURIComponent(
-    `Hello ${item.name},\n\nThank you for reaching out to VR AC Mechanics in Chennai regarding ${item.service}.\n\nRegards,\nVR AC Mechanics`
+    `Hello ${item.name},\n\nThank you for reaching out to VR AC Technicians in Chennai regarding ${item.service}.\n\nRegards,\nVR AC Technicians`
   );
   return `mailto:${item.email}?subject=${subject}&body=${body}`;
 }
@@ -343,7 +343,7 @@ export function AdminDashboardClient() {
               <div>
                 <h1 className="text-xl font-bold text-navy-dark">Admin Sign In</h1>
                 <p className="text-sm text-slate-600">
-                  Authorized VR AC Mechanics staff only
+                  Authorized VR AC Technicians staff only
                 </p>
               </div>
             </div>
@@ -430,7 +430,7 @@ export function AdminDashboardClient() {
         <div className="flex flex-col justify-between gap-4 rounded border border-slate-200 bg-white p-5 sm:flex-row sm:items-center sm:p-6">
           <div>
             <p className="text-xs font-semibold uppercase tracking-wider text-steel">
-              VR AC Mechanics Management
+              VR AC Technicians Management
             </p>
             <h1 className="mt-0.5 text-2xl font-bold text-navy-dark">
               Customer Enquiries Dashboard
@@ -530,7 +530,7 @@ export function AdminDashboardClient() {
                 onChange={(e) => setNewService(e.target.value)}
                 className="site-input"
               >
-                <option value="General Home AC Enquiry">General Home AC Enquiry</option>
+                <option value="General Split AC Enquiry">General Split AC Enquiry</option>
                 {AC_SERVICES.map((svc) => (
                   <option key={svc.id} value={svc.title}>
                     {svc.title}
@@ -775,11 +775,11 @@ export function AdminDashboardClient() {
                           </div>
 
                           <div>
-                            <label
+                              <label
                               htmlFor={`notes-${item.id}`}
                               className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-600"
                             >
-                              Internal Mechanic Notes
+                              Internal Technician Notes
                             </label>
                             <div className="flex gap-2">
                               <input

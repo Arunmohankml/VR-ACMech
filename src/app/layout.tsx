@@ -15,14 +15,14 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: 'VR AC Mechanics | Home & Split AC Service in Chennai',
+  title: 'VR AC Technicians | Split AC Service in Chennai',
   description:
-    'VR AC Mechanics offers reliable residential split AC installation, cleaning, gas refilling, maintenance, and home AC repair services across Chennai, Tamil Nadu.',
+    'VR AC Technicians offers reliable split AC installation, cleaning, gas refilling, maintenance, and AC repair services across Chennai, Tamil Nadu.',
   keywords: [
-    'VR AC Mechanics',
+    'VR AC Technicians',
     'AC service in Chennai',
     'split AC repair Chennai',
-    'home AC mechanic Chennai',
+    'AC technicians Chennai',
     'AC cleaning Chennai',
     'AC installation Chennai',
     'AC gas refilling Chennai',

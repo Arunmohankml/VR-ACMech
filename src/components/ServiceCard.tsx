@@ -13,13 +13,21 @@ interface ServiceCardProps {
 export function ServiceCard({ service, variant = 'full' }: ServiceCardProps) {
   const enquiryUrl = `/contact?service=${encodeURIComponent(service.title)}`;
   const whatsappUrl = getWhatsAppUrl(
-    `Hello VR AC Mechanics, I would like to enquire about ${service.title} in Chennai.`
+    `Hello VR AC Technicians, I would like to enquire about ${service.title} in Chennai.`
   );
 
   if (variant === 'preview') {
     return (
-      <article className="vr-surface-hover flex h-full flex-col justify-between border-b border-slate-200 bg-white py-5 sm:border sm:border-slate-200 sm:p-6">
+      <article className="vr-surface-hover group flex h-full flex-col justify-between border-b border-slate-200 bg-white py-5 sm:border sm:border-slate-200 sm:p-5">
         <div>
+          <div className="mb-4 overflow-hidden rounded border border-slate-200 bg-ice-bg">
+            <img
+              src={service.image}
+              alt={service.imageAlt}
+              className="h-32 w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+              loading="lazy"
+            />
+          </div>
           <div className="flex items-center gap-3">
             <ServiceIcon
               iconKey={service.iconKey}
@@ -27,7 +35,7 @@ export function ServiceCard({ service, variant = 'full' }: ServiceCardProps) {
             />
             <h3 className="text-lg font-bold text-navy-dark">{service.title}</h3>
           </div>
-          <p className="mt-3 text-base leading-relaxed text-slate-700">{service.shortSummary}</p>
+          <p className="mt-2.5 text-base leading-relaxed text-slate-700">{service.shortSummary}</p>
         </div>
 
         <div className="mt-5 flex flex-wrap items-center gap-3 pt-1">

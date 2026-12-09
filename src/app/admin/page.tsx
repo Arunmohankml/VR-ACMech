@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { AdminDashboardClient } from '../../components/AdminDashboardClient';
 
 export const metadata: Metadata = {
-  title: 'Admin Panel | VR AC Mechanics',
+  title: 'Admin Panel | VR AC Technicians',
   robots: {
     index: false,
     follow: false,

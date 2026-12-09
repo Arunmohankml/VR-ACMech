@@ -60,7 +60,7 @@ export async function createEnquiry(input: {
     name: input.name.trim().slice(0, 120),
     phone: input.phone.trim().slice(0, 32),
     email: (input.email || '').trim().slice(0, 160),
-    service: (input.service || 'General Home AC Enquiry').trim().slice(0, 120),
+    service: (input.service || 'General Split AC Enquiry').trim().slice(0, 120),
     locality: (input.locality || '').trim().slice(0, 120),
     message: (input.message || '').trim().slice(0, 1000),
     status: 'New',

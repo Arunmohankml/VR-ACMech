@@ -19,7 +19,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const post = getBlogBySlug(slug);
   if (!post) {
-    return { title: 'Article Not Found | VR AC Mechanics' };
+    return { title: 'Article Not Found | VR AC Technicians' };
   }
   return {
     title: post.seoTitle,
@@ -155,7 +155,7 @@ export default async function BlogDetailPage({
                   className="inline-flex items-center gap-2 text-base font-semibold text-steel no-underline hover:underline"
                 >
                   <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-                  <span>Back to All Home AC Guides</span>
+                  <span>Back to All Split AC Guides</span>
                 </Link>
               </div>
             </div>
@@ -170,7 +170,7 @@ export default async function BlogDetailPage({
                   {post.relatedServiceTitle}
                 </h2>
                 <p className="mt-2 text-base text-slate-700">
-                  Speak directly with {BUSINESS_INFO.name} for friendly home split AC service or
+                  Speak directly with {BUSINESS_INFO.name} for friendly split AC service or
                   inspection.
                 </p>
 
@@ -181,7 +181,7 @@ export default async function BlogDetailPage({
                   </a>
                   <a
                     href={getWhatsAppUrl(
-                      `Hello VR AC Mechanics, I read your guide on "${post.title}" and would like to enquire about ${post.relatedServiceTitle}.`
+                      `Hello VR AC Technicians, I read your guide on "${post.title}" and would like to enquire about ${post.relatedServiceTitle}.`
                     )}
                     target="_blank"
                     rel="noopener noreferrer"

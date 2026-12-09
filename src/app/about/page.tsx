@@ -9,21 +9,21 @@ import { WhatsAppIcon } from '../../components/WhatsAppIcon';
 import { BUSINESS_INFO, getWhatsAppUrl } from '../../config/business';
 
 export const metadata: Metadata = {
-  title: 'About Us | VR AC Mechanics | Residential AC Service in Chennai',
+  title: 'About Us | VR AC Technicians | Split AC Service in Chennai',
   description:
-    'Learn about VR AC Mechanics, a Chennai-based residential air-conditioning service focused on friendly, reliable split AC care for homes and families.',
+    'Learn about VR AC Technicians, a Chennai-based air-conditioning service focused on friendly, reliable split AC care.',
 };
 
 const APPROACH_VALUES = [
   {
     icon: 'home' as const,
-    title: 'Focused on Residential Homes',
-    text: 'We work specifically with home and split air conditioners, tailoring every visit to family apartments and independent residences.',
+    title: 'Split AC Specialists',
+    text: 'We work specifically with split air conditioners, keeping every installation, service, and repair thorough and practical.',
   },
   {
     icon: 'handshake' as const,
-    title: 'Respectful & Senior-Friendly',
-    text: 'We take time to speak clearly, avoid technical jargon, and keep your rooms neat while servicing indoor and outdoor units.',
+    title: 'Respectful & Clear Visits',
+    text: 'We take time to speak clearly, avoid technical jargon, and keep your space neat while servicing indoor and outdoor units.',
   },
   {
     icon: 'clipboard' as const,
@@ -42,7 +42,7 @@ export default function AboutPage() {
     <div className="vr-page-enter">
       <PageHeader
         title={`About ${BUSINESS_INFO.name}`}
-        subtitle="A Chennai-based residential AC service focused on straightforward, dependable home and split AC care."
+        subtitle="A Chennai-based AC service focused on straightforward, dependable split AC care."
         breadcrumbLabel="About Us"
         backgroundImage="/images/ref-ac-indoor-repair.jpg"
       />
@@ -52,29 +52,27 @@ export default function AboutPage() {
           <div className="grid items-start gap-10 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <p className="text-sm font-semibold uppercase tracking-wider text-steel">
-                Residential AC Specialists · {BUSINESS_INFO.city}
+                Split AC Specialists · {BUSINESS_INFO.city}
               </p>
               <h2 className="mt-2 text-2xl font-bold text-navy-dark sm:text-3xl">
-                Straightforward, Dependable AC Care for Chennai Homes
+                Straightforward, Dependable AC Care in Chennai
               </h2>
 
               <p className="mt-4 text-lg leading-relaxed text-slate-700">
-                <strong>{BUSINESS_INFO.name}</strong> is a small, dedicated air-conditioning service
-                company based in <strong>{BUSINESS_INFO.fullLocation}</strong>. We focus on
-                residential split AC servicing, installation, cleaning, maintenance, and repairs for
-                homes and families.
+                <strong>{BUSINESS_INFO.name}</strong> is a dedicated air-conditioning service
+                company based in <strong>{BUSINESS_INFO.fullLocation}</strong>. We focus on split
+                AC servicing, installation, cleaning, maintenance, and repairs across Chennai.
               </p>
 
               <p className="mt-4 text-lg leading-relaxed text-slate-700">
-                Calling a mechanic into your home should be simple and reassuring, especially for
-                families and older homeowners. Our approach is built around arriving respectfully,
-                explaining what your AC needs in everyday words, and working neatly around your
-                living space.
+                Calling a technician should be simple and reassuring. Our approach is built around
+                arriving respectfully, explaining what your AC needs in everyday words, and working
+                neatly around your space.
               </p>
 
               <ul className="mt-6 space-y-3 border-t border-slate-200 pt-5">
                 {[
-                  'Dedicated to residential split ACs and household cooling units',
+                  'Dedicated to split ACs and everyday cooling units',
                   'Easy to reach by direct phone call or WhatsApp, with no app required',
                   'Honest inspection and clear explanation before starting repairs',
                 ].map((point) => (
@@ -110,14 +108,14 @@ export default function AboutPage() {
                 <div className="col-span-7 overflow-hidden rounded border border-slate-200 bg-ice-bg">
                   <img
                     src="/images/ref-ac-technician-smile.png"
-                    alt="Home AC mechanic servicing a residential split AC unit"
+                    alt="AC technician servicing a split AC unit"
                     className="h-56 w-full object-cover object-top"
                   />
                 </div>
                 <div className="col-span-5 overflow-hidden rounded border border-slate-200 bg-ice-bg">
                   <img
                     src="/images/ref-ac-filter-clean.jpg"
-                    alt="Checking and cleaning a home split AC air filter"
+                    alt="Checking and cleaning a split AC air filter"
                     className="h-56 w-full object-cover"
                   />
                 </div>
@@ -163,6 +161,49 @@ export default function AboutPage() {
         </div>
       </section>
 
+      {/* Visual Work Strip */}
+      <RevealSection>
+        <section aria-label="Split AC service gallery" className="border-t border-slate-200 bg-white py-10">
+          <div className="site-container">
+            <div className="grid gap-4 sm:grid-cols-3">
+              <div className="group relative overflow-hidden rounded border border-slate-200 bg-ice-bg">
+                <img
+                  src="/images/ref-ac-service-team.jpg"
+                  alt="Technicians servicing an indoor split AC unit"
+                  className="aspect-[16/10] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                  loading="lazy"
+                />
+                <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-dark/85 to-transparent px-3.5 pb-2.5 pt-6 text-xs font-semibold text-white">
+                  Indoor Unit Servicing
+                </span>
+              </div>
+              <div className="group relative overflow-hidden rounded border border-slate-200 bg-ice-bg">
+                <img
+                  src="/images/ref-ac-outdoor-install.jpg"
+                  alt="Technician installing and testing an outdoor condenser unit"
+                  className="aspect-[16/10] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                  loading="lazy"
+                />
+                <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-dark/85 to-transparent px-3.5 pb-2.5 pt-6 text-xs font-semibold text-white">
+                  Outdoor Unit &amp; Piping
+                </span>
+              </div>
+              <div className="group relative overflow-hidden rounded border border-slate-200 bg-ice-bg">
+                <img
+                  src="/images/ref-ac-coil-clean.png"
+                  alt="Cleaned split AC evaporator cooling coils"
+                  className="aspect-[16/10] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                  loading="lazy"
+                />
+                <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-dark/85 to-transparent px-3.5 pb-2.5 pt-6 text-xs font-semibold text-white">
+                  Clean Cooling Coils
+                </span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </RevealSection>
+
       <RevealSection>
         <section aria-labelledby="approach-heading" className="site-section border-t border-slate-200 bg-ice-bg">
           <div className="site-container">
@@ -170,7 +211,7 @@ export default function AboutPage() {
               Our Approach to Customer Satisfaction
             </h2>
             <p className="site-subheading">
-              Good home AC service comes down to respect, clarity, and reliable workmanship.
+              Good AC service comes down to respect, clarity, and reliable workmanship.
             </p>
 
             <div className="mt-8 grid overflow-hidden rounded border border-slate-200 bg-white md:grid-cols-2">

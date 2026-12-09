@@ -8,9 +8,9 @@ import { WhatsAppIcon } from '../../components/WhatsAppIcon';
 import { BUSINESS_INFO, getWhatsAppUrl } from '../../config/business';
 
 export const metadata: Metadata = {
-  title: 'Contact Us | VR AC Mechanics | Call or WhatsApp for AC Service in Chennai',
+  title: 'Contact Us | VR AC Technicians | Call or WhatsApp for AC Service in Chennai',
   description:
-    'Contact VR AC Mechanics in Chennai by phone, WhatsApp, or callback form for home split AC servicing, cleaning, installation, and repairs.',
+    'Contact VR AC Technicians in Chennai by phone, WhatsApp, or callback form for split AC servicing, cleaning, installation, and repairs.',
 };
 
 export default function ContactPage() {
@@ -102,7 +102,7 @@ export default function ContactPage() {
                 </p>
               </div>
               <p className="mt-3 text-sm text-slate-600">
-                Home visits across Chennai residential areas.
+                On-site visits across Chennai areas.
               </p>
             </div>
           </div>

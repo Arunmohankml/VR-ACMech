@@ -8,15 +8,15 @@ import { BUSINESS_INFO } from '../../config/business';
 import { BLOG_POSTS } from '../../data/blogs';
 
 export const metadata: Metadata = {
-  title: 'AC Care Blogs & Guides | VR AC Mechanics Chennai',
+  title: 'AC Care Blogs & Guides | VR AC Technicians Chennai',
   description:
-    'Helpful guides for Chennai homeowners on split AC servicing, water leak troubleshooting, filter cleaning, and cooling maintenance by VR AC Mechanics.',
+    'Helpful guides for Chennai customers on split AC servicing, water leak troubleshooting, filter cleaning, and cooling maintenance by VR AC Technicians.',
   keywords: [
     'AC service blog Chennai',
     'split AC tips Chennai',
     'AC not cooling Chennai',
     'AC water leaking fix',
-    'VR AC Mechanics Chennai',
+    'VR AC Technicians Chennai',
   ],
 };
 
@@ -26,8 +26,8 @@ export default function BlogsPage() {
   return (
     <div className="vr-page-enter">
       <PageHeader
-        title="Home AC Care Guides & Blogs"
-        subtitle={`Practical, easy-to-read advice from ${BUSINESS_INFO.name} to help Chennai homeowners keep split ACs cooling smoothly.`}
+        title="Split AC Care Guides & Blogs"
+        subtitle={`Practical, easy-to-read advice from ${BUSINESS_INFO.name} to help Chennai customers keep split ACs cooling smoothly.`}
         breadcrumbLabel="Blogs"
         backgroundImage="/images/ref-ac-indoor-repair.jpg"
       />
@@ -87,7 +87,7 @@ export default function BlogsPage() {
           {/* Remaining Articles in Clean Divided Directory */}
           <div>
             <h2 className="text-xl font-bold text-navy-dark sm:text-2xl">
-              More Homeowner Guides
+              More Split AC Guides
             </h2>
             <p className="mt-1 text-base text-slate-600">
               Simple troubleshooting and seasonal care checklists for split ACs in Chennai.

@@ -19,9 +19,9 @@ import {
 } from '../data/services';
 
 export const metadata: Metadata = {
-  title: 'VR AC Mechanics | Home & Split AC Service in Chennai',
+  title: 'VR AC Technicians | Split AC Service in Chennai',
   description:
-    'Reliable residential split AC installation, cleaning, gas refilling, maintenance, and home AC repair services in Chennai by VR AC Mechanics.',
+    'Reliable split AC installation, cleaning, gas refilling, maintenance, and AC repair services in Chennai by VR AC Technicians.',
 };
 
 const TRUST_ICON_NAMES = ['home', 'handshake', 'shield', 'check'] as const;
@@ -45,7 +45,7 @@ export default function HomePage() {
     <div className="vr-page-enter">
       {/* HERO SECTION */}
       <section
-        aria-label="Home AC service hero"
+        aria-label="Split AC service hero"
         className="relative min-h-[440px] overflow-hidden border-b border-slate-800 bg-navy-dark lg:min-h-[500px]"
       >
         <HeroPhotoBackdrop />
@@ -54,16 +54,16 @@ export default function HomePage() {
         <div className="site-container relative flex min-h-[440px] items-center py-12 lg:min-h-[500px] lg:py-16">
           <div className="max-w-2xl">
             <p className="text-sm font-semibold uppercase tracking-wider text-slate-200">
-              Residential Split AC Service · {BUSINESS_INFO.fullLocation}
+              Split AC Service · {BUSINESS_INFO.fullLocation}
             </p>
 
             <h1 className="mt-3 text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl lg:text-[2.75rem]">
-              Reliable Home &amp; Split AC Service in Chennai
+              Reliable AC Service in Chennai
             </h1>
 
             <p className="mt-4 text-lg leading-relaxed text-slate-200">
               Dependable doorstep servicing, cleaning, installation, gas refilling, and repairs for
-              home split ACs, explained clearly for families and older homeowners.
+              split ACs, explained clearly for every customer.
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-3.5">
@@ -121,14 +121,14 @@ export default function HomePage() {
 
       {/* ATOZ SECTION 2 PATTERN: Checklist + Service Table + Photo Grid */}
       <RevealSection>
-        <section aria-label="Home AC service overview" className="site-section bg-white">
+        <section aria-label="Split AC service overview" className="site-section bg-white">
           <div className="site-container">
             <div className="grid gap-8 lg:grid-cols-12">
               <div className="lg:col-span-4">
                 <div className="site-panel h-full p-6">
                   <h2 className="text-lg font-bold text-navy-dark">What We Check &amp; Cover</h2>
                   <p className="mt-1 text-sm text-slate-600">
-                    Standard residential split AC care steps
+                    Standard split AC care steps
                   </p>
                   <ul className="mt-5 space-y-3 border-t border-slate-100 pt-4">
                     {INCLUDED_CHECKS.map((point) => (
@@ -143,13 +143,13 @@ export default function HomePage() {
                     ))}
                   </ul>
                   <div className="mt-6 border-t border-slate-200 pt-4 text-sm font-medium text-navy-dark">
-                    Straightforward home service: no app or online account required.
+                    Straightforward doorstep service: no app or online account required.
                   </div>
                 </div>
               </div>
 
               <div className="lg:col-span-4">
-                <h2 className="text-lg font-bold text-navy-dark">Home AC Services in Chennai</h2>
+                <h2 className="text-lg font-bold text-navy-dark">Split AC Services in Chennai</h2>
                 <p className="mt-1 text-sm text-slate-600">
                   Select a service to read details or call directly
                 </p>
@@ -185,7 +185,7 @@ export default function HomePage() {
               </div>
 
               <div className="lg:col-span-4">
-                <h2 className="text-lg font-bold text-navy-dark">Our Home AC Work</h2>
+                <h2 className="text-lg font-bold text-navy-dark">Our AC Service Work</h2>
                 <p className="mt-1 text-sm text-slate-600">
                   Filter washing, cooling coil care &amp; split AC inspection
                 </p>
@@ -215,12 +215,12 @@ export default function HomePage() {
                   <div className="group relative overflow-hidden rounded border border-slate-200 bg-ice-bg">
                     <img
                       src="/images/ref-ac-technician-smile.png"
-                      alt="Home AC mechanic servicing a residential split AC"
+                      alt="AC technician servicing a split AC"
                       className="aspect-[4/3] w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
                       loading="lazy"
                     />
                     <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-dark/85 to-transparent px-2.5 pb-2 pt-5 text-xs font-semibold text-white">
-                      Home Visit
+                      AC Inspection
                     </span>
                   </div>
                   <div className="group relative overflow-hidden rounded border border-slate-200 bg-ice-bg">
@@ -237,7 +237,7 @@ export default function HomePage() {
                 </div>
                 <p className="mt-3 text-sm leading-relaxed text-slate-600">
                   Clean indoor filters, blowers, and cooling coils help your AC cool steadily while
-                  keeping indoor air fresh for your family.
+                  keeping indoor air fresh.
                 </p>
               </div>
             </div>
@@ -255,7 +255,7 @@ export default function HomePage() {
                   Major Services We Offer
                 </h2>
                 <p className="site-subheading">
-                  Practical, residential split AC support for Chennai homeowners.
+                  Practical split AC support across Chennai.
                 </p>
               </div>
               <Link href="/services" className="site-btn-primary shrink-0">
@@ -280,7 +280,7 @@ export default function HomePage() {
             <div className="grid items-center gap-10 lg:grid-cols-12">
               <div className="lg:col-span-7">
                 <h2 id="how-heading" className="site-heading">
-                  How a Home Visit Works
+                  How a Service Visit Works
                 </h2>
                 <p className="site-subheading">
                   Four straightforward steps from your phone call to a working, cool room.
@@ -312,10 +312,10 @@ export default function HomePage() {
         <section aria-labelledby="why-heading" className="site-section border-t border-slate-200 bg-white pt-4">
           <div className="site-container">
             <h2 id="why-heading" className="site-heading">
-              Why Homeowners Choose {BUSINESS_INFO.name}
+              Why Choose {BUSINESS_INFO.name}
             </h2>
             <p className="site-subheading">
-              Clear communication and careful residential service without unnecessary complexity.
+              Clear communication and careful split AC service without unnecessary complexity.
             </p>
 
             <div className="mt-8 grid overflow-hidden rounded border border-slate-200 bg-white md:grid-cols-2">
