@@ -5,7 +5,7 @@ interface BrandLogoProps {
 }
 
 /**
- * Official VR AC Mechanics logo + wordmark.
+ * Official VR AC Technicians logo + wordmark.
  */
 export function BrandLogo({ inverted = false }: BrandLogoProps) {
   return (
@@ -17,7 +17,7 @@ export function BrandLogo({ inverted = false }: BrandLogoProps) {
       >
         <img
           src="/images/vr-logo.png"
-          alt="VR AC Mechanics logo"
+          alt="VR AC Technicians logo"
           className="h-7 w-auto object-contain lg:h-10"
         />
       </span>

@@ -6,7 +6,7 @@ const MARQUEE_ITEMS = [
   { label: 'Deep Filter & Coil Cleaning', href: '/services#ac-cleaning' },
   { label: 'AC Gas Refilling', href: '/services#ac-gas-refilling' },
   { label: 'AC Repair & Troubleshooting', href: '/services#ac-repair-troubleshooting' },
-  { label: 'Home AC Inspection', href: '/services#home-ac-inspection' },
+  { label: 'Split AC Inspection', href: '/services#ac-inspection' },
   { label: 'Anna Nagar', href: '/contact?area=Anna%20Nagar' },
   { label: 'T. Nagar', href: '/contact?area=T.%20Nagar' },
   { label: 'Adyar & Velachery', href: '/contact?area=Adyar' },
