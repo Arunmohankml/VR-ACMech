@@ -21,11 +21,11 @@ export function CtaBanner({
         src="/images/ref-ac-indoor-repair.jpg"
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-15"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-35"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-navy-dark via-navy-dark/92 to-navy-dark/80"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-navy-dark/88 via-navy-dark/72 to-navy-dark/45"
       />
 
       <div className="site-container relative">

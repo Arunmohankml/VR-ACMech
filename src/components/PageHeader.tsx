@@ -21,11 +21,11 @@ export function PageHeader({
         src={backgroundImage}
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-20"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-45"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-navy-dark via-navy-dark/92 to-navy-dark/75"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-navy-dark/88 via-navy-dark/70 to-navy-dark/40"
       />
 
       <div className="site-container relative">
