@@ -10,7 +10,7 @@ interface CtaBannerProps {
 
 export function CtaBanner({
   heading = 'Need Reliable AC Service in Chennai?',
-  description = 'Call VR AC Technicians directly or send a WhatsApp enquiry for split AC servicing, cleaning, installation, or repairs.',
+  description = 'Call VR AC Technicians directly or send a WhatsApp enquiry for AC servicing, cleaning, installation, or repairs.',
 }: CtaBannerProps) {
   return (
     <section

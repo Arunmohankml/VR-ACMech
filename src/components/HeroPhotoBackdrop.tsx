@@ -5,15 +5,15 @@ import { useEffect, useState } from 'react';
 const HERO_SLIDES = [
   {
     src: '/images/ref-ac-hero.jpg',
-    alt: 'Technician checking a wall-mounted split AC unit in Chennai',
+    alt: 'Technician checking a wall-mounted AC unit in Chennai',
   },
   {
     src: '/images/ref-ac-indoor-repair.jpg',
-    alt: 'Technician inspecting indoor split AC cooling fins',
+    alt: 'Technician inspecting indoor AC cooling fins',
   },
   {
     src: '/images/ref-ac-filter-clean.jpg',
-    alt: 'Technician cleaning split AC air filters',
+    alt: 'Technician cleaning AC air filters',
   },
 ];
 

@@ -11,7 +11,7 @@ interface ServiceIconProps {
 export function ServiceIcon({ iconKey, className = 'h-6 w-6' }: ServiceIconProps) {
   switch (iconKey) {
     case 'install':
-      // Solid Split AC wall unit with cool airflow
+      // Solid AC wall unit with cool airflow
       return (
         <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
           <path d="M4 4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2H4zm2 7.5a.75.75 0 0 1 .75-.75h10.5a.75.75 0 0 1 0 1.5H6.75a.75.75 0 0 1-.75-.75zM18.25 7a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5zM7.5 17a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0v-2a1 1 0 0 1 1-1zm4.5 0a1 1 0 0 1 1 1v2.5a1 1 0 1 1-2 0V18a1 1 0 0 1 1-1zm4.5 0a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0v-2a1 1 0 0 1 1-1z" />

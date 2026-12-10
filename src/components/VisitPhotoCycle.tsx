@@ -5,25 +5,25 @@ import { useEffect, useState } from 'react';
 const VISIT_PHOTOS = [
   {
     src: '/images/ref-ac-technician-smile.png',
-    alt: 'Friendly AC technician arriving for a split AC checkup',
+    alt: 'Friendly AC technician arriving for an AC checkup',
     title: 'Polite Arrival',
     caption: 'On-time visit scheduled around your convenience.',
   },
   {
     src: '/images/ref-ac-indoor-repair.jpg',
-    alt: 'Technician inspecting an indoor split AC cooling unit',
+    alt: 'Technician inspecting an indoor AC cooling unit',
     title: 'Thorough Unit Inspection',
     caption: 'Clear diagnosis explained in plain words before work starts.',
   },
   {
     src: '/images/ref-ac-filter-clean.jpg',
-    alt: 'Split AC air filter cleaning during servicing',
+    alt: 'AC air filter cleaning during servicing',
     title: 'Careful Servicing & Cleaning',
     caption: 'Neat work around your space with zero mess.',
   },
   {
     src: '/images/ref-ac-filter-mesh.png',
-    alt: 'Cleaned split AC air filter mesh tested for fresh airflow',
+    alt: 'Cleaned AC air filter mesh tested for fresh airflow',
     title: 'Cooling & Airflow Check',
     caption: 'Tested for steady cooling and clean airflow before we leave.',
   },

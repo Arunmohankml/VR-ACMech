@@ -48,7 +48,7 @@ export function ContactFormClient() {
           name: cleanName,
           phone: phone.trim(),
           email: email.trim(),
-          service: selectedService || 'General Split AC Enquiry',
+          service: selectedService || 'General AC Enquiry',
           locality: initialArea,
           message: message.trim(),
         }),
@@ -212,7 +212,7 @@ export function ContactFormClient() {
                 onChange={(e) => setSelectedService(e.target.value)}
                 className="site-input"
               >
-                <option value="">General Split AC Enquiry</option>
+                <option value="">General AC Enquiry</option>
                 {AC_SERVICES.map((svc) => (
                   <option key={svc.id} value={svc.title}>
                     {svc.title}

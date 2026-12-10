@@ -10,7 +10,7 @@ import { BUSINESS_INFO, getWhatsAppUrl } from '../../config/business';
 export const metadata: Metadata = {
   title: 'Contact Us | VR AC Technicians | Call or WhatsApp for AC Service in Chennai',
   description:
-    'Contact VR AC Technicians in Chennai by phone, WhatsApp, or callback form for split AC servicing, cleaning, installation, and repairs.',
+    'Contact VR AC Technicians in Chennai by phone, WhatsApp, or callback form for AC servicing, cleaning, installation, and repairs.',
 };
 
 export default function ContactPage() {
@@ -129,7 +129,7 @@ export default function ContactPage() {
                 <div className="relative h-36 overflow-hidden border-b border-slate-200 bg-navy-dark">
                   <img
                     src="/images/ref-ac-filter-mesh.png"
-                    alt="Clean split AC filter unit serviced in Chennai"
+                    alt="Clean AC filter unit serviced in Chennai"
                     className="h-full w-full object-cover opacity-55"
                     loading="lazy"
                   />

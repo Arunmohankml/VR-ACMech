@@ -9,7 +9,7 @@ export function LocalityCoverage() {
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
             <h2 id="locality-heading" className="site-heading">
-              Split AC Service Across Chennai
+              AC Service Across Chennai
             </h2>
             <p className="site-subheading">
               Serving customers across Chennai neighbourhoods. Select your locality to send a quick

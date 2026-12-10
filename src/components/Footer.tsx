@@ -15,7 +15,7 @@ export function Footer() {
           <div>
             <BrandLogo inverted />
             <p className="mt-4 text-[15px] leading-relaxed text-slate-300">
-              Dedicated split AC servicing, installation, and repair technicians serving customers
+              Dedicated AC servicing, installation, and repair technicians serving customers
               across {BUSINESS_INFO.city}, {BUSINESS_INFO.state}.
             </p>
           </div>

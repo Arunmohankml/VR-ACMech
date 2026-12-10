@@ -19,9 +19,9 @@ import {
 } from '../data/services';
 
 export const metadata: Metadata = {
-  title: 'VR AC Technicians | Split AC Service in Chennai',
+  title: 'VR AC Technicians | AC Service in Chennai',
   description:
-    'Reliable split AC installation, cleaning, gas refilling, maintenance, and AC repair services in Chennai by VR AC Technicians.',
+    'Reliable AC installation, cleaning, gas refilling, maintenance, and AC repair services in Chennai by VR AC Technicians.',
 };
 
 const TRUST_ICON_NAMES = ['home', 'handshake', 'shield', 'check'] as const;
@@ -45,7 +45,7 @@ export default function HomePage() {
     <div className="vr-page-enter">
       {/* HERO SECTION */}
       <section
-        aria-label="Split AC service hero"
+        aria-label="AC service hero"
         className="relative min-h-[440px] overflow-hidden border-b border-slate-800 bg-navy-dark lg:min-h-[500px]"
       >
         <HeroPhotoBackdrop />
@@ -54,7 +54,7 @@ export default function HomePage() {
         <div className="site-container relative flex min-h-[440px] items-center py-12 lg:min-h-[500px] lg:py-16">
           <div className="max-w-2xl">
             <p className="text-sm font-semibold uppercase tracking-wider text-slate-200">
-              Split AC Service · {BUSINESS_INFO.fullLocation}
+              AC Service · {BUSINESS_INFO.fullLocation}
             </p>
 
             <h1 className="mt-3 text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl lg:text-[2.75rem]">
@@ -63,7 +63,7 @@ export default function HomePage() {
 
             <p className="mt-4 text-lg leading-relaxed text-slate-200">
               Dependable doorstep servicing, cleaning, installation, gas refilling, and repairs for
-              split ACs, explained clearly for every customer.
+              ACs, explained clearly for every customer.
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-3.5">
@@ -121,14 +121,14 @@ export default function HomePage() {
 
       {/* ATOZ SECTION 2 PATTERN: Checklist + Service Table + Photo Grid */}
       <RevealSection>
-        <section aria-label="Split AC service overview" className="site-section bg-white">
+        <section aria-label="AC service overview" className="site-section bg-white">
           <div className="site-container">
             <div className="grid gap-8 lg:grid-cols-12">
               <div className="lg:col-span-4">
                 <div className="site-panel h-full p-6">
                   <h2 className="text-lg font-bold text-navy-dark">What We Check &amp; Cover</h2>
                   <p className="mt-1 text-sm text-slate-600">
-                    Standard split AC care steps
+                    Standard AC care steps
                   </p>
                   <ul className="mt-5 space-y-3 border-t border-slate-100 pt-4">
                     {INCLUDED_CHECKS.map((point) => (
@@ -149,7 +149,7 @@ export default function HomePage() {
               </div>
 
               <div className="lg:col-span-4">
-                <h2 className="text-lg font-bold text-navy-dark">Split AC Services in Chennai</h2>
+                <h2 className="text-lg font-bold text-navy-dark">AC Services in Chennai</h2>
                 <p className="mt-1 text-sm text-slate-600">
                   Select a service to read details or call directly
                 </p>
@@ -187,13 +187,13 @@ export default function HomePage() {
               <div className="lg:col-span-4">
                 <h2 className="text-lg font-bold text-navy-dark">Our AC Service Work</h2>
                 <p className="mt-1 text-sm text-slate-600">
-                  Filter washing, cooling coil care &amp; split AC inspection
+                  Filter washing, cooling coil care &amp; AC inspection
                 </p>
                 <div className="mt-4 grid grid-cols-2 gap-2.5">
                   <div className="group relative overflow-hidden rounded border border-slate-200 bg-ice-bg">
                     <img
                       src="/images/ref-ac-filter-clean.jpg"
-                      alt="Split AC air filter inspection and cleaning"
+                      alt="AC air filter inspection and cleaning"
                       className="aspect-[4/3] w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                       loading="lazy"
                     />
@@ -204,7 +204,7 @@ export default function HomePage() {
                   <div className="group relative overflow-hidden rounded border border-slate-200 bg-ice-bg">
                     <img
                       src="/images/ref-ac-filter-mesh.png"
-                      alt="Clean turquoise split AC indoor filter mesh"
+                      alt="Clean turquoise AC indoor filter mesh"
                       className="aspect-[4/3] w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                       loading="lazy"
                     />
@@ -215,7 +215,7 @@ export default function HomePage() {
                   <div className="group relative overflow-hidden rounded border border-slate-200 bg-ice-bg">
                     <img
                       src="/images/ref-ac-technician-smile.png"
-                      alt="AC technician servicing a split AC"
+                      alt="AC technician servicing an AC"
                       className="aspect-[4/3] w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
                       loading="lazy"
                     />
@@ -226,7 +226,7 @@ export default function HomePage() {
                   <div className="group relative overflow-hidden rounded border border-slate-200 bg-ice-bg">
                     <img
                       src="/images/ref-ac-blower-clean.jpg"
-                      alt="Cleaned split AC blower fan and indoor drain channel"
+                      alt="Cleaned AC blower fan and indoor drain channel"
                       className="aspect-[4/3] w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                       loading="lazy"
                     />
@@ -255,7 +255,7 @@ export default function HomePage() {
                   Major Services We Offer
                 </h2>
                 <p className="site-subheading">
-                  Practical split AC support across Chennai.
+                  Practical AC support across Chennai.
                 </p>
               </div>
               <Link href="/services" className="site-btn-primary shrink-0">
@@ -315,7 +315,7 @@ export default function HomePage() {
               Why Choose {BUSINESS_INFO.name}
             </h2>
             <p className="site-subheading">
-              Clear communication and careful split AC service without unnecessary complexity.
+              Clear communication and careful AC service without unnecessary complexity.
             </p>
 
             <div className="mt-8 grid overflow-hidden rounded border border-slate-200 bg-white md:grid-cols-2">

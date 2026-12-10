@@ -21,18 +21,18 @@ export interface AcServiceItem {
 export const AC_SERVICES: AcServiceItem[] = [
   {
     id: 'split-ac-installation',
-    title: 'Split AC Installation',
+    title: 'AC Installation',
     category: 'Installation',
-    shortSummary: 'Safe, level indoor & outdoor unit mounting for new or shifted split ACs.',
+    shortSummary: 'Safe, level indoor & outdoor unit mounting for new or shifted ACs.',
     description:
-      'Proper mounting, copper piping connection, drain pipe setup, and cooling check so your split AC runs quietly and efficiently at home.',
+      'Proper mounting, copper piping connection, drain pipe setup, and cooling check so your AC runs quietly and efficiently at home.',
     highlights: [
       'Secure wall-bracket mounting & alignment',
       'Indoor-to-outdoor piping & wiring check',
       'Cooling & water-drainage test after setup',
     ],
     image: '/images/ref-ac-outdoor-install.jpg',
-    imageAlt: 'Technician mounting and connecting an outdoor split AC condenser unit',
+    imageAlt: 'Technician mounting and connecting an outdoor AC condenser unit',
     iconKey: 'install',
   },
   {
@@ -48,14 +48,14 @@ export const AC_SERVICES: AcServiceItem[] = [
       'Careful packing of brackets & connecting pipes',
     ],
     image: '/images/ref-ac-indoor-repair.jpg',
-    imageAlt: 'Careful disconnection and handling of an indoor split AC unit',
+    imageAlt: 'Careful disconnection and handling of an indoor AC unit',
     iconKey: 'uninstall',
   },
   {
     id: 'ac-general-service',
     title: 'AC General Service',
     category: 'Cleaning & Care',
-    shortSummary: 'Routine seasonal servicing to keep your split AC fresh and steady.',
+    shortSummary: 'Routine seasonal servicing to keep your AC fresh and steady.',
     description:
       'Thorough routine checkup of filters, cooling coils, drain line, and airflow to restore smooth cooling and prevent sudden breakdowns.',
     highlights: [
@@ -64,7 +64,7 @@ export const AC_SERVICES: AcServiceItem[] = [
       'Airflow & cooling temperature check',
     ],
     image: '/images/ref-ac-service-team.jpg',
-    imageAlt: 'Technicians servicing an indoor split AC cooling assembly',
+    imageAlt: 'Technicians servicing an indoor AC cooling assembly',
     iconKey: 'general',
   },
   {
@@ -80,7 +80,7 @@ export const AC_SERVICES: AcServiceItem[] = [
       'Clears musty odours & blocked airflow',
     ],
     image: '/images/ref-ac-filter-mesh.png',
-    imageAlt: 'Clean split AC air filter mesh inside an indoor unit',
+    imageAlt: 'Clean AC air filter mesh inside an indoor unit',
     iconKey: 'cleaning',
   },
   {
@@ -89,14 +89,14 @@ export const AC_SERVICES: AcServiceItem[] = [
     category: 'Repair & Gas',
     shortSummary: 'Leak checking and refrigerant top-up when cooling drops.',
     description:
-      'Pressure testing, leak identification, and careful refrigerant refilling when your split AC blows warm air or freezes up.',
+      'Pressure testing, leak identification, and careful refrigerant refilling when your AC blows warm air or freezes up.',
     highlights: [
       'Pressure & copper joint leak check',
       'Proper refrigerant top-up / refilling',
       'Post-refill cooling performance check',
     ],
     image: '/images/ref-ac-coil-clean.png',
-    imageAlt: 'Split AC cooling coil fins inspected for optimal cooling performance',
+    imageAlt: 'AC cooling coil fins inspected for optimal cooling performance',
     iconKey: 'gas',
   },
   {
@@ -105,21 +105,21 @@ export const AC_SERVICES: AcServiceItem[] = [
     category: 'Repair & Gas',
     shortSummary: 'Clear diagnosis for cooling, noise, water-leak, or power faults.',
     description:
-      'Step-by-step inspection and repair for split ACs that fail to turn on, drip water indoors, make unusual sounds, or stop cooling.',
+      'Step-by-step inspection and repair for ACs that fail to turn on, drip water indoors, make unusual sounds, or stop cooling.',
     highlights: [
       'Power supply, sensor & PCB check',
       'Indoor water dripping & drain block fix',
       'Honest explanation before any repair work',
     ],
     image: '/images/ref-ac-repair-pcb.jpg',
-    imageAlt: 'Open split AC indoor unit electrical control and coil assembly',
+    imageAlt: 'Open AC indoor unit electrical control and coil assembly',
     iconKey: 'repair',
   },
   {
     id: 'ac-maintenance',
     title: 'AC Maintenance',
     category: 'Maintenance',
-    shortSummary: 'Preventive care to keep your split AC dependable through Chennai summers.',
+    shortSummary: 'Preventive care to keep your AC dependable through Chennai summers.',
     description:
       'Scheduled preventive checks on electrical connections, thermostat response, coils, and outdoor units to avoid peak-summer trouble.',
     highlights: [
@@ -128,31 +128,31 @@ export const AC_SERVICES: AcServiceItem[] = [
       'Helps maintain steady power usage',
     ],
     image: '/images/ref-ac-filter-clean.jpg',
-    imageAlt: 'Technician checking split AC filter during routine maintenance',
+    imageAlt: 'Technician checking AC filter during routine maintenance',
     iconKey: 'maintenance',
   },
   {
     id: 'ac-inspection',
-    title: 'Split AC Inspection',
+    title: 'AC Inspection',
     category: 'Maintenance',
     shortSummary: 'Complete checkup before summer, shifting, or buying a used AC.',
     description:
-      'Detailed health check of your split AC unit with plain-language advice on cleaning, servicing, or repairs actually needed.',
+      'Detailed health check of your AC unit with plain-language advice on cleaning, servicing, or repairs actually needed.',
     highlights: [
       'Full indoor & outdoor unit checkup',
       'Gas pressure & cooling output check',
       'Simple, straightforward recommendation',
     ],
     image: '/images/ref-ac-technician-smile.png',
-    imageAlt: 'Friendly AC technician inspecting a split AC unit',
+    imageAlt: 'Friendly AC technician inspecting an AC unit',
     iconKey: 'inspection',
   },
 ];
 
 export const TRUST_HIGHLIGHTS = [
   {
-    title: 'Split AC Specialists',
-    subtitle: 'Focused on reliable split AC installation and care',
+    title: 'AC Specialists',
+    subtitle: 'Focused on reliable AC installation and care',
   },
   {
     title: 'Friendly Service',
@@ -193,8 +193,8 @@ export const HOW_IT_WORKS_STEPS = [
 
 export const WHY_CHOOSE_REASONS = [
   {
-    title: 'Split AC Expertise',
-    text: 'We specialize in everyday split air conditioners, keeping our work practical, careful, and reliable.',
+    title: 'AC Expertise',
+    text: 'We specialize in everyday air conditioners, keeping our work practical, careful, and reliable.',
   },
   {
     title: 'Respectful, Clear Visits',
@@ -241,12 +241,12 @@ export const COMMON_AC_ISSUES = [
 // Adapted from AtoZ Service World reference ("Frequently Asked Questions")
 export const SERVICE_FAQS = [
   {
-    question: 'Do you service split ACs across Chennai?',
+    question: 'Do you service ACs across Chennai?',
     answer:
-      'Yes. VR AC Technicians focuses on split AC servicing, installation, and repairs across Chennai neighbourhoods. Call or message us with your locality to confirm visit timing.',
+      'Yes. VR AC Technicians focuses on AC servicing, installation, and repairs across Chennai neighbourhoods. Call or message us with your locality to confirm visit timing.',
   },
   {
-    question: 'What happens during a Split AC Inspection?',
+    question: 'What happens during an AC Inspection?',
     answer:
       'Our technician checks the indoor unit, filters, cooling coils, drain line, outdoor unit, and cooling performance, then explains clearly whether cleaning, gas top-up, or repair is needed.',
   },
@@ -256,7 +256,7 @@ export const SERVICE_FAQS = [
       'No. You can simply call us directly, send a WhatsApp message, or fill in the short Name and Phone form on our Contact Us page.',
   },
   {
-    question: 'How often should a split AC get general service or cleaning?',
+    question: 'How often should an AC get general service or cleaning?',
     answer:
       'For regular use in Chennai’s warm climate, cleaning filters periodically and getting a proper AC general service before peak summer helps keep cooling steady and airflow fresh.',
   },

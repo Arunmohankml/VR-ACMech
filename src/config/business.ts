@@ -3,7 +3,7 @@
  */
 export const BUSINESS_INFO = {
   name: 'VR AC Technicians',
-  shortTagline: 'Split AC Specialists',
+  shortTagline: 'AC Specialists',
   city: 'Chennai',
   state: 'Tamil Nadu',
   country: 'India',
@@ -28,15 +28,15 @@ export const BUSINESS_INFO = {
   // Business profile details
   aboutPlaceholders: {
     established: '2020',
-    serviceFocus: 'Split AC Installation, Servicing & Repair',
+    serviceFocus: 'AC Installation, Servicing & Repair',
     serviceArea: 'Selayur, Tambaram & Across Chennai',
-    teamNote: 'Dedicated split AC technicians serving Chennai customers since 2020.',
+    teamNote: 'Dedicated AC technicians serving Chennai customers since 2020.',
   },
 } as const;
 
 export function getWhatsAppUrl(customMessage?: string): string {
   const defaultMsg =
-    'Hello VR AC Technicians, I would like to enquire about split AC service in Chennai.';
+    'Hello VR AC Technicians, I would like to enquire about AC service in Chennai.';
   const text = encodeURIComponent(customMessage || defaultMsg);
   return `https://wa.me/${BUSINESS_INFO.whatsappNumberRaw}?text=${text}`;
 }

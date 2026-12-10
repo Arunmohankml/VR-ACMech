@@ -663,7 +663,7 @@ export function AdminDashboardClient() {
                 onChange={(e) => setNewService(e.target.value)}
                 className="site-input"
               >
-                <option value="General Split AC Enquiry">General Split AC Enquiry</option>
+                <option value="General AC Enquiry">General AC Enquiry</option>
                 {AC_SERVICES.map((svc) => (
                   <option key={svc.id} value={svc.title}>
                     {svc.title}

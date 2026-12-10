@@ -9,17 +9,17 @@ import { BUSINESS_INFO } from '../../config/business';
 import { COMMON_AC_ISSUES } from '../../data/services';
 
 export const metadata: Metadata = {
-  title: 'Our Services | VR AC Technicians | Split AC Service & Repair in Chennai',
+  title: 'Our Services | VR AC Technicians | AC Service & Repair in Chennai',
   description:
-    'Explore split AC services by VR AC Technicians in Chennai: split AC installation, uninstallation, general service, cleaning, gas refilling, repair, maintenance, and inspection.',
+    'Explore AC services by VR AC Technicians in Chennai: AC installation, uninstallation, general service, cleaning, gas refilling, repair, maintenance, and inspection.',
 };
 
 export default function ServicesPage() {
   return (
     <div className="vr-page-enter">
       <PageHeader
-        title="Split AC Services"
-        subtitle="Clear, straightforward split AC services in Chennai. Call us directly or send a quick enquiry for any service below."
+        title="AC Services"
+        subtitle="Clear, straightforward AC services in Chennai. Call us directly or send a quick enquiry for any service below."
         breadcrumbLabel="Services"
         backgroundImage="/images/ref-ac-filter-clean.jpg"
       />
@@ -28,10 +28,10 @@ export default function ServicesPage() {
         <div className="site-container">
           <div>
             <h2 id="all-services-heading" className="site-heading">
-              Split AC Service Directory
+              AC Service Directory
             </h2>
             <p className="site-subheading">
-              Filter by category or review all 8 split AC services below.
+              Filter by category or review all 8 AC services below.
             </p>
           </div>
 
@@ -48,7 +48,7 @@ export default function ServicesPage() {
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <div>
                 <h2 id="common-issues-heading" className="site-heading">
-                  Common Split AC Problems We Check
+                  Common AC Problems We Check
                 </h2>
                 <p className="site-subheading">
                   Not sure which service you need? Match what your AC is doing below and call us.

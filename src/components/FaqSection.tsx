@@ -15,7 +15,7 @@ export function FaqSection() {
             Frequently Asked Questions
           </h2>
           <p className="site-subheading">
-            Clear answers about split AC visits, inspection, and servicing across Chennai.
+            Clear answers about AC visits, inspection, and servicing across Chennai.
           </p>
 
           <div className="mt-8 divide-y divide-slate-200 border-y border-slate-200">

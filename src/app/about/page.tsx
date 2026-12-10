@@ -9,16 +9,16 @@ import { WhatsAppIcon } from '../../components/WhatsAppIcon';
 import { BUSINESS_INFO, getWhatsAppUrl } from '../../config/business';
 
 export const metadata: Metadata = {
-  title: 'About Us | VR AC Technicians | Split AC Service in Chennai',
+  title: 'About Us | VR AC Technicians | AC Service in Chennai',
   description:
-    'Learn about VR AC Technicians, a Chennai-based air-conditioning service focused on friendly, reliable split AC care.',
+    'Learn about VR AC Technicians, a Chennai-based air-conditioning service focused on friendly, reliable AC care.',
 };
 
 const APPROACH_VALUES = [
   {
     icon: 'home' as const,
-    title: 'Split AC Specialists',
-    text: 'We work specifically with split air conditioners, keeping every installation, service, and repair thorough and practical.',
+    title: 'AC Specialists',
+    text: 'We work specifically with air conditioners, keeping every installation, service, and repair thorough and practical.',
   },
   {
     icon: 'handshake' as const,
@@ -33,7 +33,7 @@ const APPROACH_VALUES = [
   {
     icon: 'wrench' as const,
     title: 'Practical Preventive Care',
-    text: 'From routine filter washing to seasonal checkups, we help keep your split AC dependable through Chennai’s warm climate.',
+    text: 'From routine filter washing to seasonal checkups, we help keep your AC dependable through Chennai’s warm climate.',
   },
 ];
 
@@ -42,7 +42,7 @@ export default function AboutPage() {
     <div className="vr-page-enter">
       <PageHeader
         title={`About ${BUSINESS_INFO.name}`}
-        subtitle="A Chennai-based AC service focused on straightforward, dependable split AC care."
+        subtitle="A Chennai-based AC service focused on straightforward, dependable AC care."
         breadcrumbLabel="About Us"
         backgroundImage="/images/ref-ac-indoor-repair.jpg"
       />
@@ -52,7 +52,7 @@ export default function AboutPage() {
           <div className="grid items-start gap-10 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <p className="text-sm font-semibold uppercase tracking-wider text-steel">
-                Split AC Specialists · {BUSINESS_INFO.city}
+                AC Specialists · {BUSINESS_INFO.city}
               </p>
               <h2 className="mt-2 text-2xl font-bold text-navy-dark sm:text-3xl">
                 Straightforward, Dependable AC Care in Chennai
@@ -72,7 +72,7 @@ export default function AboutPage() {
 
               <ul className="mt-6 space-y-3 border-t border-slate-200 pt-5">
                 {[
-                  'Dedicated to split ACs and everyday cooling units',
+                  'Dedicated to ACs and everyday cooling units',
                   'Easy to reach by direct phone call or WhatsApp, with no app required',
                   'Honest inspection and clear explanation before starting repairs',
                 ].map((point) => (
@@ -108,14 +108,14 @@ export default function AboutPage() {
                 <div className="col-span-7 overflow-hidden rounded border border-slate-200 bg-ice-bg">
                   <img
                     src="/images/ref-ac-technician-smile.png"
-                    alt="AC technician servicing a split AC unit"
+                    alt="AC technician servicing an AC unit"
                     className="h-56 w-full object-cover object-top"
                   />
                 </div>
                 <div className="col-span-5 overflow-hidden rounded border border-slate-200 bg-ice-bg">
                   <img
                     src="/images/ref-ac-filter-clean.jpg"
-                    alt="Checking and cleaning a split AC air filter"
+                    alt="Checking and cleaning an AC air filter"
                     className="h-56 w-full object-cover"
                   />
                 </div>
@@ -163,13 +163,13 @@ export default function AboutPage() {
 
       {/* Visual Work Strip */}
       <RevealSection>
-        <section aria-label="Split AC service gallery" className="border-t border-slate-200 bg-white py-10">
+        <section aria-label="AC service gallery" className="border-t border-slate-200 bg-white py-10">
           <div className="site-container">
             <div className="grid gap-4 sm:grid-cols-3">
               <div className="group relative overflow-hidden rounded border border-slate-200 bg-ice-bg">
                 <img
                   src="/images/ref-ac-service-team.jpg"
-                  alt="Technicians servicing an indoor split AC unit"
+                  alt="Technicians servicing an indoor AC unit"
                   className="aspect-[16/10] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                   loading="lazy"
                 />
@@ -191,7 +191,7 @@ export default function AboutPage() {
               <div className="group relative overflow-hidden rounded border border-slate-200 bg-ice-bg">
                 <img
                   src="/images/ref-ac-coil-clean.png"
-                  alt="Cleaned split AC evaporator cooling coils"
+                  alt="Cleaned AC evaporator cooling coils"
                   className="aspect-[16/10] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                   loading="lazy"
                 />
@@ -243,7 +243,7 @@ export default function AboutPage() {
                   Prefer Speaking Over the Phone?
                 </h3>
                 <p className="mt-1 text-base text-slate-700">
-                  Call us directly and tell us how your split AC is behaving.
+                  Call us directly and tell us how your AC is behaving.
                 </p>
               </div>
               <a href={BUSINESS_INFO.phoneHref} className="site-btn-warm shrink-0">

@@ -89,7 +89,7 @@ export function ReceiptGeneratorClient() {
       ...prev,
       {
         id: `item-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-        description: 'Split AC Inspection',
+        description: 'AC Inspection',
         qty: 1,
         rate: 0,
       },
