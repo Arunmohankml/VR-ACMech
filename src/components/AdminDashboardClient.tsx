@@ -689,6 +689,7 @@ export function AdminDashboardClient() {
                     {svc.title}
                   </option>
                 ))}
+                <option value="AC Not Working">AC Not Working</option>
               </select>
               <input
                 type="text"

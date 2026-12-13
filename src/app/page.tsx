@@ -156,7 +156,7 @@ export default function HomePage() {
                     ))}
                   </ul>
                   <div className="mt-6 border-t border-slate-200 pt-4 text-sm font-medium text-navy-dark">
-                    Straightforward doorstep service: no app or online account required.
+                     
                   </div>
                 </div>
               </div>
