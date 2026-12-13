@@ -144,9 +144,6 @@ export default function ContactPage() {
                     <h2 className="text-2xl font-bold text-navy-dark">
                       Chennai Office Location
                     </h2>
-                    <p className="mt-1.5 text-base text-slate-600">
-                      {BUSINESS_INFO.mapEmbedNote}. Doorstep AC service available across Chennai.
-                    </p>
 
                     <div className="mt-5 overflow-hidden rounded border border-slate-200 bg-ice-bg">
                       <iframe
