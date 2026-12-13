@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { onAuthStateChanged } from 'firebase/auth';
 import { Lock, Menu, Phone, X } from 'lucide-react';
 import { BUSINESS_INFO, getWhatsAppUrl } from '../config/business';
 import {
@@ -12,6 +13,8 @@ import {
   setStoredAuthState,
 } from '../lib/adminClientAuth';
 import type { UserRole } from '../lib/adminAuth';
+import { firebaseAuth } from '../lib/firebaseClient';
+import { resolveUserAccess } from '../lib/firebaseDb';
 import { BrandLogo } from './BrandLogo';
 import { WhatsAppIcon } from './WhatsAppIcon';
 
@@ -37,21 +40,28 @@ export function Header() {
     };
     syncFlag();
 
-    fetch('/api/admin/session', { cache: 'no-store' })
-      .then((res) => (res.ok ? res.json() : { authenticated: false, role: null }))
-      .then((data: { authenticated?: boolean; role?: UserRole | null }) => {
-        const authed = Boolean(data.authenticated && data.role);
-        setStoredAuthState(authed, data.role ?? null);
-        setIsAdmin(authed);
-        setUserRole(authed ? data.role ?? null : null);
-      })
-      .catch(() => {
-        // Keep current state on transient network failure
-      });
+    const unsubscribe = onAuthStateChanged(firebaseAuth, (user) => {
+      if (!user || !user.email) {
+        setStoredAuthState(false, null);
+        setIsAdmin(false);
+        setUserRole(null);
+        return;
+      }
+      resolveUserAccess(user.email)
+        .then((access) => {
+          setStoredAuthState(access.authorized, access.role);
+          setIsAdmin(access.authorized);
+          setUserRole(access.authorized ? access.role : null);
+        })
+        .catch(() => {
+          // Keep current state on transient network failure
+        });
+    });
 
     window.addEventListener(ADMIN_AUTH_EVENT, syncFlag);
     window.addEventListener('storage', syncFlag);
     return () => {
+      unsubscribe();
       window.removeEventListener(ADMIN_AUTH_EVENT, syncFlag);
       window.removeEventListener('storage', syncFlag);
     };

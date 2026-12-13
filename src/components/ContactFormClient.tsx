@@ -5,6 +5,7 @@ import { useSearchParams } from 'next/navigation';
 import { CheckCircle2, Send } from 'lucide-react';
 import { getWhatsAppUrl } from '../config/business';
 import { AC_SERVICES } from '../data/services';
+import { createFirestoreEnquiry } from '../lib/firebaseDb';
 import { WhatsAppIcon } from './WhatsAppIcon';
 
 export function ContactFormClient() {
@@ -41,26 +42,17 @@ export function ContactFormClient() {
 
     setSubmitting(true);
     try {
-      const res = await fetch('/api/enquiries', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: cleanName,
-          phone: phone.trim(),
-          email: email.trim(),
-          service: selectedService || 'General AC Enquiry',
-          locality: initialArea,
-          message: message.trim(),
-        }),
+      await createFirestoreEnquiry({
+        name: cleanName,
+        phone: phone.trim(),
+        email: email.trim(),
+        service: selectedService || 'General AC Enquiry',
+        locality: initialArea,
+        message: message.trim(),
       });
-      if (!res.ok) {
-        const data = (await res.json().catch(() => ({}))) as { error?: string };
-        setError(data.error || 'Could not save your enquiry. Please try calling or WhatsApp.');
-        return;
-      }
       setSubmitted(true);
     } catch {
-      setError('Network issue while sending enquiry. Please call us directly or use WhatsApp.');
+      setError('Unable to save your enquiry right now. Please call us directly or use WhatsApp.');
     } finally {
       setSubmitting(false);
     }

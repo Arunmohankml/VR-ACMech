@@ -1,11 +1,10 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
+import { onAuthStateChanged, signInWithPopup, signOut } from 'firebase/auth';
 import {
   Award,
   ChevronDown,
-  Eye,
-  EyeOff,
   FileText,
   Lock,
   LogOut,
@@ -14,13 +13,30 @@ import {
   Plus,
   RefreshCw,
   Search,
+  ShieldCheck,
   Trash2,
+  UserPlus,
   Users,
 } from 'lucide-react';
 import { AC_SERVICES } from '../data/services';
 import type { UserRole } from '../lib/adminAuth';
 import { setStoredAuthState } from '../lib/adminClientAuth';
 import type { EnquiryRecord, EnquiryStatus } from '../lib/enquiryStore';
+import { firebaseAuth, googleProvider, MASTER_ADMIN_EMAIL } from '../lib/firebaseClient';
+import {
+  createFirestoreEnquiry,
+  deleteFirestoreEnquiry,
+  listAccessUsers,
+  listFirestoreEnquiries,
+  listLoginLogs,
+  recordLoginLog,
+  removeAccessUser,
+  resolveUserAccess,
+  updateFirestoreEnquiry,
+  upsertAccessUser,
+  type AccessUserRecord,
+  type LoginLogRecord,
+} from '../lib/firebaseDb';
 import { CertificateGeneratorClient } from './CertificateGeneratorClient';
 import { ReceiptGeneratorClient } from './ReceiptGeneratorClient';
 import { WhatsAppIcon } from './WhatsAppIcon';
@@ -75,15 +91,28 @@ export function AdminDashboardClient() {
   const [checkingSession, setCheckingSession] = useState(true);
   const [authenticated, setAuthenticated] = useState(false);
   const [role, setRole] = useState<UserRole | null>(null);
-  const [loginRole, setLoginRole] = useState<UserRole>('admin');
-  const [adminTab, setAdminTab] = useState<'enquiries' | 'receipt' | 'certificate'>('enquiries');
+  const [isMaster, setIsMaster] = useState(false);
+  const [userEmail, setUserEmail] = useState('');
+  const [userName, setUserName] = useState('');
+  const [accessDeniedEmail, setAccessDeniedEmail] = useState('');
+  const [adminTab, setAdminTab] = useState<'enquiries' | 'receipt' | 'certificate' | 'team'>(
+    'enquiries'
+  );
 
-  // Login fields
-  const [username, setUsername] = useState('');
-  const [password, setPassword] = useState('');
-  const [showPassword, setShowPassword] = useState(false);
+  // Google Login state
   const [loginError, setLoginError] = useState('');
   const [loggingIn, setLoggingIn] = useState(false);
+  const loggedSignInRef = useRef<string | null>(null);
+
+  // Team & Login Logs state (Master only)
+  const [accessUsers, setAccessUsers] = useState<AccessUserRecord[]>([]);
+  const [loginLogs, setLoginLogs] = useState<LoginLogRecord[]>([]);
+  const [loadingTeam, setLoadingTeam] = useState(false);
+  const [teamEmail, setTeamEmail] = useState('');
+  const [teamRole, setTeamRole] = useState<UserRole>('staff');
+  const [teamSaving, setTeamSaving] = useState(false);
+  const [teamError, setTeamError] = useState('');
+  const [teamSuccess, setTeamSuccess] = useState('');
 
   // Enquiries state
   const [enquiries, setEnquiries] = useState<EnquiryRecord[]>([]);
@@ -111,92 +140,183 @@ export function AdminDashboardClient() {
     setLoadingEnquiries(true);
     setActionError('');
     try {
-      const res = await fetch('/api/enquiries', { cache: 'no-store' });
-      if (res.status === 401) {
-        setAuthenticated(false);
-        setRole(null);
-        setStoredAuthState(false, null);
-        return;
-      }
-      if (!res.ok) {
-        setActionError('Unable to load enquiries right now.');
-        return;
-      }
-      const data = (await res.json()) as { enquiries: EnquiryRecord[] };
-      setEnquiries(data.enquiries || []);
+      const items = await listFirestoreEnquiries();
+      setEnquiries(items);
     } catch {
-      setActionError('Network error loading enquiries.');
+      setActionError('Unable to load enquiries from Firestore. Check Firestore rules or network.');
     } finally {
       setLoadingEnquiries(false);
     }
   }, []);
 
+  const loadTeamData = useCallback(async () => {
+    setLoadingTeam(true);
+    setTeamError('');
+    try {
+      const [users, logs] = await Promise.all([listAccessUsers(), listLoginLogs(25)]);
+      setAccessUsers(users);
+      setLoginLogs(logs);
+    } catch {
+      setTeamError('Unable to load team access list or login logs.');
+    } finally {
+      setLoadingTeam(false);
+    }
+  }, []);
+
   useEffect(() => {
-    fetch('/api/admin/session', { cache: 'no-store' })
-      .then((res) => res.json())
-      .then((data: { authenticated?: boolean; role?: UserRole | null }) => {
-        const authed = Boolean(data.authenticated && data.role);
-        const sessionRole = authed ? data.role ?? null : null;
-        setAuthenticated(authed);
-        setRole(sessionRole);
-        setStoredAuthState(authed, sessionRole);
-        if (authed && sessionRole === 'admin') {
-          void loadEnquiries();
-        }
-      })
-      .catch(() => {
+    const unsubscribe = onAuthStateChanged(firebaseAuth, async (user) => {
+      if (!user || !user.email) {
         setAuthenticated(false);
         setRole(null);
-      })
-      .finally(() => setCheckingSession(false));
-  }, [loadEnquiries]);
-
-  async function handleLogin(e: FormEvent) {
-    e.preventDefault();
-    setLoginError('');
-    setLoggingIn(true);
-    try {
-      const res = await fetch('/api/admin/login', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ username, password, role: loginRole }),
-      });
-      const data = (await res.json().catch(() => ({}))) as {
-        authenticated?: boolean;
-        role?: UserRole;
-        error?: string;
-      };
-      if (!res.ok || !data.authenticated || !data.role) {
-        setLoginError(data.error || 'Invalid credentials.');
+        setIsMaster(false);
+        setUserEmail('');
+        setUserName('');
+        setStoredAuthState(false, null);
+        setCheckingSession(false);
         return;
       }
-      setAuthenticated(true);
-      setRole(data.role);
-      setStoredAuthState(true, data.role);
-      setPassword('');
-      if (data.role === 'admin') {
-        setAdminTab('enquiries');
-        await loadEnquiries();
-      } else {
-        setAdminTab('receipt');
+
+      try {
+        const access = await resolveUserAccess(user.email);
+        if (!access.authorized || !access.role) {
+          setAuthenticated(false);
+          setRole(null);
+          setIsMaster(false);
+          setUserEmail('');
+          setUserName('');
+          setAccessDeniedEmail(user.email);
+          setStoredAuthState(false, null);
+          setCheckingSession(false);
+          return;
+        }
+
+        const cleanEmail = user.email.trim().toLowerCase();
+        setAccessDeniedEmail('');
+        setAuthenticated(true);
+        setRole(access.role);
+        setIsMaster(access.isMaster);
+        setUserEmail(cleanEmail);
+        setUserName(user.displayName || cleanEmail);
+        setStoredAuthState(true, access.role);
+
+        if (loggedSignInRef.current !== cleanEmail) {
+          loggedSignInRef.current = cleanEmail;
+          void recordLoginLog({
+            email: cleanEmail,
+            name: user.displayName || cleanEmail,
+            role: access.role,
+          }).catch(() => undefined);
+        }
+
+        if (access.role === 'admin') {
+          setAdminTab((prev) => (prev === 'team' && !access.isMaster ? 'enquiries' : prev));
+          await loadEnquiries();
+          if (access.isMaster) {
+            await loadTeamData();
+          }
+        } else {
+          setAdminTab('receipt');
+        }
+      } catch {
+        setLoginError('Unable to verify your Google account permissions right now.');
+        setAuthenticated(false);
+        setRole(null);
+        setStoredAuthState(false, null);
+      } finally {
+        setCheckingSession(false);
       }
-    } catch {
-      setLoginError('Unable to sign in right now. Please try again.');
+    });
+
+    return () => unsubscribe();
+  }, [loadEnquiries, loadTeamData]);
+
+  async function handleGoogleLogin() {
+    setLoginError('');
+    setAccessDeniedEmail('');
+    setLoggingIn(true);
+    try {
+      loggedSignInRef.current = null;
+      await signInWithPopup(firebaseAuth, googleProvider);
+    } catch (err) {
+      const code = (err as { code?: string })?.code || '';
+      if (code === 'auth/popup-closed-by-user') {
+        setLoginError('Google sign-in popup was closed before finishing.');
+      } else if (code === 'auth/unauthorized-domain') {
+        setLoginError(
+          'This domain is not authorized in Firebase Authentication. Add it under Authentication -> Settings -> Authorized domains.'
+        );
+      } else {
+        setLoginError('Unable to sign in with Google. Please try again.');
+      }
     } finally {
       setLoggingIn(false);
     }
   }
 
-  async function handleLogout(targetLoginRole?: UserRole) {
-    await fetch('/api/admin/logout', { method: 'POST' }).catch(() => undefined);
+  async function handleLogout() {
+    loggedSignInRef.current = null;
+    await signOut(firebaseAuth).catch(() => undefined);
     setAuthenticated(false);
     setRole(null);
+    setIsMaster(false);
+    setUserEmail('');
+    setUserName('');
+    setAccessDeniedEmail('');
     setStoredAuthState(false, null);
     setEnquiries([]);
-    setUsername('');
-    setPassword('');
-    if (targetLoginRole) {
-      setLoginRole(targetLoginRole);
+    setAccessUsers([]);
+    setLoginLogs([]);
+  }
+
+  async function handleAddTeamMember(e: FormEvent) {
+    e.preventDefault();
+    setTeamError('');
+    setTeamSuccess('');
+    setTeamSaving(true);
+    try {
+      const saved = await upsertAccessUser({
+        email: teamEmail,
+        role: teamRole,
+        addedBy: userEmail || MASTER_ADMIN_EMAIL,
+      });
+      setAccessUsers((prev) => {
+        const filtered = prev.filter((u) => u.email !== saved.email);
+        return [...filtered, saved].sort((a, b) => a.email.localeCompare(b.email));
+      });
+      setTeamEmail('');
+      setTeamSuccess(`${saved.email} now has ${saved.role.toUpperCase()} access.`);
+    } catch (err) {
+      setTeamError(err instanceof Error ? err.message : 'Unable to save user access.');
+    } finally {
+      setTeamSaving(false);
+    }
+  }
+
+  async function handleToggleTeamRole(member: AccessUserRecord, nextRole: UserRole) {
+    setTeamError('');
+    setTeamSuccess('');
+    try {
+      const updated = await upsertAccessUser({
+        email: member.email,
+        role: nextRole,
+        addedBy: userEmail || MASTER_ADMIN_EMAIL,
+      });
+      setAccessUsers((prev) => prev.map((u) => (u.email === updated.email ? updated : u)));
+      setTeamSuccess(`Updated ${updated.email} to ${nextRole.toUpperCase()}.`);
+    } catch {
+      setTeamError('Could not update role.');
+    }
+  }
+
+  async function handleRemoveTeamMember(email: string) {
+    setTeamError('');
+    setTeamSuccess('');
+    try {
+      await removeAccessUser(email);
+      setAccessUsers((prev) => prev.filter((u) => u.email !== email));
+      setTeamSuccess(`Removed access for ${email}.`);
+    } catch {
+      setTeamError('Could not remove user access.');
     }
   }
 
@@ -204,19 +324,10 @@ export function AdminDashboardClient() {
     setSavingId(id);
     setActionError('');
     try {
-      const res = await fetch(`/api/enquiries/${id}`, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ status }),
-      });
-      if (!res.ok) {
-        setActionError('Could not update enquiry status.');
-        return;
-      }
-      const data = (await res.json()) as { enquiry: EnquiryRecord };
-      setEnquiries((prev) => prev.map((item) => (item.id === id ? data.enquiry : item)));
+      await updateFirestoreEnquiry(id, { status });
+      setEnquiries((prev) => prev.map((item) => (item.id === id ? { ...item, status } : item)));
     } catch {
-      setActionError('Network error updating status.');
+      setActionError('Could not update enquiry status in Firestore.');
     } finally {
       setSavingId(null);
     }
@@ -228,19 +339,12 @@ export function AdminDashboardClient() {
     setSavingId(id);
     setActionError('');
     try {
-      const res = await fetch(`/api/enquiries/${id}`, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ adminNotes: draft }),
-      });
-      if (!res.ok) {
-        setActionError('Could not save notes.');
-        return;
-      }
-      const data = (await res.json()) as { enquiry: EnquiryRecord };
-      setEnquiries((prev) => prev.map((item) => (item.id === id ? data.enquiry : item)));
+      await updateFirestoreEnquiry(id, { adminNotes: draft });
+      setEnquiries((prev) =>
+        prev.map((item) => (item.id === id ? { ...item, adminNotes: draft.trim() } : item))
+      );
     } catch {
-      setActionError('Network error saving notes.');
+      setActionError('Could not save notes to Firestore.');
     } finally {
       setSavingId(null);
     }
@@ -250,15 +354,11 @@ export function AdminDashboardClient() {
     setSavingId(id);
     setActionError('');
     try {
-      const res = await fetch(`/api/enquiries/${id}`, { method: 'DELETE' });
-      if (!res.ok) {
-        setActionError('Could not delete enquiry.');
-        return;
-      }
+      await deleteFirestoreEnquiry(id);
       setEnquiries((prev) => prev.filter((item) => item.id !== id));
       if (expandedId === id) setExpandedId(null);
     } catch {
-      setActionError('Network error deleting enquiry.');
+      setActionError('Could not delete enquiry from Firestore.');
     } finally {
       setSavingId(null);
     }
@@ -272,24 +372,15 @@ export function AdminDashboardClient() {
     }
     setActionError('');
     try {
-      const res = await fetch('/api/enquiries', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: newName,
-          phone: newPhone,
-          email: newEmail,
-          service: newService,
-          locality: newLocality,
-          message: newMessage,
-        }),
+      const created = await createFirestoreEnquiry({
+        name: newName,
+        phone: newPhone,
+        email: newEmail,
+        service: newService,
+        locality: newLocality,
+        message: newMessage,
       });
-      if (!res.ok) {
-        setActionError('Could not save walk-in enquiry.');
-        return;
-      }
-      const data = (await res.json()) as { enquiry: EnquiryRecord };
-      setEnquiries((prev) => [data.enquiry, ...prev]);
+      setEnquiries((prev) => [created, ...prev]);
       setNewName('');
       setNewPhone('');
       setNewEmail('');
@@ -297,7 +388,7 @@ export function AdminDashboardClient() {
       setNewMessage('');
       setShowAddForm(false);
     } catch {
-      setActionError('Network error adding enquiry.');
+      setActionError('Could not save walk-in enquiry to Firestore.');
     }
   }
 
@@ -365,58 +456,14 @@ export function AdminDashboardClient() {
                 <Lock className="h-5 w-5" aria-hidden="true" />
               </span>
               <div>
-                <h1 className="text-xl font-bold text-navy-dark">
-                  {loginRole === 'admin' ? 'Admin Sign In' : 'Staff Sign In'}
-                </h1>
+                <h1 className="text-xl font-bold text-navy-dark">Admin & Staff Sign In</h1>
                 <p className="text-sm text-slate-600">
-                  {loginRole === 'admin'
-                    ? 'Full access to Enquiries & Receipt Generator'
-                    : 'Staff access for Receipt Generator only'}
+                  Sign in with your authorized Google account
                 </p>
               </div>
             </div>
 
-            {/* Role Switcher Tabs */}
-            <div
-              role="tablist"
-              aria-label="Select login role"
-              className="mt-4 grid grid-cols-2 border-b border-slate-200"
-            >
-              <button
-                type="button"
-                role="tab"
-                aria-selected={loginRole === 'admin'}
-                onClick={() => {
-                  setLoginRole('admin');
-                  setLoginError('');
-                }}
-                className={`border-b-2 py-2.5 text-sm font-bold transition ${
-                  loginRole === 'admin'
-                    ? 'border-navy-dark text-navy-dark'
-                    : 'border-transparent text-slate-500 hover:text-navy-dark'
-                }`}
-              >
-                Admin Login
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={loginRole === 'staff'}
-                onClick={() => {
-                  setLoginRole('staff');
-                  setLoginError('');
-                }}
-                className={`border-b-2 py-2.5 text-sm font-bold transition ${
-                  loginRole === 'staff'
-                    ? 'border-navy-dark text-navy-dark'
-                    : 'border-transparent text-slate-500 hover:text-navy-dark'
-                }`}
-              >
-                Staff Login
-              </button>
-            </div>
-
-            <form onSubmit={handleLogin} className="mt-5 space-y-4">
+            <div className="mt-5 space-y-4">
               {loginError && (
                 <div
                   role="alert"
@@ -426,71 +473,56 @@ export function AdminDashboardClient() {
                 </div>
               )}
 
-              <div>
-                <label
-                  htmlFor="admin-username"
-                  className="mb-1.5 block text-base font-semibold text-navy-dark"
+              {accessDeniedEmail && (
+                <div
+                  role="alert"
+                  className="space-y-2 rounded border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-900"
                 >
-                  Username
-                </label>
-                <input
-                  id="admin-username"
-                  name="username"
-                  type="text"
-                  autoComplete="username"
-                  required
-                  value={username}
-                  onChange={(e) => setUsername(e.target.value)}
-                  placeholder={loginRole === 'admin' ? 'Enter admin username' : 'Enter staff username'}
-                  className="site-input"
-                />
-              </div>
-
-              <div>
-                <label
-                  htmlFor="admin-password"
-                  className="mb-1.5 block text-base font-semibold text-navy-dark"
-                >
-                  Password
-                </label>
-                <div className="relative">
-                  <input
-                    id="admin-password"
-                    name="password"
-                    type={showPassword ? 'text' : 'password'}
-                    autoComplete="current-password"
-                    required
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    placeholder="Enter password"
-                    className="site-input pr-12"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword((v) => !v)}
-                    aria-label={showPassword ? 'Hide password' : 'Show password'}
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-1.5 text-slate-600 hover:text-navy-dark"
-                  >
-                    {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
-                  </button>
+                  <p className="font-bold">Access not granted for {accessDeniedEmail}</p>
+                  <p>
+                    Ask the Master Admin ({MASTER_ADMIN_EMAIL}) to add your Google email under{' '}
+                    <strong>Team &amp; Access</strong>, or sign in with an authorized account.
+                  </p>
                 </div>
-              </div>
+              )}
 
               <button
-                type="submit"
+                type="button"
+                onClick={() => void handleGoogleLogin()}
                 disabled={loggingIn}
-                className="site-btn-primary w-full disabled:opacity-60"
+                className="site-btn-primary w-full justify-center gap-3 disabled:opacity-60"
               >
-                <Lock className="h-4 w-4" aria-hidden="true" />
+                <svg className="h-5 w-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    fill="#FFFFFF"
+                    d="M21.35 11.1h-9.17v2.98h5.24c-.23 1.48-1.69 4.35-5.24 4.35-3.15 0-5.73-2.61-5.73-5.83s2.58-5.83 5.73-5.83c1.8 0 3 .77 3.69 1.43l2.51-2.42C16.77 4.28 14.68 3.3 12.18 3.3 7.21 3.3 3.18 7.33 3.18 12.3s4.03 9 9 9c5.19 0 8.64-3.65 8.64-8.79 0-.59-.06-1.04-.14-1.41z"
+                  />
+                </svg>
                 <span>
                   {loggingIn
-                    ? 'Signing in...'
-                    : loginRole === 'admin'
-                    ? 'Sign In as Admin'
-                    : 'Sign In as Staff'}
+                    ? 'Connecting to Google...'
+                    : accessDeniedEmail
+                    ? 'Try Another Google Account'
+                    : 'Sign in with Google'}
                 </span>
               </button>
-            </form>
+
+              {accessDeniedEmail && (
+                <button
+                  type="button"
+                  onClick={() => void handleLogout()}
+                  className="site-btn-outline w-full"
+                >
+                  Sign Out
+                </button>
+              )}
+
+              <p className="border-t border-slate-200 pt-4 text-xs leading-relaxed text-slate-600">
+                Master Admin (<span className="font-semibold text-navy-dark">{MASTER_ADMIN_EMAIL}</span>)
+                can manage enquiries, receipts, certificates, and grant Admin or Staff access to other
+                team members.
+              </p>
+            </div>
           </div>
         </div>
       </section>
@@ -504,7 +536,8 @@ export function AdminDashboardClient() {
         <div className="no-print -mx-4 flex w-[calc(100%+2rem)] flex-col justify-between gap-4 border-y border-slate-200 bg-white p-5 sm:mx-0 sm:w-full sm:flex-row sm:items-center sm:rounded sm:border sm:p-6">
           <div>
             <p className="text-xs font-semibold uppercase tracking-wider text-steel">
-              VR AC Technicians · {role === 'admin' ? 'Admin Portal' : 'Staff Portal'}
+              VR AC Technicians ·{' '}
+              {isMaster ? 'Master Admin' : role === 'admin' ? 'Admin Portal' : 'Staff Portal'}
             </p>
             <h1 className="mt-0.5 text-2xl font-bold text-navy-dark">
               {role === 'staff'
@@ -513,8 +546,15 @@ export function AdminDashboardClient() {
                 ? 'Service Receipt Generator'
                 : adminTab === 'certificate'
                 ? 'Experience Certificate Generator'
+                : adminTab === 'team'
+                ? 'Team Access & Login Logs'
                 : 'Customer Enquiries Dashboard'}
             </h1>
+            {userEmail && (
+              <p className="mt-1 text-xs text-slate-500">
+                Signed in as <span className="font-semibold text-navy-dark">{userName || userEmail}</span> ({userEmail})
+              </p>
+            )}
           </div>
 
           <div className="flex flex-wrap gap-2.5">
@@ -542,14 +582,19 @@ export function AdminDashboardClient() {
               </>
             )}
 
-            <button
-              type="button"
-              onClick={() => void handleLogout(role === 'admin' ? 'staff' : 'admin')}
-              className="site-btn-outline !min-h-[42px] !px-4 !text-sm"
-            >
-              <Users className="h-4 w-4" aria-hidden="true" />
-              <span>{role === 'admin' ? 'Switch to Staff' : 'Switch to Admin'}</span>
-            </button>
+            {isMaster && adminTab === 'team' && (
+              <button
+                type="button"
+                onClick={() => void loadTeamData()}
+                className="site-btn-outline !min-h-[42px] !px-4 !text-sm"
+              >
+                <RefreshCw
+                  className={`h-4 w-4 ${loadingTeam ? 'animate-spin' : ''}`}
+                  aria-hidden="true"
+                />
+                <span>Refresh Team</span>
+              </button>
+            )}
 
             <button
               type="button"
@@ -562,7 +607,7 @@ export function AdminDashboardClient() {
           </div>
         </div>
 
-        {/* Admin Workspace Tabs (Admin sees both Enquiries & Receipt Generator; Staff sees only Receipt Generator) */}
+        {/* Admin Workspace Tabs (Admin sees Enquiries, Receipt, Certificate & Master Team Access; Staff sees only Receipt Generator) */}
         {role === 'admin' && (
           <div
             role="tablist"
@@ -611,12 +656,188 @@ export function AdminDashboardClient() {
               <Award className="h-4 w-4" aria-hidden="true" />
               <span>Certificate Generator</span>
             </button>
+            {isMaster && (
+              <button
+                type="button"
+                role="tab"
+                aria-selected={adminTab === 'team'}
+                onClick={() => setAdminTab('team')}
+                className={`vr-pill-sweep inline-flex min-h-[44px] items-center gap-2 border-b-2 px-4 py-2 text-sm font-bold [--btn-fill:var(--color-steel-soft)] ${
+                  adminTab === 'team'
+                    ? 'border-navy-dark text-navy-dark'
+                    : 'border-transparent text-slate-600 hover:text-navy-dark'
+                }`}
+              >
+                <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+                <span>Team &amp; Access ({accessUsers.length + 1})</span>
+              </button>
+            )}
           </div>
         )}
 
         {(role === 'staff' || adminTab === 'receipt') && <ReceiptGeneratorClient />}
 
         {role === 'admin' && adminTab === 'certificate' && <CertificateGeneratorClient />}
+
+        {isMaster && adminTab === 'team' && (
+          <div className="space-y-6">
+            {/* Add Admin or Staff Member */}
+            <form
+              onSubmit={handleAddTeamMember}
+              className="-mx-4 w-[calc(100%+2rem)] space-y-4 border-y border-slate-200 bg-white p-5 sm:mx-0 sm:w-full sm:rounded sm:border sm:p-6"
+            >
+              <div>
+                <h2 className="text-lg font-bold text-navy-dark">Add Admin or Staff Google Account</h2>
+                <p className="text-sm text-slate-600">
+                  Admins can view Enquiries, Receipts, and Certificates. Staff can access the Receipt Generator only.
+                </p>
+              </div>
+
+              {teamError && (
+                <div
+                  role="alert"
+                  className="rounded border border-red-300 bg-red-50 px-4 py-3 text-sm font-semibold text-red-800"
+                >
+                  {teamError}
+                </div>
+              )}
+              {teamSuccess && (
+                <div
+                  role="status"
+                  className="rounded border border-emerald-300 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-900"
+                >
+                  {teamSuccess}
+                </div>
+              )}
+
+              <div className="grid gap-3 sm:grid-cols-12 sm:items-end">
+                <div className="sm:col-span-6">
+                  <label htmlFor="team-email" className="mb-1 block text-sm font-semibold text-navy-dark">
+                    Google Email Address
+                  </label>
+                  <input
+                    id="team-email"
+                    type="email"
+                    required
+                    placeholder="e.g. technician@gmail.com"
+                    value={teamEmail}
+                    onChange={(e) => setTeamEmail(e.target.value)}
+                    className="site-input !min-h-[44px]"
+                  />
+                </div>
+                <div className="sm:col-span-3">
+                  <label htmlFor="team-role" className="mb-1 block text-sm font-semibold text-navy-dark">
+                    Role
+                  </label>
+                  <select
+                    id="team-role"
+                    value={teamRole}
+                    onChange={(e) => setTeamRole(e.target.value as UserRole)}
+                    className="site-input !min-h-[44px]"
+                  >
+                    <option value="staff">Staff (Receipts Only)</option>
+                    <option value="admin">Admin (Full Access)</option>
+                  </select>
+                </div>
+                <div className="sm:col-span-3">
+                  <button
+                    type="submit"
+                    disabled={teamSaving}
+                    className="site-btn-primary !min-h-[44px] w-full disabled:opacity-60"
+                  >
+                    <UserPlus className="h-4 w-4" aria-hidden="true" />
+                    <span>{teamSaving ? 'Saving...' : 'Grant Access'}</span>
+                  </button>
+                </div>
+              </div>
+            </form>
+
+            {/* Authorized Users List */}
+            <div className="-mx-4 w-[calc(100%+2rem)] divide-y divide-slate-200 overflow-hidden border-y border-slate-200 bg-white sm:mx-0 sm:w-full sm:rounded sm:border">
+              <div className="bg-slate-50 px-5 py-3">
+                <h3 className="text-sm font-bold uppercase tracking-wider text-navy-dark">
+                  Authorized Team Members
+                </h3>
+              </div>
+
+              <div className="flex flex-col justify-between gap-2 px-5 py-4 sm:flex-row sm:items-center">
+                <div>
+                  <p className="font-bold text-navy-dark">{MASTER_ADMIN_EMAIL}</p>
+                  <p className="text-xs text-slate-500">Permanent Master Admin (cannot be removed)</p>
+                </div>
+                <span className="inline-flex w-fit items-center rounded border border-navy-dark bg-navy-dark px-3 py-1 text-xs font-bold uppercase text-white">
+                  Master Admin
+                </span>
+              </div>
+
+              {accessUsers.map((member) => (
+                <div
+                  key={member.email}
+                  className="flex flex-col justify-between gap-3 px-5 py-4 sm:flex-row sm:items-center"
+                >
+                  <div>
+                    <p className="font-semibold text-navy-dark">{member.email}</p>
+                    <p className="text-xs text-slate-500">
+                      Added by {member.addedBy}
+                      {member.updatedAt ? ` · Updated ${formatEnquiryDate(member.updatedAt)}` : ''}
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <select
+                      aria-label={`Role for ${member.email}`}
+                      value={member.role}
+                      onChange={(e) => void handleToggleTeamRole(member, e.target.value as UserRole)}
+                      className="site-input !min-h-[38px] !w-auto !py-1 !text-sm"
+                    >
+                      <option value="staff">Staff</option>
+                      <option value="admin">Admin</option>
+                    </select>
+                    <button
+                      type="button"
+                      onClick={() => void handleRemoveTeamMember(member.email)}
+                      className="inline-flex min-h-[38px] items-center gap-1.5 rounded border border-red-300 bg-white px-3 py-1.5 text-sm font-semibold text-red-700 hover:bg-red-50"
+                    >
+                      <Trash2 className="h-4 w-4" aria-hidden="true" />
+                      <span>Remove</span>
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Recent Google Sign-In Logs */}
+            <div className="-mx-4 w-[calc(100%+2rem)] divide-y divide-slate-200 overflow-hidden border-y border-slate-200 bg-white sm:mx-0 sm:w-full sm:rounded sm:border">
+              <div className="bg-slate-50 px-5 py-3">
+                <h3 className="text-sm font-bold uppercase tracking-wider text-navy-dark">
+                  Recent Google Logins ({loginLogs.length})
+                </h3>
+              </div>
+              {loginLogs.length === 0 ? (
+                <p className="px-5 py-6 text-sm text-slate-600">No login records yet.</p>
+              ) : (
+                loginLogs.map((log) => (
+                  <div
+                    key={log.id}
+                    className="flex flex-col justify-between gap-1 px-5 py-3 text-sm sm:flex-row sm:items-center"
+                  >
+                    <div>
+                      <span className="font-semibold text-navy-dark">{log.name || log.email}</span>
+                      <span className="ml-2 text-xs text-slate-500">{log.email}</span>
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <span className="rounded border border-slate-200 bg-ice-bg px-2 py-0.5 text-xs font-bold uppercase text-navy-dark">
+                        {log.role}
+                      </span>
+                      <span className="text-xs text-slate-500">
+                        {formatEnquiryDate(log.loggedInAt)}
+                      </span>
+                    </div>
+                  </div>
+                ))
+              )}
+            </div>
+          </div>
+        )}
 
         {role === 'admin' && adminTab === 'enquiries' && (
           <div className="space-y-6">

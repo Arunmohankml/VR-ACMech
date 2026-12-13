@@ -1,0 +1,253 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// Firebase Project: terrerium-4da61 (VR AC Technicians)
+//
+// Collection: access_users
+// Document ID: {userEmail} (always lowercase email address)
+// Fields:
+//   - email: string (required, 5..160 chars, must equal {userEmail}, immutable)
+//   - role: string (required, 'admin' | 'staff')
+//   - addedBy: string (required, 1..160 chars)
+//   - createdAt: string (required, ISO 8601 date string, 19..64 chars, immutable)
+//   - updatedAt: string (required, ISO 8601 date string, 19..64 chars)
+//
+// Collection: enquiries
+// Document ID: {enquiryId}
+// Fields:
+//   - name: string (required, 1..120 chars)
+//   - phone: string (required, 8..40 chars)
+//   - email: string (required, 0..160 chars)
+//   - service: string (required, 1..120 chars)
+//   - locality: string (required, 0..160 chars)
+//   - message: string (required, 0..2000 chars)
+//   - status: string (required, 'New' on create; 'New' | 'In Progress' | 'Completed' on update)
+//   - adminNotes: string (required, 0..2000 chars)
+//   - createdAt: string (required, ISO 8601 date string, 19..64 chars, immutable)
+//   - updatedAt: string (required, ISO 8601 date string, 19..64 chars)
+//
+// Collection: login_logs
+// Document ID: {logId}
+// Fields:
+//   - email: string (required, 5..160 chars, must match authenticated user's lowercase email)
+//   - role: string (required, 'admin' | 'staff', must match user's actual role)
+//   - uid: string (optional, must match request.auth.uid)
+//   - displayName: string (optional, 0..120 chars)
+//   - userAgent: string (optional, 0..512 chars)
+//   - createdAt: string | timestamp (optional)
+//   - loggedInAt: string | timestamp (optional)
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isVerifiedEmail() {
+      return isAuthenticated() &&
+        request.auth.token.email_verified == true &&
+        request.auth.token.email is string;
+    }
+
+    function userEmailLower() {
+      return request.auth.token.email.lower();
+    }
+
+    // Master Admin authority derived strictly from verified Auth token
+    function isMaster() {
+      return isVerifiedEmail() &&
+        userEmailLower() == 'vractechnicians@gmail.com';
+    }
+
+    // Admin role check (Master Admin or verified user with role == 'admin' in access_users)
+    function isAdmin() {
+      return isMaster() || (
+        isVerifiedEmail() &&
+        exists(/databases/$(database)/documents/access_users/$(userEmailLower())) &&
+        get(/databases/$(database)/documents/access_users/$(userEmailLower())).data.role == 'admin'
+      );
+    }
+
+    // Staff or Admin role check
+    function isStaffOrAdmin() {
+      return isMaster() || (
+        isVerifiedEmail() &&
+        exists(/databases/$(database)/documents/access_users/$(userEmailLower())) &&
+        get(/databases/$(database)/documents/access_users/$(userEmailLower())).data.role in ['admin', 'staff']
+      );
+    }
+
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    function isValidEmail(email) {
+      return email is string &&
+        email.size() >= 5 &&
+        email.size() <= 160 &&
+        email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$");
+    }
+
+    function isValidDateString(dateStr) {
+      return dateStr is string &&
+        dateStr.size() >= 19 &&
+        dateStr.size() <= 64 &&
+        dateStr.matches("^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$");
+    }
+
+    function isValidOptionalString(field, minLen, maxLen) {
+      return !(field in request.resource.data) || (
+        request.resource.data[field] is string &&
+        request.resource.data[field].size() >= minLen &&
+        request.resource.data[field].size() <= maxLen
+      );
+    }
+
+    function isValidOptionalDateOrTimestamp(field) {
+      return !(field in request.resource.data) ||
+        request.resource.data[field] is timestamp ||
+        isValidDateString(request.resource.data[field]);
+    }
+
+    // ===============================================================
+    // Domain Validators
+    // ===============================================================
+
+    function isValidAccessUser(data, userEmail) {
+      return hasOnlyAllowedFields(['email', 'role', 'addedBy', 'createdAt', 'updatedAt']) &&
+        hasRequiredFields(['email', 'role', 'addedBy', 'createdAt', 'updatedAt']) &&
+        userEmail is string &&
+        userEmail == userEmail.lower() &&
+        isValidEmail(userEmail) &&
+        data.email is string &&
+        data.email == userEmail &&
+        data.role is string &&
+        data.role in ['admin', 'staff'] &&
+        data.addedBy is string &&
+        data.addedBy.size() >= 1 &&
+        data.addedBy.size() <= 160 &&
+        isValidDateString(data.createdAt) &&
+        isValidDateString(data.updatedAt);
+    }
+
+    function isValidEnquiry(data) {
+      return hasOnlyAllowedFields([
+          'name', 'phone', 'email', 'service', 'locality',
+          'message', 'status', 'adminNotes', 'createdAt', 'updatedAt'
+        ]) &&
+        hasRequiredFields([
+          'name', 'phone', 'email', 'service', 'locality',
+          'message', 'status', 'adminNotes', 'createdAt', 'updatedAt'
+        ]) &&
+        data.name is string &&
+        data.name.size() >= 1 &&
+        data.name.size() <= 120 &&
+        data.phone is string &&
+        data.phone.size() >= 8 &&
+        data.phone.size() <= 40 &&
+        data.email is string &&
+        data.email.size() >= 0 &&
+        data.email.size() <= 160 &&
+        data.service is string &&
+        data.service.size() >= 1 &&
+        data.service.size() <= 120 &&
+        data.locality is string &&
+        data.locality.size() >= 0 &&
+        data.locality.size() <= 160 &&
+        data.message is string &&
+        data.message.size() >= 0 &&
+        data.message.size() <= 2000 &&
+        data.status is string &&
+        data.status in ['New', 'In Progress', 'Completed'] &&
+        data.adminNotes is string &&
+        data.adminNotes.size() >= 0 &&
+        data.adminNotes.size() <= 2000 &&
+        isValidDateString(data.createdAt) &&
+        isValidDateString(data.updatedAt);
+    }
+
+    function isValidLoginLog(data) {
+      return hasOnlyAllowedFields([
+          'email', 'role', 'uid', 'displayName', 'userAgent', 'createdAt', 'loggedInAt'
+        ]) &&
+        hasRequiredFields(['email', 'role']) &&
+        data.email is string &&
+        data.email.size() >= 5 &&
+        data.email.size() <= 160 &&
+        data.email == userEmailLower() &&
+        data.role is string &&
+        data.role in ['admin', 'staff'] &&
+        (
+          (isMaster() && data.role == 'admin') ||
+          (
+            exists(/databases/$(database)/documents/access_users/$(userEmailLower())) &&
+            get(/databases/$(database)/documents/access_users/$(userEmailLower())).data.role == data.role
+          )
+        ) &&
+        (!('uid' in data) || (data.uid is string && data.uid == request.auth.uid)) &&
+        isValidOptionalString('displayName', 0, 120) &&
+        isValidOptionalString('userAgent', 0, 512) &&
+        isValidOptionalDateOrTimestamp('createdAt') &&
+        isValidOptionalDateOrTimestamp('loggedInAt');
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    match /access_users/{userEmail} {
+      // Users can read their own access record; Master Admin can read any
+      allow get: if isMaster() || (isVerifiedEmail() && userEmailLower() == userEmail);
+      // Only Master Admin can list, create, update, or delete access records
+      allow list: if isMaster();
+      allow create: if isMaster() && isValidAccessUser(request.resource.data, userEmail);
+      allow update: if isMaster() &&
+        isValidAccessUser(request.resource.data, userEmail) &&
+        areImmutableFieldsUnchanged(['email', 'createdAt']);
+      allow delete: if isMaster();
+    }
+
+    match /enquiries/{enquiryId} {
+      // Public Contact Us form submission (must start with status == 'New')
+      allow create: if isValidEnquiry(request.resource.data) &&
+        request.resource.data.status == 'New';
+      // Only Admins can read, update, or delete enquiries
+      allow read: if isAdmin();
+      allow update: if isAdmin() &&
+        isValidEnquiry(request.resource.data) &&
+        areImmutableFieldsUnchanged(['createdAt']);
+      allow delete: if isAdmin();
+    }
+
+    match /login_logs/{logId} {
+      // Staff and Admins can append their own login log on sign-in
+      allow create: if isStaffOrAdmin() && isValidLoginLog(request.resource.data);
+      // Only Admins can read login logs; logs are append-only (immutable)
+      allow read: if isAdmin();
+      allow update, delete: if false;
+    }
+
+    // Default deny all other collections and subcollections
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
