@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Download, Printer, RotateCcw, SlidersHorizontal } from 'lucide-react';
+import { Calendar, Download, Printer, RotateCcw, SlidersHorizontal } from 'lucide-react';
 import { BUSINESS_INFO } from '../config/business';
 
 interface FieldCalibration {
@@ -36,6 +36,17 @@ function makeCertId(): string {
 
 function getTodayFormatted(): string {
   return new Date().toLocaleDateString('en-IN', {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+  });
+}
+
+function formatIsoDateToDisplay(iso: string): string {
+  if (!iso) return '';
+  const [year, month, day] = iso.split('-').map(Number);
+  if (!year || !month || !day) return iso;
+  return new Date(year, month - 1, day).toLocaleDateString('en-IN', {
     day: '2-digit',
     month: 'short',
     year: 'numeric',
@@ -426,27 +437,75 @@ export function CertificateGeneratorClient() {
             <label htmlFor="cert-from" className="mb-1 block text-sm font-semibold text-navy-dark">
               Employed From
             </label>
-            <input
-              id="cert-from"
-              type="text"
-              placeholder="e.g. 10 Jan 2023"
-              value={fromDate}
-              onChange={(e) => setFromDate(e.target.value)}
-              className="site-input !min-h-[42px]"
-            />
+            <div className="relative">
+              <input
+                id="cert-from"
+                type="text"
+                placeholder="e.g. 10 Jan 2023"
+                value={fromDate}
+                onChange={(e) => setFromDate(e.target.value)}
+                className="site-input !min-h-[42px] !pr-11"
+              />
+              <span
+                title="Choose Employed From date from calendar"
+                className="absolute right-1.5 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded text-slate-500 transition-colors hover:bg-sky-50 hover:text-navy-dark"
+              >
+                <Calendar className="pointer-events-none h-4 w-4" aria-hidden="true" />
+                <input
+                  id="cert-from-picker"
+                  type="date"
+                  aria-label="Choose Employed From date from calendar"
+                  onClick={(e) => {
+                    try {
+                      e.currentTarget.showPicker?.();
+                    } catch {
+                      // Ignore if showPicker is unsupported
+                    }
+                  }}
+                  onChange={(e) => {
+                    if (e.target.value) setFromDate(formatIsoDateToDisplay(e.target.value));
+                  }}
+                  className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
+                />
+              </span>
+            </div>
           </div>
           <div>
             <label htmlFor="cert-to" className="mb-1 block text-sm font-semibold text-navy-dark">
               Employed To
             </label>
-            <input
-              id="cert-to"
-              type="text"
-              placeholder="e.g. 10 Dec 2026"
-              value={toDate}
-              onChange={(e) => setToDate(e.target.value)}
-              className="site-input !min-h-[42px]"
-            />
+            <div className="relative">
+              <input
+                id="cert-to"
+                type="text"
+                placeholder="e.g. 10 Dec 2026"
+                value={toDate}
+                onChange={(e) => setToDate(e.target.value)}
+                className="site-input !min-h-[42px] !pr-11"
+              />
+              <span
+                title="Choose Employed To date from calendar"
+                className="absolute right-1.5 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded text-slate-500 transition-colors hover:bg-sky-50 hover:text-navy-dark"
+              >
+                <Calendar className="pointer-events-none h-4 w-4" aria-hidden="true" />
+                <input
+                  id="cert-to-picker"
+                  type="date"
+                  aria-label="Choose Employed To date from calendar"
+                  onClick={(e) => {
+                    try {
+                      e.currentTarget.showPicker?.();
+                    } catch {
+                      // Ignore if showPicker is unsupported
+                    }
+                  }}
+                  onChange={(e) => {
+                    if (e.target.value) setToDate(formatIsoDateToDisplay(e.target.value));
+                  }}
+                  className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
+                />
+              </span>
+            </div>
           </div>
         </div>
 
