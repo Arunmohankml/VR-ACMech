@@ -109,9 +109,9 @@ export default function HomePage() {
               <div className="vr-float-slow w-full max-w-sm rounded border border-sky-200/80 bg-white/95 p-5 text-navy-dark">
                 <div className="overflow-hidden rounded bg-gradient-to-br from-sky-50 via-cyan-50 to-white p-3">
                   <img
-                    src="/images/ref-split-ac-illustration.webp"
-                    alt="Clean air conditioner delivering cool airflow"
-                    className="mx-auto h-40 w-40 object-contain"
+                    src="/images/hero-ac-unit.png"
+                    alt="Air conditioner outdoor condenser unit"
+                    className="mx-auto h-44 w-full object-contain"
                   />
                 </div>
                 <div className="mt-4">
