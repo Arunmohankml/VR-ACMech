@@ -71,11 +71,11 @@ export default function HomePage() {
               </p>
 
               <h1 className="mt-3 text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl lg:text-[2.75rem]">
-                Reliable AC Service in Chennai
+                AC Service in Chennai
               </h1>
 
               <p className="mt-4 max-w-2xl text-lg leading-relaxed text-sky-50">
-                Dependable doorstep servicing, cleaning, installation, gas refilling, and repairs for
+                Reliable doorstep servicing, cleaning, installation, gas refilling, and repairs for
                 ACs, explained clearly for every customer.
               </p>
 
