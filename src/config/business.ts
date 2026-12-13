@@ -18,7 +18,7 @@ export const BUSINESS_INFO = {
   whatsappDisplay: '+91 8122 130 646',
   emailPlaceholder: 'vractechnicians@example.com',
   addressPlaceholder: 'U V Swaminathan Street, Selayur, Chennai, Tamil Nadu - 600 073',
-  hoursPlaceholder: 'Monday to Sunday: 08:00 AM to 08:00 PM',
+  hoursPlaceholder: 'Open 24/7 (All Days)',
 
   // Google Maps location
   mapLinkUrl:
