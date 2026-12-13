@@ -67,7 +67,7 @@ export default function HomePage() {
           <div className="max-w-2xl">
               <p className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-cyan-200">
                 <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-emerald-400" aria-hidden="true" />
-                <span>AC Service · {BUSINESS_INFO.fullLocation}</span>
+                <span>AC Service · All Over Chennai</span>
               </p>
 
               <h1 className="mt-3 text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl lg:text-[2.75rem]">
