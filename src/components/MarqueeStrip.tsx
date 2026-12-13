@@ -21,7 +21,7 @@ export function MarqueeStrip() {
   return (
     <div
       aria-label="AC services and Chennai areas served"
-      className="border-b border-slate-200 bg-white py-3.5"
+      className="border-b border-sky-200 bg-gradient-to-r from-sky-50 via-cyan-50/70 to-sky-50 py-3.5"
     >
       <div className="vr-marquee-wrap">
         <div className="vr-marquee-track">
@@ -36,13 +36,13 @@ export function MarqueeStrip() {
                   <Link
                     href={item.href}
                     tabIndex={dup === 1 ? -1 : undefined}
-                    className="whitespace-nowrap text-[15px] font-semibold tracking-tight text-navy-dark no-underline transition-colors hover:text-steel"
+                    className="whitespace-nowrap text-[15px] font-semibold tracking-tight text-navy-dark no-underline transition-colors hover:text-sky-600"
                   >
                     {item.label}
                   </Link>
                   <span
                     aria-hidden="true"
-                    className="h-1.5 w-1.5 shrink-0 bg-steel/60"
+                    className="h-2 w-2 shrink-0 rounded-full bg-cyan-500"
                   />
                 </li>
               ))}

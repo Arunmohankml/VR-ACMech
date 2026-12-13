@@ -25,6 +25,18 @@ export const metadata: Metadata = {
 };
 
 const TRUST_ICON_NAMES = ['home', 'handshake', 'shield', 'check'] as const;
+const TRUST_ICON_COLORS = [
+  'text-sky-600',
+  'text-cyan-600',
+  'text-warm',
+  'text-emerald-600',
+] as const;
+const STEP_BORDER_COLORS = [
+  'border-navy-dark',
+  'border-sky-500',
+  'border-cyan-500',
+  'border-emerald-600',
+] as const;
 const WHY_ICON_NAMES = ['wrench', 'handshake', 'clipboard', 'phone'] as const;
 
 const INCLUDED_CHECKS = [
@@ -51,44 +63,75 @@ export default function HomePage() {
         <HeroPhotoBackdrop />
         <div className="site-hero-service-overlay" />
 
-        <div className="site-container relative flex min-h-[440px] items-center py-12 lg:min-h-[500px] lg:py-16">
-          <div className="max-w-2xl">
-            <p className="text-sm font-semibold uppercase tracking-wider text-slate-200">
-              AC Service · {BUSINESS_INFO.fullLocation}
-            </p>
+        <div className="site-container relative flex min-h-[440px] items-center py-12 lg:min-h-[520px] lg:py-16">
+          <div className="grid w-full items-center gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <p className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-cyan-200">
+                <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-emerald-400" aria-hidden="true" />
+                <span>AC Service · {BUSINESS_INFO.fullLocation}</span>
+              </p>
 
-            <h1 className="mt-3 text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl lg:text-[2.75rem]">
-              Reliable AC Service in Chennai
-            </h1>
+              <h1 className="mt-3 text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl lg:text-[2.75rem]">
+                Reliable AC Service in Chennai
+              </h1>
 
-            <p className="mt-4 text-lg leading-relaxed text-slate-200">
-              Dependable doorstep servicing, cleaning, installation, gas refilling, and repairs for
-              ACs, explained clearly for every customer.
-            </p>
+              <p className="mt-4 max-w-2xl text-lg leading-relaxed text-sky-50">
+                Dependable doorstep servicing, cleaning, installation, gas refilling, and repairs for
+                ACs, explained clearly for every customer.
+              </p>
 
-            <div className="mt-7 flex flex-wrap items-center gap-3.5">
-              <a href={BUSINESS_INFO.phoneHref} className="site-btn-warm">
-                <Phone className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-                <span>Call Now: {BUSINESS_INFO.phoneDisplay}</span>
-              </a>
-              <Link href="/services" className="site-btn-white">
-                <span>Our Services</span>
-                <ArrowRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-              </Link>
+              <div className="mt-7 flex flex-wrap items-center gap-3.5">
+                <a href={BUSINESS_INFO.phoneHref} className="site-btn-warm">
+                  <Phone className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+                  <span>Call Now: {BUSINESS_INFO.phoneDisplay}</span>
+                </a>
+                <Link href="/services" className="site-btn-white">
+                  <span>Our Services</span>
+                  <ArrowRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+                </Link>
+              </div>
+
+              <p className="mt-5 text-base text-sky-100">
+                Prefer WhatsApp?{' '}
+                <a
+                  href={getWhatsAppUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 font-semibold text-white underline underline-offset-4 hover:text-cyan-200"
+                >
+                  <WhatsAppIcon variant="brand" className="h-5 w-5" />
+                  <span>Send a quick WhatsApp message</span>
+                </a>
+              </p>
             </div>
 
-            <p className="mt-5 text-base text-slate-200">
-              Prefer WhatsApp?{' '}
-              <a
-                href={getWhatsAppUrl()}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 font-semibold text-white underline underline-offset-4 hover:text-slate-200"
-              >
-                <WhatsAppIcon variant="brand" className="h-5 w-5" />
-                <span>Send a quick WhatsApp message</span>
-              </a>
-            </p>
+            <div className="hidden lg:col-span-5 lg:flex lg:justify-end">
+              <div className="vr-float-slow w-full max-w-sm rounded border border-sky-200/80 bg-white/95 p-5 text-navy-dark">
+                <div className="overflow-hidden rounded bg-gradient-to-br from-sky-50 via-cyan-50 to-white p-3">
+                  <img
+                    src="/images/ref-split-ac-illustration.webp"
+                    alt="Clean air conditioner delivering cool airflow"
+                    className="mx-auto h-40 w-40 object-contain"
+                  />
+                </div>
+                <div className="mt-4">
+                  <p className="text-base font-bold text-navy-dark">
+                    Cooling Care Across Chennai
+                  </p>
+                  <p className="mt-1 text-sm text-slate-600">
+                    Installation, general service, deep cleaning, gas refilling, and repairs.
+                  </p>
+                  <div className="mt-4 grid grid-cols-2 gap-2.5">
+                    <Link href="/services" className="site-btn-outline !min-h-[40px] !text-sm">
+                      8 AC Services
+                    </Link>
+                    <Link href="/contact" className="site-btn-primary !min-h-[40px] !text-sm">
+                      Book Visit
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -104,7 +147,7 @@ export default function HomePage() {
               >
                 <SolidIcon
                   name={TRUST_ICON_NAMES[idx] ?? 'shield'}
-                  className="mt-0.5 h-6 w-6 shrink-0 text-navy-dark"
+                  className={`mt-0.5 h-6 w-6 shrink-0 ${TRUST_ICON_COLORS[idx] ?? 'text-navy-dark'}`}
                 />
                 <div>
                   <h2 className="text-base font-bold text-navy-dark">{item.title}</h2>
@@ -287,8 +330,11 @@ export default function HomePage() {
                 </p>
 
                 <div className="mt-8 grid gap-7 sm:grid-cols-2">
-                  {HOW_IT_WORKS_STEPS.map((item) => (
-                    <div key={item.step} className="border-t-2 border-navy-dark pt-4">
+                  {HOW_IT_WORKS_STEPS.map((item, idx) => (
+                    <div
+                      key={item.step}
+                      className={`border-t-2 pt-4 ${STEP_BORDER_COLORS[idx] ?? 'border-navy-dark'}`}
+                    >
                       <p className="text-sm font-bold tracking-wide text-steel">
                         STEP 0{item.step}
                       </p>

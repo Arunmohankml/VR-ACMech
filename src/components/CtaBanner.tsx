@@ -15,17 +15,17 @@ export function CtaBanner({
   return (
     <section
       aria-label="Contact call to action"
-      className="relative overflow-hidden border-t border-slate-800 bg-navy-dark py-12 text-white lg:py-14"
+      className="relative overflow-hidden border-t border-sky-700 bg-gradient-to-r from-navy-dark via-[#134e86] to-[#0e7490] py-12 text-white lg:py-14"
     >
       <img
         src="/images/ref-ac-indoor-repair.jpg"
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-35"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-30"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-navy-dark/88 via-navy-dark/72 to-navy-dark/45"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-navy-dark/85 via-[#134e86]/75 to-[#0e7490]/55"
       />
 
       <div className="site-container relative">

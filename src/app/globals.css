@@ -391,10 +391,10 @@
     position: absolute;
     inset: 0;
     background: linear-gradient(
-      90deg,
-      rgba(16, 42, 67, 0.78) 0%,
-      rgba(16, 42, 67, 0.54) 50%,
-      rgba(16, 42, 67, 0.22) 100%
+      105deg,
+      rgba(15, 45, 82, 0.88) 0%,
+      rgba(2, 132, 199, 0.56) 55%,
+      rgba(6, 182, 212, 0.25) 100%
     );
   }
 
@@ -571,6 +571,20 @@
   to {
     transform: translate3d(-50%, 0, 0);
   }
+}
+
+@keyframes vrFloatSlow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.vr-float-slow {
+  animation: vrFloatSlow 5.5s ease-in-out infinite;
 }
 
 .vr-page-enter {
