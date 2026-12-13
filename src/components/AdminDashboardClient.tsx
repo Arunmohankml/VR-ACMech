@@ -501,7 +501,7 @@ export function AdminDashboardClient() {
     <section className="site-section bg-ice-bg">
       <div className="site-container space-y-6">
         {/* Top Control Bar */}
-        <div className="no-print flex flex-col justify-between gap-4 rounded border border-slate-200 bg-white p-5 sm:flex-row sm:items-center sm:p-6">
+        <div className="no-print -mx-4 flex w-[calc(100%+2rem)] flex-col justify-between gap-4 border-y border-slate-200 bg-white p-5 sm:mx-0 sm:w-full sm:flex-row sm:items-center sm:rounded sm:border sm:p-6">
           <div>
             <p className="text-xs font-semibold uppercase tracking-wider text-steel">
               VR AC Technicians · {role === 'admin' ? 'Admin Portal' : 'Staff Portal'}
@@ -567,7 +567,7 @@ export function AdminDashboardClient() {
           <div
             role="tablist"
             aria-label="Admin sections"
-            className="no-print flex flex-wrap gap-1 border-b border-slate-300 bg-white px-4 pt-2"
+            className="no-print -mx-4 flex w-[calc(100%+2rem)] flex-wrap gap-1 border-y border-slate-300 bg-white px-4 pt-2 sm:mx-0 sm:w-full sm:border-t-0 sm:border-b"
           >
             <button
               type="button"
@@ -622,7 +622,7 @@ export function AdminDashboardClient() {
           <div className="space-y-6">
 
         {/* Summary Stats Strip */}
-        <div className="grid grid-cols-2 divide-y divide-slate-200 overflow-hidden rounded border border-slate-200 bg-white sm:grid-cols-4 sm:divide-x sm:divide-y-0">
+        <div className="-mx-4 grid w-[calc(100%+2rem)] grid-cols-2 divide-y divide-slate-200 overflow-hidden border-y border-slate-200 bg-white sm:mx-0 sm:w-full sm:grid-cols-4 sm:divide-x sm:divide-y-0 sm:rounded sm:border">
           <div className="p-4 sm:p-5">
             <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
               Total Enquiries
@@ -651,7 +651,7 @@ export function AdminDashboardClient() {
         {showAddForm && (
           <form
             onSubmit={handleAddManual}
-            className="rounded border border-slate-200 bg-white p-5 sm:p-6"
+            className="-mx-4 w-[calc(100%+2rem)] border-y border-slate-200 bg-white p-5 sm:mx-0 sm:w-full sm:rounded sm:border sm:p-6"
           >
             <h2 className="text-lg font-bold text-navy-dark">Record Phone / Walk-in Enquiry</h2>
             <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -730,7 +730,7 @@ export function AdminDashboardClient() {
         )}
 
         {/* Filter, Search, and Sort Toolbar */}
-        <div className="grid gap-3 rounded border border-slate-200 bg-white p-4 sm:grid-cols-12 sm:items-center">
+        <div className="-mx-4 grid w-[calc(100%+2rem)] gap-3 border-y border-slate-200 bg-white p-4 sm:mx-0 sm:w-full sm:grid-cols-12 sm:items-center sm:rounded sm:border">
           <div className="relative sm:col-span-5">
             <Search
               className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
@@ -777,7 +777,7 @@ export function AdminDashboardClient() {
 
         {/* Expandable Enquiries List */}
         {visibleEnquiries.length === 0 ? (
-          <div className="rounded border border-slate-200 bg-white p-10 text-center">
+          <div className="-mx-4 w-[calc(100%+2rem)] border-y border-slate-200 bg-white p-10 text-center sm:mx-0 sm:w-full sm:rounded sm:border">
             <p className="text-lg font-bold text-navy-dark">No enquiries found</p>
             <p className="mt-1.5 text-base text-slate-600">
               {enquiries.length === 0
@@ -786,7 +786,7 @@ export function AdminDashboardClient() {
             </p>
           </div>
         ) : (
-          <div className="divide-y divide-slate-200 overflow-hidden rounded border border-slate-200 bg-white">
+          <div className="-mx-4 w-[calc(100%+2rem)] divide-y divide-slate-200 overflow-hidden border-y border-slate-200 bg-white sm:mx-0 sm:w-full sm:rounded sm:border">
             {visibleEnquiries.map((item) => {
               const isExpanded = expandedId === item.id;
               const noteValue =

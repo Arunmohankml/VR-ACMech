@@ -344,7 +344,7 @@ export function CertificateGeneratorClient() {
   return (
     <div className="grid w-full min-w-0 gap-6 xl:grid-cols-12">
       {/* Left Column: Certificate Inputs & Manual Text Calibrator */}
-      <div className="no-print min-w-0 w-full space-y-5 rounded border border-slate-200 bg-white p-5 sm:p-6 xl:col-span-5">
+      <div className="no-print -mx-4 w-[calc(100%+2rem)] min-w-0 space-y-5 border-y border-slate-200 bg-white p-5 sm:mx-0 sm:w-full sm:rounded sm:border sm:p-6 xl:col-span-5">
         <div className="flex items-center justify-between gap-3 border-b border-slate-200 pb-4">
           <div>
             <h2 className="text-xl font-bold text-navy-dark">Certificate Generator</h2>
@@ -571,7 +571,7 @@ export function CertificateGeneratorClient() {
 
       {/* Right Column: Live Certificate Preview & Download */}
       <div className="min-w-0 w-full space-y-4 xl:col-span-7">
-        <div className="no-print flex flex-wrap items-center justify-between gap-3 rounded border border-slate-200 bg-white p-4">
+        <div className="no-print -mx-4 flex w-[calc(100%+2rem)] flex-wrap items-center justify-between gap-3 border-y border-slate-200 bg-white p-4 sm:mx-0 sm:w-full sm:rounded sm:border">
           <p className="text-sm font-semibold text-navy-dark">
             Live Certificate Preview
           </p>
@@ -595,7 +595,7 @@ export function CertificateGeneratorClient() {
           </div>
         </div>
 
-        <div className="overflow-hidden rounded border border-slate-300 bg-white p-2 sm:p-4">
+        <div className="-mx-4 w-[calc(100%+2rem)] overflow-hidden border-y border-slate-300 bg-white p-2 sm:mx-0 sm:w-full sm:rounded sm:border sm:p-4">
           <canvas
             ref={canvasRef}
             width={CANVAS_W}
