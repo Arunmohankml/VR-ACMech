@@ -132,7 +132,7 @@ export async function recordLoginLog(input: {
   if (!cleanEmail) return;
   await addDoc(collection(firestoreDb, 'login_logs'), {
     email: cleanEmail,
-    name: input.name.trim().slice(0, 120),
+    displayName: input.name.trim().slice(0, 120),
     role: input.role,
     loggedInAt: new Date().toISOString(),
   });
@@ -146,11 +146,11 @@ export async function listLoginLogs(maxRows = 25): Promise<LoginLogRecord[]> {
   );
   const snap = await getDocs(q);
   return snap.docs.map((d) => {
-    const data = d.data() as Partial<LoginLogRecord>;
+    const data = d.data() as Partial<LoginLogRecord> & { displayName?: string };
     return {
       id: d.id,
       email: data.email || '',
-      name: data.name || '',
+      name: data.displayName || data.name || '',
       role: (data.role === 'admin' ? 'admin' : 'staff') as UserRole,
       loggedInAt: data.loggedInAt || '',
     };
