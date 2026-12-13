@@ -64,8 +64,7 @@ export default function HomePage() {
         <div className="site-hero-service-overlay" />
 
         <div className="site-container relative flex min-h-[440px] items-center py-12 lg:min-h-[520px] lg:py-16">
-          <div className="grid w-full items-center gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-7">
+          <div className="max-w-2xl">
               <p className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-cyan-200">
                 <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-emerald-400" aria-hidden="true" />
                 <span>AC Service · {BUSINESS_INFO.fullLocation}</span>
@@ -103,35 +102,6 @@ export default function HomePage() {
                   <span>Send a quick WhatsApp message</span>
                 </a>
               </p>
-            </div>
-
-            <div className="hidden lg:col-span-5 lg:flex lg:justify-end">
-              <div className="vr-float-slow w-full max-w-sm rounded border border-sky-200/80 bg-white/95 p-5 text-navy-dark">
-                <div className="overflow-hidden rounded bg-gradient-to-br from-sky-50 via-cyan-50 to-white p-3">
-                  <img
-                    src="/images/hero-ac-unit.png"
-                    alt="Air conditioner outdoor condenser unit"
-                    className="mx-auto h-44 w-full object-contain"
-                  />
-                </div>
-                <div className="mt-4">
-                  <p className="text-base font-bold text-navy-dark">
-                    Cooling Care Across Chennai
-                  </p>
-                  <p className="mt-1 text-sm text-slate-600">
-                    Installation, general service, deep cleaning, gas refilling, and repairs.
-                  </p>
-                  <div className="mt-4 grid grid-cols-2 gap-2.5">
-                    <Link href="/services" className="site-btn-outline !min-h-[40px] !text-sm">
-                      8 AC Services
-                    </Link>
-                    <Link href="/contact" className="site-btn-primary !min-h-[40px] !text-sm">
-                      Book Visit
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            </div>
           </div>
         </div>
       </section>
