@@ -2,16 +2,16 @@
 
 @theme {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --color-navy-dark: #102a43;
-  --color-navy: #1b3b5f;
-  --color-steel: #1e4e79;
-  --color-steel-soft: #eef4f9;
-  --color-ice-bg: #f7f9fc;
-  --color-border-hairline: #d9e2ec;
-  --color-warm: #b45309;
-  --color-warm-hover: #92400e;
-  --color-whatsapp: #166534;
-  --color-whatsapp-hover: #14532d;
+  --color-navy-dark: #0f2d52;
+  --color-navy: #164479;
+  --color-steel: #0284c7;
+  --color-steel-soft: #e0f2fe;
+  --color-ice-bg: #f0f9ff;
+  --color-border-hairline: #bae6fd;
+  --color-warm: #ea580c;
+  --color-warm-hover: #c2410c;
+  --color-whatsapp: #16a34a;
+  --color-whatsapp-hover: #15803d;
 }
 
 @layer base {

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react';
 import {
+  Award,
   ChevronDown,
   Eye,
   EyeOff,
@@ -20,6 +21,7 @@ import { AC_SERVICES } from '../data/services';
 import type { UserRole } from '../lib/adminAuth';
 import { setStoredAuthState } from '../lib/adminClientAuth';
 import type { EnquiryRecord, EnquiryStatus } from '../lib/enquiryStore';
+import { CertificateGeneratorClient } from './CertificateGeneratorClient';
 import { ReceiptGeneratorClient } from './ReceiptGeneratorClient';
 import { WhatsAppIcon } from './WhatsAppIcon';
 
@@ -74,7 +76,7 @@ export function AdminDashboardClient() {
   const [authenticated, setAuthenticated] = useState(false);
   const [role, setRole] = useState<UserRole | null>(null);
   const [loginRole, setLoginRole] = useState<UserRole>('admin');
-  const [adminTab, setAdminTab] = useState<'enquiries' | 'receipt'>('enquiries');
+  const [adminTab, setAdminTab] = useState<'enquiries' | 'receipt' | 'certificate'>('enquiries');
 
   // Login fields
   const [username, setUsername] = useState('');
@@ -509,6 +511,8 @@ export function AdminDashboardClient() {
                 ? 'Staff Receipt Generator'
                 : adminTab === 'receipt'
                 ? 'Service Receipt Generator'
+                : adminTab === 'certificate'
+                ? 'Experience Certificate Generator'
                 : 'Customer Enquiries Dashboard'}
             </h1>
           </div>
@@ -593,10 +597,26 @@ export function AdminDashboardClient() {
               <FileText className="h-4 w-4" aria-hidden="true" />
               <span>Receipt Generator</span>
             </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={adminTab === 'certificate'}
+              onClick={() => setAdminTab('certificate')}
+              className={`vr-pill-sweep inline-flex min-h-[44px] items-center gap-2 border-b-2 px-4 py-2 text-sm font-bold [--btn-fill:var(--color-steel-soft)] ${
+                adminTab === 'certificate'
+                  ? 'border-navy-dark text-navy-dark'
+                  : 'border-transparent text-slate-600 hover:text-navy-dark'
+              }`}
+            >
+              <Award className="h-4 w-4" aria-hidden="true" />
+              <span>Certificate Generator</span>
+            </button>
           </div>
         )}
 
         {(role === 'staff' || adminTab === 'receipt') && <ReceiptGeneratorClient />}
+
+        {role === 'admin' && adminTab === 'certificate' && <CertificateGeneratorClient />}
 
         {role === 'admin' && adminTab === 'enquiries' && (
           <div className="space-y-6">

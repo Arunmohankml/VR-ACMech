@@ -18,17 +18,21 @@ const HERO_SLIDES = [
 ];
 
 /**
- * Smooth crossfading hero photography backdrop.
- * Respects prefers-reduced-motion by staying on the primary photo.
+ * Hero background video with smooth crossfading AC photography fallback.
+ * Respects prefers-reduced-motion.
  */
 export function HeroPhotoBackdrop() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [reducedMotion, setReducedMotion] = useState(false);
 
   useEffect(() => {
     const prefersReduced =
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) return;
+    if (prefersReduced) {
+      setReducedMotion(true);
+      return;
+    }
 
     const timer = window.setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % HERO_SLIDES.length);
@@ -53,6 +57,20 @@ export function HeroPhotoBackdrop() {
           />
         );
       })}
+
+      {!reducedMotion && (
+        <video
+          autoPlay
+          muted
+          loop
+          playsInline
+          poster="/images/ref-ac-hero.jpg"
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
+        >
+          <source src="/videos/hero-ac.mp4" type="video/mp4" />
+        </video>
+      )}
     </>
   );
 }
