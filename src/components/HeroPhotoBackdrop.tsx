@@ -1,58 +1,55 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-
-const HERO_SLIDES = [
-  {
-    src: '/images/ref-ac-hero.jpg',
-    alt: 'Technician checking a wall-mounted AC unit in Chennai',
-  },
-  {
-    src: '/images/ref-ac-indoor-repair.jpg',
-    alt: 'Technician inspecting indoor AC cooling fins',
-  },
-  {
-    src: '/images/ref-ac-filter-clean.jpg',
-    alt: 'Technician cleaning AC air filters',
-  },
-];
+import { useEffect, useRef } from 'react';
 
 /**
- * Lively crossfading Hero background photography with gentle Ken Burns motion.
- * Respects prefers-reduced-motion.
+ * Full-bleed Hero background video with poster fallback.
+ * Respects prefers-reduced-motion by pausing playback on reduced-motion devices.
  */
 export function HeroPhotoBackdrop() {
-  const [activeIndex, setActiveIndex] = useState(0);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
 
   useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
     const prefersReduced =
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) return;
 
-    const timer = window.setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % HERO_SLIDES.length);
-    }, 4500);
+    if (prefersReduced) {
+      video.pause();
+      return;
+    }
 
-    return () => window.clearInterval(timer);
+    const playPromise = video.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(() => {
+        // Ignore autoplay restrictions; poster image remains visible.
+      });
+    }
   }, []);
 
   return (
     <>
-      {HERO_SLIDES.map((slide, idx) => {
-        const active = idx === activeIndex;
-        return (
-          <img
-            key={slide.src}
-            src={slide.src}
-            alt={idx === 0 ? slide.alt : ''}
-            aria-hidden={idx !== 0}
-            className={`absolute inset-0 h-full w-full object-cover object-center transition-all duration-1000 ease-out ${
-              active ? 'scale-[1.05] opacity-100' : 'scale-100 opacity-0'
-            }`}
-          />
-        );
-      })}
+      <img
+        src="/images/ref-ac-hero.jpg"
+        alt="Technician checking a wall-mounted AC unit in Chennai"
+        className="absolute inset-0 h-full w-full object-cover object-center"
+      />
+      <video
+        ref={videoRef}
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="auto"
+        poster="/images/ref-ac-hero.jpg"
+        aria-hidden="true"
+        className="absolute inset-0 h-full w-full object-cover object-center"
+      >
+        <source src="/videos/hero-ac.mp4" type="video/mp4" />
+      </video>
     </>
   );
 }
