@@ -73,10 +73,7 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 bg-white">
       <div className="hidden border-b border-slate-800 bg-navy-dark text-white lg:block">
-        <div className="site-container flex h-10 items-center justify-between text-sm">
-          <p className="text-slate-200">
-            AC Service · {BUSINESS_INFO.fullLocation}
-          </p>
+        <div className="site-container flex h-10 items-center justify-end text-sm">
           <div className="flex items-center gap-6">
             <a
               href={BUSINESS_INFO.phoneHref}
