@@ -142,30 +142,21 @@ export default function ContactPage() {
                 <div className="flex flex-1 flex-col justify-between p-6 sm:p-8">
                   <div>
                     <h2 className="text-2xl font-bold text-navy-dark">
-                      Chennai Service Location
+                      Chennai Office Location
                     </h2>
                     <p className="mt-1.5 text-base text-slate-600">
-                      {BUSINESS_INFO.mapEmbedNote}. Replace this box with a Google Maps embed once
-                      your final shop pin is ready.
+                      {BUSINESS_INFO.mapEmbedNote}. Doorstep AC service available across Chennai.
                     </p>
 
-                    <div className="mt-5 flex h-56 flex-col items-center justify-center rounded border border-dashed border-slate-300 bg-ice-bg p-6 text-center">
-                      <MapPin className="h-8 w-8 text-navy-dark" strokeWidth={1.75} aria-hidden="true" />
-                      <p className="mt-3 text-lg font-bold text-navy-dark">
-                        {BUSINESS_INFO.name}, Selayur
-                      </p>
-                      <p className="mt-1 text-sm text-slate-600">
-                        U V Swaminathan Street, Selayur, Chennai - 600 073
-                      </p>
-                      <a
-                        href={BUSINESS_INFO.mapLinkUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="site-btn-outline mt-4"
-                      >
-                        <span>Open in Google Maps</span>
-                        <ExternalLink className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-                      </a>
+                    <div className="mt-5 overflow-hidden rounded border border-slate-200 bg-ice-bg">
+                      <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4398.04792011625!2d80.2191939!3d13.043157!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a5266e4faabdb47%3A0x84999607c942eed8!2sSwaminathan%20St%2C%20Vivekanandapuram%2C%20West%20Mambalam%2C%20Chennai%2C%20Tamil%20Nadu%20600033!5e1!3m2!1sen!2sin!4v1797178150396!5m2!1sen!2sin"
+                        title="VR AC Technicians Google Maps Location"
+                        className="h-72 w-full border-0"
+                        allowFullScreen
+                        loading="lazy"
+                        referrerPolicy="strict-origin-when-cross-origin"
+                      />
                     </div>
                   </div>
 
