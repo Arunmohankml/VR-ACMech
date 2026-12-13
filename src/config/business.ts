@@ -7,7 +7,7 @@ export const BUSINESS_INFO = {
   city: 'Chennai',
   state: 'Tamil Nadu',
   country: 'India',
-  fullLocation: 'Selayur, Chennai, Tamil Nadu - 600 073',
+  fullLocation: 'Chennai, Tamil Nadu - 600 073',
 
   // Primary & secondary contact numbers
   phoneDisplay: '+91 8122 130 646',
@@ -29,7 +29,7 @@ export const BUSINESS_INFO = {
   aboutPlaceholders: {
     established: '2020',
     serviceFocus: 'AC Installation, Servicing & Repair',
-    serviceArea: 'Selayur, Tambaram & Across Chennai',
+    serviceArea: 'Across Chennai',
     teamNote: 'Dedicated AC technicians serving Chennai customers since 2020.',
   },
 } as const;

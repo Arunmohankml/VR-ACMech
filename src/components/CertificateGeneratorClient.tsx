@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Calendar, Download, Printer, RotateCcw, SlidersHorizontal } from 'lucide-react';
-import { BUSINESS_INFO } from '../config/business';
 
 interface FieldCalibration {
   fontSize: number;
@@ -14,8 +13,8 @@ type CalibratedFieldKey = 'fullName' | 'dates' | 'issueDate' | 'refNo' | 'signat
 
 const DEFAULT_CALIBRATION: Record<CalibratedFieldKey, FieldCalibration> = {
   fullName: { fontSize: 34, offsetX: 0, offsetY: 0 },
-  dates: { fontSize: 22, offsetX: 0, offsetY: 0 },
-  issueDate: { fontSize: 18, offsetX: 0, offsetY: 0 },
+  dates: { fontSize: 21, offsetX: 0, offsetY: 0 },
+  issueDate: { fontSize: 17, offsetX: 0, offsetY: 0 },
   refNo: { fontSize: 14, offsetX: 0, offsetY: 0 },
   signatory: { fontSize: 15, offsetX: 0, offsetY: 0 },
 };
@@ -25,7 +24,7 @@ const FIELD_LABELS: Record<CalibratedFieldKey, string> = {
   dates: 'From / To Employment Dates',
   issueDate: 'Certificate Issue Date',
   refNo: 'Certificate / Ref. No.',
-  signatory: 'Signatory Name & Designation',
+  signatory: 'Signatory Names & Designations',
 };
 
 function makeCertId(): string {
@@ -63,8 +62,10 @@ export function CertificateGeneratorClient() {
   const [lastName, setLastName] = useState('');
   const [fromDate, setFromDate] = useState('');
   const [toDate, setToDate] = useState('');
-  const [signatoryName, setSignatoryName] = useState('Authorized Signatory');
-  const [signatoryDesignation, setSignatoryDesignation] = useState('Managing Director');
+  const [leftSignatoryName, setLeftSignatoryName] = useState('REJOHN VINCE');
+  const [leftSignatoryDesignation, setLeftSignatoryDesignation] = useState('CEO');
+  const [signatoryName, setSignatoryName] = useState('REJO VINCE');
+  const [signatoryDesignation, setSignatoryDesignation] = useState('MANAGING DIRECTOR');
 
   const [calibratorOpen, setCalibratorOpen] = useState(true);
   const [selectedField, setSelectedField] = useState<CalibratedFieldKey>('fullName');
@@ -107,73 +108,107 @@ export function CertificateGeneratorClient() {
       if (logoRef.current) {
         ctx.save();
         ctx.globalAlpha = 0.06;
-        const wmW = 680;
+        const wmW = 860;
         const wmH = (logoRef.current.height / Math.max(1, logoRef.current.width)) * wmW;
-        ctx.drawImage(logoRef.current, (W - wmW) / 2, (H - wmH) / 2 + 20, wmW, wmH);
+        ctx.drawImage(logoRef.current, (W - wmW) / 2, (H - wmH) / 2 + 25, wmW, wmH);
         ctx.restore();
       }
 
       // Top center official logo + brand heading
       if (logoRef.current) {
-        const logoH = 74;
+        const logoH = 92;
         const logoW = (logoRef.current.width / Math.max(1, logoRef.current.height)) * logoH;
-        ctx.drawImage(logoRef.current, (W - logoW) / 2, 72, logoW, logoH);
+        ctx.drawImage(logoRef.current, (W - logoW) / 2, 74, logoW, logoH);
       }
 
       ctx.textAlign = 'center';
       ctx.fillStyle = '#102A43';
-      ctx.font = 'bold 28px Inter, Arial, sans-serif';
-      ctx.fillText('VR AC TECHNICIANS', W / 2, 182);
+      ctx.font = 'bold 31px Inter, Arial, sans-serif';
+      ctx.fillText('VR AC TECHNICIANS', W / 2, 204);
 
       ctx.fillStyle = '#475569';
-      ctx.font = '600 16px Inter, Arial, sans-serif';
-      ctx.fillText('AC Specialists and Technicians', W / 2, 208);
+      ctx.font = '600 17px Inter, Arial, sans-serif';
+      ctx.fillText('AC Specialists and Technicians', W / 2, 232);
 
-      // Top-right Issue Date (Calibratable)
+      // Left Ref. No. with underline (Calibratable)
+      const refCal = calibration.refNo;
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#102A43';
+      ctx.font = 'bold 15px Inter, Arial, sans-serif';
+      ctx.fillText('Ref. No:', 104, 330);
+
+      ctx.strokeStyle = '#1E293B';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(168, 334);
+      ctx.lineTo(352, 334);
+      ctx.stroke();
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#0F2D52';
+      ctx.font = `bold ${refCal.fontSize}px Inter, Arial, sans-serif`;
+      ctx.fillText(certId || '', 260 + refCal.offsetX, 326 + refCal.offsetY);
+
+      // Right Issue Date with underline (Calibratable)
       const dateCal = calibration.issueDate;
-      ctx.textAlign = 'right';
-      ctx.fillStyle = '#1E293B';
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#102A43';
+      ctx.font = 'bold 20px Inter, Arial, sans-serif';
+      ctx.fillText('Date:', W - 304, 330);
+
+      ctx.strokeStyle = '#1E293B';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(W - 246, 334);
+      ctx.lineTo(W - 96, 334);
+      ctx.stroke();
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#0F2D52';
       ctx.font = `600 ${dateCal.fontSize}px Inter, Arial, sans-serif`;
-      ctx.fillText(
-        `Date: ${issueDate || '____________'}`,
-        W - 96 + dateCal.offsetX,
-        295 + dateCal.offsetY
-      );
+      ctx.fillText(issueDate || '', W - 171 + dateCal.offsetX, 326 + dateCal.offsetY);
 
       // Main Certificate Title
       ctx.textAlign = 'center';
       ctx.fillStyle = '#102A43';
       ctx.font = 'bold 42px Georgia, "Times New Roman", serif';
-      ctx.fillText('SERVICE / EXPERIENCE CERTIFICATE', W / 2, 376);
+      ctx.fillText('SERVICE CERTIFICATE', W / 2, 404);
 
-      // Decorative diamond divider
+      // Decorative diamond divider with end circles
       ctx.strokeStyle = '#102A43';
       ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.moveTo(W / 2 - 200, 408);
-      ctx.lineTo(W / 2 - 20, 408);
-      ctx.moveTo(W / 2 + 20, 408);
-      ctx.lineTo(W / 2 + 200, 408);
+      ctx.moveTo(W / 2 - 200, 434);
+      ctx.lineTo(W / 2 - 22, 434);
+      ctx.moveTo(W / 2 + 22, 434);
+      ctx.lineTo(W / 2 + 200, 434);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(W / 2 - 203, 434, 3.5, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(W / 2 + 203, 434, 3.5, 0, Math.PI * 2);
       ctx.stroke();
 
       ctx.fillStyle = '#102A43';
       ctx.save();
-      ctx.translate(W / 2, 408);
+      ctx.translate(W / 2, 434);
       ctx.rotate(Math.PI / 4);
-      ctx.fillRect(-8, -8, 16, 16);
+      ctx.fillRect(-9, -9, 18, 18);
       ctx.restore();
 
       // Body copy
       ctx.fillStyle = '#1E293B';
       ctx.font = '26px Georgia, "Times New Roman", serif';
-      ctx.fillText('This is to certify that', W / 2, 472);
+      ctx.fillText('This is to certify that', W / 2, 490);
 
       // Candidate Full Name line + Calibratable Name
       ctx.strokeStyle = '#1E293B';
-      ctx.lineWidth = 2;
+      ctx.lineWidth = 2.5;
       ctx.beginPath();
-      ctx.moveTo(W / 2 - 330, 546);
-      ctx.lineTo(W / 2 + 330, 546);
+      ctx.moveTo(W / 2 - 330, 554);
+      ctx.lineTo(W / 2 + 330, 554);
       ctx.stroke();
 
       const nameCal = calibration.fullName;
@@ -182,7 +217,7 @@ export function CertificateGeneratorClient() {
       ctx.fillText(
         fullName || 'Technician Full Name',
         W / 2 + nameCal.offsetX,
-        536 + nameCal.offsetY
+        544 + nameCal.offsetY
       );
 
       // Employment line
@@ -196,93 +231,76 @@ export function CertificateGeneratorClient() {
 
       // From / To underlines + Calibratable Dates
       ctx.strokeStyle = '#1E293B';
-      ctx.lineWidth = 1.8;
+      ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.moveTo(W / 2 - 260, 668);
-      ctx.lineTo(W / 2 - 25, 668);
-      ctx.moveTo(W / 2 + 25, 668);
-      ctx.lineTo(W / 2 + 260, 668);
+      ctx.moveTo(W / 2 - 245, 664);
+      ctx.lineTo(W / 2 - 22, 664);
+      ctx.moveTo(W / 2 + 22, 664);
+      ctx.lineTo(W / 2 + 245, 664);
       ctx.stroke();
 
       ctx.fillStyle = '#1E293B';
       ctx.font = '24px Georgia, "Times New Roman", serif';
-      ctx.fillText('to', W / 2, 666);
+      ctx.fillText('to', W / 2, 662);
+      ctx.fillText('.', W / 2 + 252, 664);
 
       const datesCal = calibration.dates;
       ctx.fillStyle = '#0F2D52';
       ctx.font = `600 ${datesCal.fontSize}px Inter, Arial, sans-serif`;
       ctx.fillText(
         fromDate.trim() || 'Start Date',
-        W / 2 - 142 + datesCal.offsetX,
-        658 + datesCal.offsetY
+        W / 2 - 134 + datesCal.offsetX,
+        654 + datesCal.offsetY
       );
       ctx.fillText(
         toDate.trim() || 'End Date',
-        W / 2 + 142 + datesCal.offsetX,
-        658 + datesCal.offsetY
+        W / 2 + 134 + datesCal.offsetX,
+        654 + datesCal.offsetY
       );
 
       // Character & closing paragraph
       ctx.fillStyle = '#1E293B';
       ctx.font = '24px Georgia, "Times New Roman", serif';
       ctx.fillText(
-        'We found the technician to be hardworking, punctual, sincere, and of good moral',
+        'We found the technician hardworking, punctual, sincere, and of good moral',
         W / 2,
-        728
+        718
       );
       ctx.fillText(
         'character. We wish them all the best in their future endeavors.',
         W / 2,
-        772
+        766
       );
 
-      // Bottom-left Ref. No. (Calibratable) & company address
-      const refCal = calibration.refNo;
-      ctx.textAlign = 'left';
-      ctx.fillStyle = '#102A43';
-      ctx.font = `bold ${refCal.fontSize}px Inter, Arial, sans-serif`;
-      ctx.fillText(
-        `Ref. No.: ${certId || 'VR-CERT'}`,
-        72 + refCal.offsetX,
-        858 + refCal.offsetY
-      );
-
-      ctx.fillStyle = '#334155';
-      ctx.font = '13px Inter, Arial, sans-serif';
-      ctx.fillText(BUSINESS_INFO.name, 72, 886);
-      ctx.fillText(BUSINESS_INFO.addressPlaceholder, 72, 906);
-      ctx.fillText(BUSINESS_INFO.phoneDisplay, 72, 926);
-
-      // Bottom-center issuer text
-      ctx.textAlign = 'center';
-      ctx.fillStyle = '#64748B';
-      ctx.font = '13px Inter, Arial, sans-serif';
-      ctx.fillText(`Issued by ${BUSINESS_INFO.name}`, W / 2, 920);
-
-      // Bottom-right Signatory Block (Calibratable)
+      // Bottom-left & Bottom-right Signatory Blocks (Calibratable)
       const sigCal = calibration.signatory;
-      const sigCenterX = W - 210 + sigCal.offsetX;
-      const sigBaseY = 852 + sigCal.offsetY;
+      const leftSigX = 270 + sigCal.offsetX;
+      const rightSigX = W - 270 + sigCal.offsetX;
+      const sigBaseY = 858 + sigCal.offsetY;
 
-      ctx.strokeStyle = '#102A43';
-      ctx.lineWidth = 1.6;
+      ctx.strokeStyle = '#475569';
+      ctx.lineWidth = 1.2;
       ctx.beginPath();
-      ctx.moveTo(sigCenterX - 130, sigBaseY - 26);
-      ctx.lineTo(sigCenterX + 130, sigBaseY - 26);
+      ctx.moveTo(leftSigX - 120, sigBaseY - 26);
+      ctx.lineTo(leftSigX + 120, sigBaseY - 26);
+      ctx.moveTo(rightSigX - 120, sigBaseY - 26);
+      ctx.lineTo(rightSigX + 120, sigBaseY - 26);
       ctx.stroke();
 
       ctx.textAlign = 'center';
       ctx.fillStyle = '#102A43';
       ctx.font = `bold ${sigCal.fontSize}px Inter, Arial, sans-serif`;
-      ctx.fillText(signatoryName.trim() || 'Authorized Signatory', sigCenterX, sigBaseY);
+      ctx.fillText(leftSignatoryName.trim() || 'REJOHN VINCE', leftSigX, sigBaseY);
+      ctx.fillText(signatoryName.trim() || 'REJO VINCE', rightSigX, sigBaseY);
 
-      ctx.fillStyle = '#475569';
-      ctx.font = `600 ${Math.max(11, sigCal.fontSize - 2)}px Inter, Arial, sans-serif`;
-      ctx.fillText(signatoryDesignation.trim() || 'Designation', sigCenterX, sigBaseY + 22);
-
-      ctx.fillStyle = '#B45309';
-      ctx.font = 'bold 13px Inter, Arial, sans-serif';
-      ctx.fillText('VR AC TECHNICIANS', sigCenterX, sigBaseY + 46);
+      ctx.fillStyle = '#102A43';
+      ctx.font = `bold ${Math.max(11, sigCal.fontSize - 1)}px Inter, Arial, sans-serif`;
+      ctx.fillText(leftSignatoryDesignation.trim() || 'CEO', leftSigX, sigBaseY + 24);
+      ctx.fillText(
+        signatoryDesignation.trim() || 'MANAGING DIRECTOR',
+        rightSigX,
+        sigBaseY + 24
+      );
     },
     [
       calibration,
@@ -290,6 +308,8 @@ export function CertificateGeneratorClient() {
       fromDate,
       fullName,
       issueDate,
+      leftSignatoryDesignation,
+      leftSignatoryName,
       signatoryDesignation,
       signatoryName,
       toDate,
@@ -511,8 +531,32 @@ export function CertificateGeneratorClient() {
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
+            <label htmlFor="cert-lsign" className="mb-1 block text-sm font-semibold text-navy-dark">
+              Left Signatory Name
+            </label>
+            <input
+              id="cert-lsign"
+              type="text"
+              value={leftSignatoryName}
+              onChange={(e) => setLeftSignatoryName(e.target.value)}
+              className="site-input !min-h-[42px]"
+            />
+          </div>
+          <div>
+            <label htmlFor="cert-ldesig" className="mb-1 block text-sm font-semibold text-navy-dark">
+              Left Designation
+            </label>
+            <input
+              id="cert-ldesig"
+              type="text"
+              value={leftSignatoryDesignation}
+              onChange={(e) => setLeftSignatoryDesignation(e.target.value)}
+              className="site-input !min-h-[42px]"
+            />
+          </div>
+          <div>
             <label htmlFor="cert-sign" className="mb-1 block text-sm font-semibold text-navy-dark">
-              Signatory Name
+              Right Signatory Name
             </label>
             <input
               id="cert-sign"
@@ -524,7 +568,7 @@ export function CertificateGeneratorClient() {
           </div>
           <div>
             <label htmlFor="cert-desig" className="mb-1 block text-sm font-semibold text-navy-dark">
-              Designation
+              Right Designation
             </label>
             <input
               id="cert-desig"
