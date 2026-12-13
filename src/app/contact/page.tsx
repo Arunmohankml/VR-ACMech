@@ -134,9 +134,6 @@ export default function ContactPage() {
                     loading="lazy"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-navy-dark/90 via-navy-dark/45 to-transparent" />
-                  <p className="absolute bottom-3 left-6 text-sm font-semibold uppercase tracking-wider text-white">
-                    Doorstep Service · Chennai, Tamil Nadu
-                  </p>
                 </div>
 
                 <div className="flex flex-1 flex-col justify-between p-6 sm:p-8">
