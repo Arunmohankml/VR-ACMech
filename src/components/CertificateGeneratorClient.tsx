@@ -342,9 +342,9 @@ export function CertificateGeneratorClient() {
   const activeCal = calibration[selectedField];
 
   return (
-    <div className="grid gap-6 xl:grid-cols-12">
+    <div className="grid w-full min-w-0 gap-6 xl:grid-cols-12">
       {/* Left Column: Certificate Inputs & Manual Text Calibrator */}
-      <div className="no-print space-y-5 rounded border border-slate-200 bg-white p-5 sm:p-6 xl:col-span-5">
+      <div className="no-print min-w-0 w-full space-y-5 rounded border border-slate-200 bg-white p-5 sm:p-6 xl:col-span-5">
         <div className="flex items-center justify-between gap-3 border-b border-slate-200 pb-4">
           <div>
             <h2 className="text-xl font-bold text-navy-dark">Certificate Generator</h2>
@@ -570,7 +570,7 @@ export function CertificateGeneratorClient() {
       </div>
 
       {/* Right Column: Live Certificate Preview & Download */}
-      <div className="space-y-4 xl:col-span-7">
+      <div className="min-w-0 w-full space-y-4 xl:col-span-7">
         <div className="no-print flex flex-wrap items-center justify-between gap-3 rounded border border-slate-200 bg-white p-4">
           <p className="text-sm font-semibold text-navy-dark">
             Live Certificate Preview

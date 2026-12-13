@@ -343,9 +343,9 @@ export function ReceiptGeneratorClient() {
   }
 
   return (
-    <div className="grid gap-6 xl:grid-cols-12">
+    <div className="grid w-full min-w-0 gap-6 xl:grid-cols-12">
       {/* Left: Mobile & PC Friendly Receipt Form */}
-      <div className="no-print space-y-5 rounded border border-slate-200 bg-white p-5 sm:p-6 xl:col-span-5">
+      <div className="no-print -mx-4 w-[calc(100%+2rem)] min-w-0 space-y-5 border-y border-slate-200 bg-white px-4 py-5 sm:mx-0 sm:w-full sm:rounded sm:border sm:p-6 xl:col-span-5">
         <div className="flex items-center justify-between gap-3 border-b border-slate-200 pb-4">
           <div>
             <h2 className="text-xl font-bold text-navy-dark">Receipt Generator</h2>
@@ -599,8 +599,8 @@ export function ReceiptGeneratorClient() {
       </div>
 
       {/* Right: Export Actions + Printable Live Receipt Sheet */}
-      <div className="space-y-4 xl:col-span-7">
-        <div className="no-print flex flex-wrap items-center justify-between gap-3 rounded border border-slate-200 bg-white p-4">
+      <div className="min-w-0 w-full space-y-4 xl:col-span-7">
+        <div className="no-print -mx-4 flex w-[calc(100%+2rem)] flex-wrap items-center justify-between gap-3 border-y border-slate-200 bg-white px-4 py-4 sm:mx-0 sm:w-full sm:rounded sm:border sm:p-4">
           <p className="text-sm font-semibold text-navy-dark">
             Live Receipt Preview (Print PDF or Download PNG)
           </p>
@@ -628,7 +628,7 @@ export function ReceiptGeneratorClient() {
         {/* Printable Receipt Sheet */}
         <div
           id="vr-receipt-sheet"
-          className="overflow-hidden rounded border border-slate-300 bg-white"
+          className="-mx-4 w-[calc(100%+2rem)] overflow-hidden border-y border-slate-300 bg-white sm:mx-0 sm:w-full sm:rounded sm:border"
         >
           <div className="h-2.5 bg-navy-dark" />
 
