@@ -321,15 +321,6 @@ export function CertificateGeneratorClient() {
       drawSigImg(sigRejohnRef.current, leftSigX, sigBaseY - 22);
       drawSigImg(sigRijoRef.current, rightSigX, sigBaseY - 22);
 
-      ctx.strokeStyle = '#475569';
-      ctx.lineWidth = 1.2;
-      ctx.beginPath();
-      ctx.moveTo(leftSigX - 110, sigBaseY - 26);
-      ctx.lineTo(leftSigX + 110, sigBaseY - 26);
-      ctx.moveTo(rightSigX - 110, sigBaseY - 26);
-      ctx.lineTo(rightSigX + 110, sigBaseY - 26);
-      ctx.stroke();
-
       ctx.textAlign = 'center';
       ctx.fillStyle = '#102A43';
       ctx.font = `bold ${sigCal.fontSize}px Inter, Arial, sans-serif`;
