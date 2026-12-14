@@ -64,7 +64,7 @@ export function CertificateGeneratorClient() {
   const [toDate, setToDate] = useState('');
   const [leftSignatoryName, setLeftSignatoryName] = useState('REJOHN VINCE');
   const [leftSignatoryDesignation, setLeftSignatoryDesignation] = useState('CEO');
-  const [signatoryName, setSignatoryName] = useState('REJO VINCE');
+  const [signatoryName, setSignatoryName] = useState('RIJO VINCE');
   const [signatoryDesignation, setSignatoryDesignation] = useState('MANAGING DIRECTOR');
 
   const [calibratorOpen, setCalibratorOpen] = useState(true);
@@ -74,7 +74,9 @@ export function CertificateGeneratorClient() {
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const logoRef = useRef<HTMLImageElement | null>(null);
+  const sealRef = useRef<HTMLImageElement | null>(null);
   const [logoReady, setLogoReady] = useState(false);
+  const [sealReady, setSealReady] = useState(false);
 
   useEffect(() => {
     const img = new Image();
@@ -84,6 +86,14 @@ export function CertificateGeneratorClient() {
       setLogoReady(true);
     };
     img.src = '/images/vr-logo.png';
+
+    const seal = new Image();
+    seal.crossOrigin = 'anonymous';
+    seal.onload = () => {
+      sealRef.current = seal;
+      setSealReady(true);
+    };
+    seal.src = '/images/vr-seal.png';
   }, []);
 
   const fullName = `${firstName.trim()} ${lastName.trim()}`.trim();
@@ -276,22 +286,43 @@ export function CertificateGeneratorClient() {
       const sigCal = calibration.signatory;
       const leftSigX = 270 + sigCal.offsetX;
       const rightSigX = W - 270 + sigCal.offsetX;
-      const sigBaseY = 858 + sigCal.offsetY;
+      const sigBaseY = 872 + sigCal.offsetY;
+
+      const toTitleCase = (val: string) =>
+        val
+          .trim()
+          .toLowerCase()
+          .replace(/\b\w/g, (ch) => ch.toUpperCase());
+
+      // Cursive blue signatures above lines
+      const drawSignature = (nameText: string, cx: number, cy: number) => {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(-0.06);
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#1D4ED8';
+        ctx.font = 'italic 32px "Brush Script MT", "Segoe Script", "Apple Chancery", Georgia, cursive';
+        ctx.fillText(toTitleCase(nameText), 0, 0);
+        ctx.restore();
+      };
+
+      drawSignature(leftSignatoryName || 'Rejohn Vince', leftSigX, sigBaseY - 38);
+      drawSignature(signatoryName || 'Rijo Vince', rightSigX, sigBaseY - 38);
 
       ctx.strokeStyle = '#475569';
       ctx.lineWidth = 1.2;
       ctx.beginPath();
-      ctx.moveTo(leftSigX - 120, sigBaseY - 26);
-      ctx.lineTo(leftSigX + 120, sigBaseY - 26);
-      ctx.moveTo(rightSigX - 120, sigBaseY - 26);
-      ctx.lineTo(rightSigX + 120, sigBaseY - 26);
+      ctx.moveTo(leftSigX - 110, sigBaseY - 26);
+      ctx.lineTo(leftSigX + 110, sigBaseY - 26);
+      ctx.moveTo(rightSigX - 110, sigBaseY - 26);
+      ctx.lineTo(rightSigX + 110, sigBaseY - 26);
       ctx.stroke();
 
       ctx.textAlign = 'center';
       ctx.fillStyle = '#102A43';
       ctx.font = `bold ${sigCal.fontSize}px Inter, Arial, sans-serif`;
       ctx.fillText(leftSignatoryName.trim() || 'REJOHN VINCE', leftSigX, sigBaseY);
-      ctx.fillText(signatoryName.trim() || 'REJO VINCE', rightSigX, sigBaseY);
+      ctx.fillText(signatoryName.trim() || 'RIJO VINCE', rightSigX, sigBaseY);
 
       ctx.fillStyle = '#102A43';
       ctx.font = `bold ${Math.max(11, sigCal.fontSize - 1)}px Inter, Arial, sans-serif`;
@@ -301,6 +332,15 @@ export function CertificateGeneratorClient() {
         rightSigX,
         sigBaseY + 24
       );
+
+      // Bottom-center circular VR AC Technicians Chennai seal
+      if (sealRef.current) {
+        ctx.save();
+        ctx.globalCompositeOperation = 'multiply';
+        const sealSize = 132;
+        ctx.drawImage(sealRef.current, (W - sealSize) / 2, 800, sealSize, sealSize);
+        ctx.restore();
+      }
     },
     [
       calibration,
@@ -322,7 +362,7 @@ export function CertificateGeneratorClient() {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
     drawCertificate(ctx);
-  }, [drawCertificate, logoReady]);
+  }, [drawCertificate, logoReady, sealReady]);
 
   function handleDownloadPng() {
     const canvas = canvasRef.current;
