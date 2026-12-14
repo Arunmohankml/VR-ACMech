@@ -106,7 +106,7 @@ export default function HomePage() {
               {/* Faded Hero AMC Marquee */}
               <div
                 aria-label="AMC coverage offer"
-                className="mt-4 max-w-md overflow-hidden py-1.5"
+                className="mt-8 max-w-lg overflow-hidden py-2"
                 style={{
                   maskImage:
                     'linear-gradient(to right, transparent, black 14%, black 86%, transparent)',
@@ -120,22 +120,22 @@ export default function HomePage() {
                       <div
                         key={dup}
                         aria-hidden={dup === 1}
-                        className="flex shrink-0 items-center gap-6 pr-6"
+                        className="flex shrink-0 items-center gap-8 pr-8"
                       >
                         <Link
                           href="/contact?service=AC%20Maintenance"
                           tabIndex={dup === 1 ? -1 : undefined}
-                          className="inline-flex items-center gap-2.5 whitespace-nowrap text-sm font-semibold tracking-wide text-amber-200 no-underline transition-colors hover:text-white"
+                          className="inline-flex items-center gap-2.5 whitespace-nowrap text-base font-bold tracking-wide text-amber-200 no-underline transition-colors hover:text-white sm:text-lg"
                         >
-                          <span className="h-2 w-2 rounded-full bg-amber-400" aria-hidden="true" />
+                          <span className="h-2.5 w-2.5 rounded-full bg-amber-400" aria-hidden="true" />
                           <span>AMC coverage starting from Rs. 1,599</span>
                         </Link>
                         <Link
                           href="/contact?service=AC%20Maintenance"
                           tabIndex={dup === 1 ? -1 : undefined}
-                          className="inline-flex items-center gap-2.5 whitespace-nowrap text-sm font-semibold tracking-wide text-cyan-200 no-underline transition-colors hover:text-white"
+                          className="inline-flex items-center gap-2.5 whitespace-nowrap text-base font-bold tracking-wide text-cyan-200 no-underline transition-colors hover:text-white sm:text-lg"
                         >
-                          <span className="h-2 w-2 rounded-full bg-cyan-300" aria-hidden="true" />
+                          <span className="h-2.5 w-2.5 rounded-full bg-cyan-300" aria-hidden="true" />
                           <span>AMC coverage starting from Rs. 1,599</span>
                         </Link>
                       </div>
