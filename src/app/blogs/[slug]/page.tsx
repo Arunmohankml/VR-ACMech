@@ -25,10 +25,19 @@ export async function generateMetadata({
     title: post.seoTitle,
     description: post.metaDescription,
     keywords: post.keywords,
+    alternates: {
+      canonical: `/blogs/${post.slug}`,
+    },
     openGraph: {
       title: post.seoTitle,
       description: post.metaDescription,
       type: 'article',
+      images: [
+        {
+          url: post.image,
+          alt: post.imageAlt,
+        },
+      ],
     },
   };
 }
@@ -44,11 +53,18 @@ export default async function BlogDetailPage({
 
   const morePosts = BLOG_POSTS.filter((p) => p.slug !== post.slug);
 
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.vractechnicians.com';
   const articleJsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'Article',
+    '@type': 'BlogPosting',
     headline: post.title,
     description: post.metaDescription,
+    image: `${siteUrl}${post.image}`,
+    keywords: post.keywords.join(', '),
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': `${siteUrl}/blogs/${post.slug}`,
+    },
     author: {
       '@type': 'Organization',
       name: BUSINESS_INFO.name,
@@ -56,6 +72,10 @@ export default async function BlogDetailPage({
     publisher: {
       '@type': 'Organization',
       name: BUSINESS_INFO.name,
+      logo: {
+        '@type': 'ImageObject',
+        url: `${siteUrl}/images/vr-logo.png`,
+      },
     },
     areaServed: 'Chennai, Tamil Nadu, India',
   };

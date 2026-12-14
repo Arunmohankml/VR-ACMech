@@ -168,6 +168,365 @@ export const BLOG_POSTS: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: 'ac-gas-refilling-signs-r32-r410a-chennai',
+    title: 'Signs Your AC Needs Gas Refilling (and Why Leak Checking Comes First)',
+    seoTitle:
+      'AC Gas Refilling in Chennai | R32 & R410A Guide | VR AC Technicians',
+    metaDescription:
+      'Know the real signs of low AC refrigerant gas, why refilling without fixing leaks wastes money, and how R32 and R410A gas checks work in Chennai.',
+    keywords: [
+      'AC gas refilling Chennai',
+      'AC gas leak check Chennai',
+      'R32 gas refill Chennai',
+      'R410A AC gas refilling',
+      'AC not cooling low gas',
+    ],
+    category: 'Gas & Cooling',
+    readTime: '4 min read',
+    publishedLabel: 'Cooling Guide',
+    image: '/images/ref-ac-outdoor-install.jpg',
+    imageAlt: 'Technician inspecting an outdoor AC condenser unit in Chennai',
+    excerpt:
+      'An AC does not consume refrigerant like fuel. If gas is low, there is a leak that should be tested and sealed before refilling.',
+    relatedServiceId: 'ac-gas-refilling',
+    relatedServiceTitle: 'AC Gas Refilling',
+    sections: [
+      {
+        heading: 'Common Signs of Low Refrigerant Gas',
+        paragraphs: [
+          'Unlike a vehicle, an air conditioner runs in a closed loop. Under normal conditions, refrigerant gas does not finish on its own. When cooling drops due to low gas, you will usually notice:',
+        ],
+        bullets: [
+          'Ice or frost forming on the indoor copper pipes or cooling coil.',
+          'The outdoor compressor runs continuously without cooling the room.',
+          'A faint hissing sound near the flare nuts or indoor evaporator.',
+          'Air coming from the indoor vent feels only slightly cool or room-temperature.',
+        ],
+      },
+      {
+        heading: 'Why Leak Testing Always Comes Before Gas Top-Up',
+        paragraphs: [
+          'Simply topping up R32, R410A, or R22 gas without finding the leak only gives temporary cooling for a few weeks. Common leak points in Chennai homes include corroded U-bends, loose flare joints, and pinholes from coastal humidity.',
+          'A proper service uses nitrogen pressure testing or soap-solution checks to seal the leak first, vacuums the copper line, and then charges the exact pressure specified for your AC model.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'why-ac-amc-annual-maintenance-worth-it-chennai',
+    title: 'Is an AC Annual Maintenance Contract (AMC) Worth It in Chennai?',
+    seoTitle:
+      'AC AMC in Chennai | Annual AC Maintenance Guide | VR AC Technicians',
+    metaDescription:
+      'Find out what an AC Annual Maintenance Contract covers in Chennai, how scheduled servicing lowers power bills, and when AMC makes sense for homes.',
+    keywords: [
+      'AC AMC Chennai',
+      'AC annual maintenance contract Chennai',
+      'AC maintenance service Chennai',
+      'AC servicing plans Chennai',
+      'VR AC Technicians AMC',
+    ],
+    category: 'Annual Care',
+    readTime: '4 min read',
+    publishedLabel: 'AMC Guide',
+    image: '/images/ref-ac-service-team.jpg',
+    imageAlt: 'VR AC Technicians performing scheduled AC maintenance',
+    excerpt:
+      'With Chennai running ACs 8 to 10 months a year, scheduled AMC visits keep cooling steady and help avoid expensive summer breakdowns.',
+    relatedServiceId: 'ac-maintenance',
+    relatedServiceTitle: 'AC Maintenance',
+    sections: [
+      {
+        heading: 'Why Chennai Homes Benefit from Scheduled AC Maintenance',
+        paragraphs: [
+          'In cooler cities, an AC might only run for three months a year. In Chennai, warm nights and humid afternoons mean most families use their AC almost year-round.',
+          'Scheduled preventive visits clear out dust buildup, flush the drain line before water leaks start, and catch weak capacitors before they fail during peak April or May heat.',
+        ],
+      },
+      {
+        heading: 'What Regular AC AMC Coverage Includes',
+        paragraphs: [
+          'Consistent preventive care focuses on keeping airflow, drainage, and electrical health in check:',
+        ],
+        bullets: [
+          'Routine indoor filter, coil, and blower cleaning.',
+          'Outdoor condenser fin washing for faster heat release.',
+          'Drain tray and pipe flushing to prevent indoor water dripping.',
+          'Gas pressure, ampere draw, and electrical terminal checks.',
+          'Priority technician support when an unexpected cooling issue comes up.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'foul-smell-from-ac-causes-and-deep-cleaning',
+    title: 'Musty or Bad Smell from Your AC? Causes and How Deep Cleaning Fixes It',
+    seoTitle:
+      'Bad Smell from AC in Chennai | Deep AC Cleaning | VR AC Technicians',
+    metaDescription:
+      'Discover why your AC blows musty, damp, or burning smells in humid Chennai weather and how deep coil and blower cleaning removes odor at the source.',
+    keywords: [
+      'AC bad smell Chennai',
+      'AC deep cleaning Chennai',
+      'AC foam jet cleaning Chennai',
+      'musty smell from AC',
+      'AC coil cleaning Chennai',
+    ],
+    category: 'Cleaning & Hygiene',
+    readTime: '3 min read',
+    publishedLabel: 'Air Quality',
+    image: '/images/ref-ac-coil-clean.png',
+    imageAlt: 'Deep cleaning of indoor AC cooling coils',
+    excerpt:
+      'Moisture trapped inside dusty blower wheels and cooling coils creates musty odors. Deep cleaning clears the buildup for fresher indoor air.',
+    relatedServiceId: 'ac-cleaning',
+    relatedServiceTitle: 'AC Cleaning',
+    sections: [
+      {
+        heading: 'Why Odors Build Up Inside Chennai ACs',
+        paragraphs: [
+          'Because Chennai air carries high moisture, the inside of an indoor AC unit stays damp after every cooling cycle. When household dust mixes with condensation on the evaporator fins and blower drum, mild mold and biofilm form.',
+          'Spraying room freshener only masks the odor for an hour. The smell returns as soon as the blower pushes air across the damp coil again.',
+        ],
+      },
+      {
+        heading: 'How Deep Cleaning Solves Odor Problems',
+        paragraphs: [
+          'A thorough cleaning reaches beyond the front plastic mesh:',
+        ],
+        bullets: [
+          'Washable dust filters are scrubbed and dried completely.',
+          'Cooling coils and blower blades are washed with protective jackets in place.',
+          'The drain pan and condensate line are flushed to remove stagnant water.',
+          'Tip: Running the AC in Fan mode for 10 minutes before switching off helps dry internal moisture.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'ac-making-noise-or-vibrating-chennai-guide',
+    title: 'Why Your AC Makes Rattling, Buzzing, or Humming Noises',
+    seoTitle:
+      'AC Noise & Vibration Repair in Chennai | VR AC Technicians',
+    metaDescription:
+      'Identify what rattling, buzzing, whistling, or loud humming sounds from your indoor or outdoor AC unit mean and when to book an AC repair check.',
+    keywords: [
+      'AC noise repair Chennai',
+      'AC vibration fix Chennai',
+      'AC troubleshooting Chennai',
+      'outdoor AC unit loud noise',
+      'AC repair service Chennai',
+    ],
+    category: 'Troubleshooting',
+    readTime: '4 min read',
+    publishedLabel: 'Repair Guide',
+    image: '/images/ref-ac-blower-clean.jpg',
+    imageAlt: 'Technician checking indoor AC blower alignment and cleanliness',
+    excerpt:
+      'Unusual rattling or buzzing from your AC is an early warning of loose screws, unbalanced blower dust, or failing fan bearings.',
+    relatedServiceId: 'ac-repair-troubleshooting',
+    relatedServiceTitle: 'AC Repair & Troubleshooting',
+    sections: [
+      {
+        heading: 'Matching the Sound to the Likely Cause',
+        paragraphs: [
+          'Different AC noises point to very different issues. Listening carefully helps explain what is happening:',
+        ],
+        bullets: [
+          'Rattling or vibration: Loose front panel, worn wall bracket rubber pads, or uneven dust packed onto the indoor blower wheel.',
+          'Loud buzzing or humming: Failing compressor capacitor, loose electrical contactor, or debris touching the outdoor fan blade.',
+          'Squealing or grinding: Dry fan motor bearings inside either the indoor blower or outdoor condenser fan.',
+          'Gurgling or bubbling: Partial blockage in the condensate drain line or refrigerant flow noise.',
+        ],
+      },
+      {
+        heading: 'Why Fixing Noises Early Saves Parts',
+        paragraphs: [
+          'Running a vibrating outdoor unit or a tight fan motor for weeks puts extra strain on copper joints and electrical windings. A quick inspection tightens mounts, balances airflow, and replaces worn bearings before larger parts fail.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'inverter-ac-pcb-and-voltage-protection-chennai',
+    title: 'How Voltage Fluctuations Affect Inverter AC PCBs in Chennai',
+    seoTitle:
+      'Inverter AC PCB Repair in Chennai | Voltage Care | VR AC Technicians',
+    metaDescription:
+      'Learn why Chennai power fluctuations damage inverter AC outdoor PCBs, common error signs, and how proper earthing and stabilizers protect your AC.',
+    keywords: [
+      'inverter AC PCB repair Chennai',
+      'AC PCB troubleshooting Chennai',
+      'AC not turning on Chennai',
+      'AC stabilizer Chennai',
+      'AC repair Chennai',
+    ],
+    category: 'Electrical & PCB',
+    readTime: '4 min read',
+    publishedLabel: 'Technical Care',
+    image: '/images/ref-ac-repair-pcb.jpg',
+    imageAlt: 'Technician inspecting an AC circuit board and wiring',
+    excerpt:
+      'Inverter ACs rely on sensitive indoor and outdoor circuit boards. Sudden voltage spikes and poor earthing are top causes of PCB faults in Chennai.',
+    relatedServiceId: 'ac-repair-troubleshooting',
+    relatedServiceTitle: 'AC Repair & Troubleshooting',
+    sections: [
+      {
+        heading: 'Why Inverter ACs Are Sensitive to Power Quality',
+        paragraphs: [
+          'Unlike older fixed-speed ACs, modern inverter ACs use electronic power boards (PCBs) in both the indoor and outdoor units to control compressor speed.',
+          'During peak summer evenings in Chennai, sudden voltage drops, phase switches, or power cuts followed by high-voltage surges can stress capacitors, relays, and IPM modules on the outdoor PCB.',
+        ],
+      },
+      {
+        heading: 'Simple Ways to Protect Your AC PCB',
+        paragraphs: [
+          'You can reduce the chance of costly board repairs with a few practical precautions:',
+        ],
+        bullets: [
+          'Wait 3 to 5 minutes before restarting the AC after a power cut.',
+          'Use a dedicated AC voltage stabilizer rated for your tonnage if your street experiences frequent fluctuations.',
+          'Have your technician check home earthing and MCB connections during annual servicing.',
+          'Keep the outdoor PCB compartment clean and sealed from lizards, ants, and rainwater.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'ac-installation-height-copper-pipe-drain-tips',
+    title: 'Proper AC Installation Tips: Indoor Height, Copper Piping, and Drain Slope',
+    seoTitle:
+      'AC Installation Best Practices in Chennai | VR AC Technicians',
+    metaDescription:
+      'Planning a new AC installation or shifting in Chennai? Learn why indoor mounting height, insulated copper piping, and vacuuming matter.',
+    keywords: [
+      'AC installation Chennai',
+      'AC uninstallation Chennai',
+      'AC shifting Chennai',
+      'AC copper pipe insulation',
+      'AC mounting height',
+    ],
+    category: 'Installation',
+    readTime: '4 min read',
+    publishedLabel: 'Installation Guide',
+    image: '/images/ref-ac-indoor-repair.jpg',
+    imageAlt: 'Technician mounting and inspecting an indoor AC unit',
+    excerpt:
+      'Half of future AC cooling and water-leak problems start during rushed installation. Level mounting, drain slope, and vacuuming make all the difference.',
+    relatedServiceId: 'split-ac-installation',
+    relatedServiceTitle: 'AC Installation',
+    sections: [
+      {
+        heading: 'What Makes an AC Installation Last Without Leaks',
+        paragraphs: [
+          'Whether you are installing a brand-new AC or shifting an existing unit to a new home in Chennai, careful setup protects both cooling performance and wall paint:',
+        ],
+        bullets: [
+          'Spirit-level mounting: Keeps the indoor drain tray level so water flows smoothly to the outlet.',
+          'Continuous downward drain slope: Prevents water pooling inside the pipe and dripping back indoors.',
+          'Proper clearance: Leave space above the indoor unit for air intake and around the outdoor condenser for hot air exhaust.',
+          'Thick copper pipe insulation: Stops condensation dripping along the wall and preserves cooling efficiency.',
+        ],
+      },
+      {
+        heading: 'Never Skip Vacuuming During Installation',
+        paragraphs: [
+          'Using a vacuum pump removes air and moisture from the copper lines before releasing refrigerant gas. Skipping this step leaves moisture inside the system, reducing cooling efficiency and shortening compressor life.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'coastal-humidity-ac-coil-corrosion-chennai',
+    title: 'Protecting Your AC Outdoor Unit from Chennai Coastal Humidity and Salt Air',
+    seoTitle:
+      'AC Outdoor Unit Care in Chennai Coastal Weather | VR AC Technicians',
+    metaDescription:
+      'Coastal air in Chennai areas like Adyar, Besant Nagar, ECR, and Mylapore speeds up condenser rust. Learn practical steps to protect your AC.',
+    keywords: [
+      'AC service Adyar',
+      'AC repair Mylapore',
+      'AC outdoor unit rust Chennai',
+      'AC condenser cleaning Chennai',
+      'coastal AC maintenance Chennai',
+    ],
+    category: 'Chennai Climate',
+    readTime: '3 min read',
+    publishedLabel: 'Local Care',
+    image: '/images/ref-ac-hero.jpg',
+    imageAlt: 'Technician servicing an AC unit in Chennai',
+    excerpt:
+      'Salt-laden sea breeze in coastal Chennai accelerates fin corrosion and rust on outdoor stands. Periodic rinsing and inspection keep units healthy.',
+    relatedServiceId: 'ac-maintenance',
+    relatedServiceTitle: 'AC Maintenance',
+    sections: [
+      {
+        heading: 'How Chennai Sea Breeze Affects Outdoor Units',
+        paragraphs: [
+          'Homes near Besant Nagar, Adyar, Thiruvanmiyur, Mylapore, and along ECR face higher salt moisture in the air. Over time, salt deposits cling to outdoor aluminum fins and steel mounting brackets.',
+          'This buildup traps heat, forces the compressor to draw higher current, and weakens outdoor brackets if left unchecked.',
+        ],
+      },
+      {
+        heading: 'Practical Protection Tips',
+        paragraphs: [
+          'A few simple habits extend outdoor unit life in coastal neighborhoods:',
+        ],
+        bullets: [
+          'Schedule gentle water-wash cleaning of outdoor condenser fins every 4 to 6 months.',
+          'Inspect outdoor wall brackets for rust once a year and repaint or replace corroded bolts.',
+          'Ensure rainwater does not pool directly under the outdoor unit base.',
+          'Check copper flare nuts and insulation sleeves where pipes enter the wall.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'ac-electricity-bill-too-high-tips-chennai',
+    title: 'Why Your AC Electricity Bill Spikes in Summer and How to Reduce It',
+    seoTitle:
+      'Reduce AC Electricity Bill in Chennai Summer | VR AC Technicians',
+    metaDescription:
+      'High EB bill from running your AC in Chennai? Learn how dirty filters, low gas, and thermostat habits affect power consumption and how to cut costs.',
+    keywords: [
+      'AC electricity bill high Chennai',
+      'save power AC Chennai',
+      'AC cooling efficiency Chennai',
+      'AC general service Chennai',
+      'best AC temperature Chennai',
+    ],
+    category: 'Energy Saving',
+    readTime: '4 min read',
+    publishedLabel: 'Efficiency Tips',
+    image: '/images/ref-ac-filter-mesh.png',
+    imageAlt: 'Clean AC air filter mesh for efficient airflow',
+    excerpt:
+      'Dusty coils and setting the remote to 18°C force your compressor to run non-stop. Simple maintenance and 24°C settings noticeably lower your EB bill.',
+    relatedServiceId: 'ac-general-service',
+    relatedServiceTitle: 'AC General Service',
+    sections: [
+      {
+        heading: 'Why Dirty ACs Use More Electricity',
+        paragraphs: [
+          'When indoor filters and outdoor condenser fins are coated with dust, heat exchange slows down. Your AC still runs at full power, but takes much longer to reach the set temperature.',
+          'Even a single seasonal general service restores smooth airflow and helps the compressor cycle off properly once the room cools.',
+        ],
+      },
+      {
+        heading: 'Everyday Habits That Lower Your EB Bill',
+        paragraphs: [
+          'Combine routine servicing with these simple daily habits:',
+        ],
+        bullets: [
+          'Set the temperature to 24°C or 25°C instead of 16°C–18°C.',
+          'Use a ceiling fan on low speed to circulate cool air evenly across the room.',
+          'Draw curtains on west-facing windows during afternoon sun.',
+          'Rinse the removable indoor dust filters gently every 3 to 4 weeks during heavy summer use.',
+        ],
+      },
+    ],
+  },
 ];
 
 export function getBlogBySlug(slug: string): BlogPost | undefined {
