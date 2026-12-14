@@ -19,6 +19,15 @@ import {
 } from '../lib/firebaseDb';
 import { WhatsAppIcon } from './WhatsAppIcon';
 
+function formatRupees(raw: string): string {
+  const trimmed = raw.trim();
+  if (!trimmed) return '';
+  if (/^(rs\.?|inr|₹)\b/i.test(trimmed) || /\brs\.?$/i.test(trimmed)) {
+    return trimmed;
+  }
+  return `Rs. ${trimmed}`;
+}
+
 function formatDateTime(iso: string): string {
   try {
     return new Date(iso).toLocaleString('en-IN', {
@@ -177,7 +186,7 @@ export function TrackRepairClient() {
                 </span>
                 {repair.estimatedCost && (
                   <p className="text-sm font-bold text-navy-dark">
-                    Estimated / Total: {repair.estimatedCost}
+                    Estimated / Total: {formatRupees(repair.estimatedCost)}
                   </p>
                 )}
               </div>
@@ -255,7 +264,7 @@ export function TrackRepairClient() {
                           </span>
                           {entry.amount && (
                             <span className="inline-flex items-center rounded border border-amber-300 bg-amber-50 px-2.5 py-0.5 text-xs font-bold text-warm">
-                              Cost: {entry.amount}
+                              Cost: {formatRupees(entry.amount)}
                             </span>
                           )}
                         </div>

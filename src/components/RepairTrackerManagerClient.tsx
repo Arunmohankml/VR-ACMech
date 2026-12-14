@@ -30,6 +30,15 @@ interface RepairTrackerManagerClientProps {
   userEmail: string;
 }
 
+function formatRupees(raw: string): string {
+  const trimmed = raw.trim();
+  if (!trimmed) return '';
+  if (/^(rs\.?|inr|₹)\b/i.test(trimmed) || /\brs\.?$/i.test(trimmed)) {
+    return trimmed;
+  }
+  return `Rs. ${trimmed}`;
+}
+
 function formatShortDate(iso: string): string {
   try {
     return new Date(iso).toLocaleString('en-IN', {
@@ -452,7 +461,7 @@ export function RepairTrackerManagerClient({
                         </span>
                         {job.estimatedCost && (
                           <span className="rounded border border-amber-300 bg-amber-50 px-2.5 py-0.5 text-xs font-bold text-warm">
-                            {job.estimatedCost}
+                            {formatRupees(job.estimatedCost)}
                           </span>
                         )}
                       </div>
@@ -650,7 +659,7 @@ export function RepairTrackerManagerClient({
                               <div className="flex flex-wrap items-center justify-between gap-1">
                                 <span className="font-bold text-navy-dark">
                                   {u.status}
-                                  {u.amount ? ` · ${u.amount}` : ''}
+                                  {u.amount ? ` · ${formatRupees(u.amount)}` : ''}
                                 </span>
                                 <span className="text-xs text-slate-500">
                                   {formatShortDate(u.createdAt)}
