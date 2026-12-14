@@ -75,8 +75,11 @@ export function CertificateGeneratorClient() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const logoRef = useRef<HTMLImageElement | null>(null);
   const sealRef = useRef<HTMLImageElement | null>(null);
+  const sigRejohnRef = useRef<HTMLImageElement | null>(null);
+  const sigRijoRef = useRef<HTMLImageElement | null>(null);
   const [logoReady, setLogoReady] = useState(false);
   const [sealReady, setSealReady] = useState(false);
+  const [sigsReady, setSigsReady] = useState(0);
 
   useEffect(() => {
     const img = new Image();
@@ -94,6 +97,22 @@ export function CertificateGeneratorClient() {
       setSealReady(true);
     };
     seal.src = '/images/vr-seal.png';
+
+    const sigLeft = new Image();
+    sigLeft.crossOrigin = 'anonymous';
+    sigLeft.onload = () => {
+      sigRejohnRef.current = sigLeft;
+      setSigsReady((c) => c + 1);
+    };
+    sigLeft.src = '/images/sig-rejohn.jpg';
+
+    const sigRight = new Image();
+    sigRight.crossOrigin = 'anonymous';
+    sigRight.onload = () => {
+      sigRijoRef.current = sigRight;
+      setSigsReady((c) => c + 1);
+    };
+    sigRight.src = '/images/sig-rijo.jpg';
   }, []);
 
   const fullName = `${firstName.trim()} ${lastName.trim()}`.trim();
@@ -288,26 +307,19 @@ export function CertificateGeneratorClient() {
       const rightSigX = W - 270 + sigCal.offsetX;
       const sigBaseY = 872 + sigCal.offsetY;
 
-      const toTitleCase = (val: string) =>
-        val
-          .trim()
-          .toLowerCase()
-          .replace(/\b\w/g, (ch) => ch.toUpperCase());
-
-      // Cursive blue signatures above lines
-      const drawSignature = (nameText: string, cx: number, cy: number) => {
+      // Exact signature images above lines (multiply blends white background onto paper)
+      const drawSigImg = (img: HTMLImageElement | null, cx: number, bottomY: number) => {
+        if (!img) return;
         ctx.save();
-        ctx.translate(cx, cy);
-        ctx.rotate(-0.06);
-        ctx.textAlign = 'center';
-        ctx.fillStyle = '#1D4ED8';
-        ctx.font = 'italic 32px "Brush Script MT", "Segoe Script", "Apple Chancery", Georgia, cursive';
-        ctx.fillText(toTitleCase(nameText), 0, 0);
+        ctx.globalCompositeOperation = 'multiply';
+        const sigH = 68;
+        const sigW = (img.width / Math.max(1, img.height)) * sigH;
+        ctx.drawImage(img, cx - sigW / 2, bottomY - sigH, sigW, sigH);
         ctx.restore();
       };
 
-      drawSignature(leftSignatoryName || 'Rejohn Vince', leftSigX, sigBaseY - 38);
-      drawSignature(signatoryName || 'Rijo Vince', rightSigX, sigBaseY - 38);
+      drawSigImg(sigRejohnRef.current, leftSigX, sigBaseY - 22);
+      drawSigImg(sigRijoRef.current, rightSigX, sigBaseY - 22);
 
       ctx.strokeStyle = '#475569';
       ctx.lineWidth = 1.2;
@@ -362,7 +374,7 @@ export function CertificateGeneratorClient() {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
     drawCertificate(ctx);
-  }, [drawCertificate, logoReady, sealReady]);
+  }, [drawCertificate, logoReady, sealReady, sigsReady]);
 
   function handleDownloadPng() {
     const canvas = canvasRef.current;
