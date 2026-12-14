@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Clock, MapPin, Phone } from 'lucide-react';
+import { Clock, Mail, MapPin, Phone } from 'lucide-react';
 import { BUSINESS_INFO, getWhatsAppUrl } from '../config/business';
 import { AC_SERVICES } from '../data/services';
 import { BrandLogo } from './BrandLogo';
@@ -105,6 +105,15 @@ export function Footer() {
                   className="font-semibold text-white no-underline hover:underline"
                 >
                   WhatsApp Enquiry
+                </a>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <Mail className="mt-1 h-4 w-4 shrink-0 text-slate-400" strokeWidth={1.75} aria-hidden="true" />
+                <a
+                  href={`mailto:${BUSINESS_INFO.emailPlaceholder}`}
+                  className="break-all text-slate-200 no-underline hover:text-white hover:underline"
+                >
+                  {BUSINESS_INFO.emailPlaceholder}
                 </a>
               </li>
               <li className="flex items-start gap-2.5">

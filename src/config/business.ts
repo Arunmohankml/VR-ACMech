@@ -16,7 +16,7 @@ export const BUSINESS_INFO = {
   secondaryPhoneHref: 'tel:+918015134751',
   whatsappNumberRaw: '918122130646',
   whatsappDisplay: '+91 8122 130 646',
-  emailPlaceholder: 'rejohnrv@gmail.com',
+  emailPlaceholder: 'info@vractechnicians.com',
   addressPlaceholder: 'U V Swaminathan Street, Selayur, Chennai, Tamil Nadu - 600 073',
   hoursPlaceholder: 'Open 24/7 (All Days)',
 
