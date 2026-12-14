@@ -75,8 +75,8 @@ export default function HomePage() {
               </h1>
 
               <p className="mt-4 max-w-2xl text-lg leading-relaxed text-sky-50">
-                Reliable doorstep servicing, general service, cleaning, installation, gas
-                refilling, and repairs for ACs, explained clearly for every customer.
+                Reliable Doorstep Servicing, General Service, Cleaning, Installation, Gas
+                Refilling, and Repairs for ACs, Explained Clearly for Every Customer.
               </p>
 
               <div className="mt-7 flex flex-wrap items-center gap-3.5">
