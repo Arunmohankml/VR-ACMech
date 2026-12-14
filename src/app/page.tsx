@@ -102,6 +102,47 @@ export default function HomePage() {
                   <span>Send a quick WhatsApp message</span>
                 </a>
               </p>
+
+              {/* Faded Hero AMC Marquee */}
+              <div
+                aria-label="AMC coverage offer"
+                className="mt-4 max-w-md overflow-hidden py-1.5"
+                style={{
+                  maskImage:
+                    'linear-gradient(to right, transparent, black 14%, black 86%, transparent)',
+                  WebkitMaskImage:
+                    'linear-gradient(to right, transparent, black 14%, black 86%, transparent)',
+                }}
+              >
+                <div className="vr-marquee-wrap">
+                  <div className="vr-marquee-track">
+                    {[0, 1].map((dup) => (
+                      <div
+                        key={dup}
+                        aria-hidden={dup === 1}
+                        className="flex shrink-0 items-center gap-6 pr-6"
+                      >
+                        <Link
+                          href="/contact?service=AC%20Maintenance"
+                          tabIndex={dup === 1 ? -1 : undefined}
+                          className="inline-flex items-center gap-2.5 whitespace-nowrap text-sm font-semibold tracking-wide text-amber-200 no-underline transition-colors hover:text-white"
+                        >
+                          <span className="h-2 w-2 rounded-full bg-amber-400" aria-hidden="true" />
+                          <span>AMC coverage starting from Rs. 1,599</span>
+                        </Link>
+                        <Link
+                          href="/contact?service=AC%20Maintenance"
+                          tabIndex={dup === 1 ? -1 : undefined}
+                          className="inline-flex items-center gap-2.5 whitespace-nowrap text-sm font-semibold tracking-wide text-cyan-200 no-underline transition-colors hover:text-white"
+                        >
+                          <span className="h-2 w-2 rounded-full bg-cyan-300" aria-hidden="true" />
+                          <span>AMC coverage starting from Rs. 1,599</span>
+                        </Link>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
           </div>
         </div>
       </section>
