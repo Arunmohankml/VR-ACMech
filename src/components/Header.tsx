@@ -137,12 +137,12 @@ export function Header() {
 
       <div className="hidden border-b border-slate-200 bg-white lg:block">
         <div className="site-container">
-          <div className="flex h-[72px] items-center justify-between gap-4">
+          <div className="flex h-[72px] items-center justify-between gap-3">
             <Link href="/" aria-label={`${BUSINESS_INFO.name} Home`} className="shrink-0 no-underline">
               <BrandLogo />
             </Link>
 
-            <nav aria-label="Main navigation" className="flex items-center gap-1">
+            <nav aria-label="Main navigation" className="flex items-center gap-0.5 xl:gap-1">
               {NAV_ITEMS.map((item) => {
                 const isActive =
                   item.href === '/' ? pathname === '/' : pathname.startsWith(item.href);
@@ -150,7 +150,9 @@ export function Header() {
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={`site-nav-link ${isActive ? 'site-nav-link-active' : ''}`}
+                    className={`site-nav-link whitespace-nowrap !px-2.5 !py-1.5 !text-[15px] xl:!px-3 ${
+                      isActive ? 'site-nav-link-active' : ''
+                    }`}
                   >
                     {item.label}
                   </Link>
@@ -158,11 +160,11 @@ export function Header() {
               })}
             </nav>
 
-            <div className="flex shrink-0 items-center gap-2.5">
+            <div className="flex shrink-0 items-center gap-2">
               {isAdmin && (
                 <Link
                   href="/admin"
-                  className="site-btn-outline !min-h-[44px] !border-navy-dark !bg-steel-soft !px-3.5 !py-2 !text-[15px]"
+                  className="site-btn-outline !min-h-[40px] !border-navy-dark !bg-steel-soft !px-3 !py-1.5 !text-sm"
                 >
                   <Lock className="h-4 w-4" aria-hidden="true" />
                   <span>{userRole === 'staff' ? 'Staff' : 'Admin'}</span>
@@ -172,14 +174,14 @@ export function Header() {
                 href={getWhatsAppUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="site-btn-whatsapp !min-h-[44px] !px-4 !py-2 !text-[15px]"
+                className="site-btn-whatsapp !min-h-[40px] !px-3.5 !py-1.5 !text-sm"
               >
                 <WhatsAppIcon className="h-4 w-4" />
                 <span>WhatsApp</span>
               </a>
               <a
                 href={BUSINESS_INFO.phoneHref}
-                className="site-btn-warm !min-h-[44px] !px-5 !py-2 !text-[15px]"
+                className="site-btn-warm !min-h-[40px] !px-4 !py-1.5 !text-sm"
               >
                 <Phone className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
                 <span>Call Now</span>
