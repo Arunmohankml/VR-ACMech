@@ -39,6 +39,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/track" className="text-slate-300 no-underline hover:text-white">
+                  Track AC Repair
+                </Link>
+              </li>
+              <li>
                 <Link href="/blogs" className="text-slate-300 no-underline hover:text-white">
                   AC Care Blogs
                 </Link>

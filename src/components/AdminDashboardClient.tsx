@@ -17,6 +17,7 @@ import {
   Trash2,
   UserPlus,
   Users,
+  Wrench,
 } from 'lucide-react';
 import { AC_SERVICES } from '../data/services';
 import type { UserRole } from '../lib/adminAuth';
@@ -39,6 +40,7 @@ import {
 } from '../lib/firebaseDb';
 import { CertificateGeneratorClient } from './CertificateGeneratorClient';
 import { ReceiptGeneratorClient } from './ReceiptGeneratorClient';
+import { RepairTrackerManagerClient } from './RepairTrackerManagerClient';
 import { WhatsAppIcon } from './WhatsAppIcon';
 
 type SortOption = 'newest' | 'oldest' | 'name-asc' | 'status';
@@ -95,9 +97,10 @@ export function AdminDashboardClient() {
   const [userEmail, setUserEmail] = useState('');
   const [userName, setUserName] = useState('');
   const [accessDeniedEmail, setAccessDeniedEmail] = useState('');
-  const [adminTab, setAdminTab] = useState<'enquiries' | 'receipt' | 'certificate' | 'team'>(
-    'enquiries'
-  );
+  const [adminTab, setAdminTab] = useState<
+    'enquiries' | 'repairs' | 'receipt' | 'certificate' | 'team'
+  >('enquiries');
+  const [staffTab, setStaffTab] = useState<'receipt' | 'repairs'>('receipt');
 
   // Google Login state
   const [loginError, setLoginError] = useState('');
@@ -541,7 +544,11 @@ export function AdminDashboardClient() {
             </p>
             <h1 className="mt-0.5 text-2xl font-bold text-navy-dark">
               {role === 'staff'
-                ? 'Staff Receipt Generator'
+                ? staffTab === 'repairs'
+                  ? 'Workshop AC Repair Tracker'
+                  : 'Staff Receipt Generator'
+                : adminTab === 'repairs'
+                ? 'Workshop AC Repair Tracker'
                 : adminTab === 'receipt'
                 ? 'Service Receipt Generator'
                 : adminTab === 'certificate'
@@ -607,7 +614,45 @@ export function AdminDashboardClient() {
           </div>
         </div>
 
-        {/* Admin Workspace Tabs (Admin sees Enquiries, Receipt, Certificate & Master Team Access; Staff sees only Receipt Generator) */}
+        {/* Staff Workspace Tabs */}
+        {role === 'staff' && (
+          <div
+            role="tablist"
+            aria-label="Staff sections"
+            className="no-print -mx-4 flex w-[calc(100%+2rem)] flex-wrap gap-1 border-y border-slate-300 bg-white px-4 pt-2 sm:mx-0 sm:w-full sm:border-t-0 sm:border-b"
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected={staffTab === 'receipt'}
+              onClick={() => setStaffTab('receipt')}
+              className={`vr-pill-sweep inline-flex min-h-[44px] items-center gap-2 border-b-2 px-4 py-2 text-sm font-bold [--btn-fill:var(--color-steel-soft)] ${
+                staffTab === 'receipt'
+                  ? 'border-navy-dark text-navy-dark'
+                  : 'border-transparent text-slate-600 hover:text-navy-dark'
+              }`}
+            >
+              <FileText className="h-4 w-4" aria-hidden="true" />
+              <span>Receipt Generator</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={staffTab === 'repairs'}
+              onClick={() => setStaffTab('repairs')}
+              className={`vr-pill-sweep inline-flex min-h-[44px] items-center gap-2 border-b-2 px-4 py-2 text-sm font-bold [--btn-fill:var(--color-steel-soft)] ${
+                staffTab === 'repairs'
+                  ? 'border-navy-dark text-navy-dark'
+                  : 'border-transparent text-slate-600 hover:text-navy-dark'
+              }`}
+            >
+              <Wrench className="h-4 w-4" aria-hidden="true" />
+              <span>Repair Tracker</span>
+            </button>
+          </div>
+        )}
+
+        {/* Admin Workspace Tabs */}
         {role === 'admin' && (
           <div
             role="tablist"
@@ -627,6 +672,20 @@ export function AdminDashboardClient() {
             >
               <Users className="h-4 w-4" aria-hidden="true" />
               <span>Customer Enquiries ({stats.total})</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={adminTab === 'repairs'}
+              onClick={() => setAdminTab('repairs')}
+              className={`vr-pill-sweep inline-flex min-h-[44px] items-center gap-2 border-b-2 px-4 py-2 text-sm font-bold [--btn-fill:var(--color-steel-soft)] ${
+                adminTab === 'repairs'
+                  ? 'border-navy-dark text-navy-dark'
+                  : 'border-transparent text-slate-600 hover:text-navy-dark'
+              }`}
+            >
+              <Wrench className="h-4 w-4" aria-hidden="true" />
+              <span>Repair Tracker</span>
             </button>
             <button
               type="button"
@@ -675,7 +734,13 @@ export function AdminDashboardClient() {
           </div>
         )}
 
-        {(role === 'staff' || adminTab === 'receipt') && <ReceiptGeneratorClient />}
+        {((role === 'staff' && staffTab === 'receipt') ||
+          (role === 'admin' && adminTab === 'receipt')) && <ReceiptGeneratorClient />}
+
+        {((role === 'staff' && staffTab === 'repairs') ||
+          (role === 'admin' && adminTab === 'repairs')) && (
+          <RepairTrackerManagerClient role={role} userEmail={userEmail} />
+        )}
 
         {role === 'admin' && adminTab === 'certificate' && <CertificateGeneratorClient />}
 

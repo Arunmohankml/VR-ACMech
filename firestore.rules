@@ -40,6 +40,20 @@ rules_version = '2';
 //   - createdAt: string | timestamp (optional)
 //   - loggedInAt: string | timestamp (optional)
 //
+// Collection: repairs
+// Document ID: {trackingId}
+// Fields:
+//   - trackingId: string (required, 4..40 chars, must equal {trackingId}, immutable)
+//   - customerName: string (required, 1..120 chars)
+//   - customerPhone: string (required, 8..40 chars)
+//   - acDetails: string (required, 1..240 chars)
+//   - currentStatus: string (required, 'Received' | 'Diagnosing' | 'Parts Ordered' | 'Repairing' | 'Ready for Pickup' | 'Delivered')
+//   - estimatedCost: string (required, 0..40 chars)
+//   - updates: list of maps (required, max 50 items)
+//   - createdBy: string (required, 1..160 chars)
+//   - createdAt: string (required, ISO 8601 date string, 19..64 chars, immutable)
+//   - updatedAt: string (required, ISO 8601 date string, 19..64 chars)
+//
 // ===============================================================
 
 service cloud.firestore {
@@ -209,6 +223,54 @@ service cloud.firestore {
         isValidOptionalDateOrTimestamp('loggedInAt');
     }
 
+    function isValidRepair(data, trackingId) {
+      return hasOnlyAllowedFields([
+          'trackingId', 'customerName', 'customerPhone', 'acDetails',
+          'currentStatus', 'estimatedCost', 'updates', 'createdBy',
+          'createdAt', 'updatedAt'
+        ]) &&
+        hasRequiredFields([
+          'trackingId', 'customerName', 'customerPhone', 'acDetails',
+          'currentStatus', 'estimatedCost', 'updates', 'createdBy',
+          'createdAt', 'updatedAt'
+        ]) &&
+        trackingId is string &&
+        trackingId.size() >= 4 &&
+        trackingId.size() <= 40 &&
+        data.trackingId is string &&
+        data.trackingId.size() >= 4 &&
+        data.trackingId.size() <= 40 &&
+        data.trackingId == trackingId &&
+        data.customerName is string &&
+        data.customerName.size() >= 1 &&
+        data.customerName.size() <= 120 &&
+        data.customerPhone is string &&
+        data.customerPhone.size() >= 8 &&
+        data.customerPhone.size() <= 40 &&
+        data.acDetails is string &&
+        data.acDetails.size() >= 1 &&
+        data.acDetails.size() <= 240 &&
+        data.currentStatus is string &&
+        data.currentStatus in [
+          'Received',
+          'Diagnosing',
+          'Parts Ordered',
+          'Repairing',
+          'Ready for Pickup',
+          'Delivered'
+        ] &&
+        data.estimatedCost is string &&
+        data.estimatedCost.size() >= 0 &&
+        data.estimatedCost.size() <= 40 &&
+        data.updates is list &&
+        data.updates.size() <= 50 &&
+        data.createdBy is string &&
+        data.createdBy.size() >= 1 &&
+        data.createdBy.size() <= 160 &&
+        isValidDateString(data.createdAt) &&
+        isValidDateString(data.updatedAt);
+    }
+
     // ===============================================================
     // Collection Rules
     // ===============================================================
@@ -243,6 +305,19 @@ service cloud.firestore {
       // Only Admins can read login logs; logs are append-only (immutable)
       allow read: if isAdmin();
       allow update, delete: if false;
+    }
+
+    match /repairs/{trackingId} {
+      // Customers can look up a single repair job by exact trackingId on /track
+      allow get: if true;
+      // Only signed-in Staff or Admin can list all repair jobs
+      allow list: if isStaffOrAdmin();
+      allow create: if isStaffOrAdmin() &&
+        isValidRepair(request.resource.data, trackingId);
+      allow update: if isStaffOrAdmin() &&
+        isValidRepair(request.resource.data, trackingId) &&
+        areImmutableFieldsUnchanged(['trackingId', 'createdAt']);
+      allow delete: if isAdmin();
     }
 
     // Default deny all other collections and subcollections

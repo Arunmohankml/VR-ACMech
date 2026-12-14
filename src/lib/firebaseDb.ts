@@ -220,3 +220,184 @@ export async function updateFirestoreEnquiry(
 export async function deleteFirestoreEnquiry(id: string): Promise<void> {
   await deleteDoc(doc(firestoreDb, 'enquiries', id));
 }
+
+export type RepairStatus =
+  | 'Received'
+  | 'Diagnosing'
+  | 'Parts Ordered'
+  | 'Repairing'
+  | 'Ready for Pickup'
+  | 'Delivered';
+
+export const REPAIR_STATUSES: RepairStatus[] = [
+  'Received',
+  'Diagnosing',
+  'Parts Ordered',
+  'Repairing',
+  'Ready for Pickup',
+  'Delivered',
+];
+
+export interface RepairUpdateEntry {
+  id: string;
+  status: RepairStatus;
+  note: string;
+  amount: string;
+  updatedBy: string;
+  createdAt: string;
+}
+
+export interface RepairRecord {
+  trackingId: string;
+  customerName: string;
+  customerPhone: string;
+  acDetails: string;
+  currentStatus: RepairStatus;
+  estimatedCost: string;
+  updates: RepairUpdateEntry[];
+  createdBy: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export function generateRepairTrackingId(): string {
+  const num = Math.floor(1000 + Math.random() * 9000);
+  return `VR-REP-${num}`;
+}
+
+export async function createFirestoreRepair(input: {
+  trackingId?: string;
+  customerName: string;
+  customerPhone: string;
+  acDetails: string;
+  initialNote?: string;
+  estimatedCost?: string;
+  createdBy: string;
+}): Promise<RepairRecord> {
+  const trackingId = (input.trackingId || generateRepairTrackingId()).trim().toUpperCase();
+  const now = new Date().toISOString();
+  const initialNote =
+    (input.initialNote || '').trim() || 'AC unit received at VR AC Technicians workshop.';
+
+  const record: RepairRecord = {
+    trackingId,
+    customerName: input.customerName.trim().slice(0, 120),
+    customerPhone: input.customerPhone.trim().slice(0, 40),
+    acDetails: input.acDetails.trim().slice(0, 240),
+    currentStatus: 'Received',
+    estimatedCost: (input.estimatedCost || '').trim().slice(0, 40),
+    updates: [
+      {
+        id: `${Date.now()}`,
+        status: 'Received',
+        note: initialNote.slice(0, 1000),
+        amount: '',
+        updatedBy: input.createdBy.trim().slice(0, 160) || 'Staff',
+        createdAt: now,
+      },
+    ],
+    createdBy: input.createdBy.trim().slice(0, 160) || 'Staff',
+    createdAt: now,
+    updatedAt: now,
+  };
+
+  await setDoc(doc(firestoreDb, 'repairs', trackingId), record);
+  return record;
+}
+
+export async function getFirestoreRepairById(trackingId: string): Promise<RepairRecord | null> {
+  const cleanId = trackingId.trim().toUpperCase();
+  if (!cleanId) return null;
+  const snap = await getDoc(doc(firestoreDb, 'repairs', cleanId));
+  if (!snap.exists()) return null;
+  const data = snap.data() as Partial<RepairRecord>;
+  return {
+    trackingId: data.trackingId || snap.id,
+    customerName: data.customerName || '',
+    customerPhone: data.customerPhone || '',
+    acDetails: data.acDetails || '',
+    currentStatus: REPAIR_STATUSES.includes(data.currentStatus as RepairStatus)
+      ? (data.currentStatus as RepairStatus)
+      : 'Received',
+    estimatedCost: data.estimatedCost || '',
+    updates: Array.isArray(data.updates) ? data.updates : [],
+    createdBy: data.createdBy || '',
+    createdAt: data.createdAt || '',
+    updatedAt: data.updatedAt || '',
+  };
+}
+
+export async function listFirestoreRepairs(): Promise<RepairRecord[]> {
+  const q = query(collection(firestoreDb, 'repairs'), orderBy('updatedAt', 'desc'));
+  const snap = await getDocs(q);
+  return snap.docs.map((d) => {
+    const data = d.data() as Partial<RepairRecord>;
+    return {
+      trackingId: data.trackingId || d.id,
+      customerName: data.customerName || '',
+      customerPhone: data.customerPhone || '',
+      acDetails: data.acDetails || '',
+      currentStatus: REPAIR_STATUSES.includes(data.currentStatus as RepairStatus)
+        ? (data.currentStatus as RepairStatus)
+        : 'Received',
+      estimatedCost: data.estimatedCost || '',
+      updates: Array.isArray(data.updates) ? data.updates : [],
+      createdBy: data.createdBy || '',
+      createdAt: data.createdAt || '',
+      updatedAt: data.updatedAt || '',
+    };
+  });
+}
+
+export async function addFirestoreRepairUpdate(
+  trackingId: string,
+  input: {
+    status: RepairStatus;
+    note: string;
+    amount?: string;
+    estimatedCost?: string;
+    updatedBy: string;
+  }
+): Promise<RepairRecord> {
+  const cleanId = trackingId.trim().toUpperCase();
+  const ref = doc(firestoreDb, 'repairs', cleanId);
+  const existing = await getFirestoreRepairById(cleanId);
+  if (!existing) {
+    throw new Error('Repair job not found.');
+  }
+
+  const now = new Date().toISOString();
+  const entry: RepairUpdateEntry = {
+    id: `${Date.now()}`,
+    status: input.status,
+    note: input.note.trim().slice(0, 1000) || `Status updated to ${input.status}.`,
+    amount: (input.amount || '').trim().slice(0, 40),
+    updatedBy: input.updatedBy.trim().slice(0, 160) || 'Staff',
+    createdAt: now,
+  };
+
+  const nextUpdates = [entry, ...existing.updates].slice(0, 50);
+  const nextEstimatedCost =
+    typeof input.estimatedCost === 'string'
+      ? input.estimatedCost.trim().slice(0, 40)
+      : existing.estimatedCost;
+
+  await updateDoc(ref, {
+    currentStatus: input.status,
+    estimatedCost: nextEstimatedCost,
+    updates: nextUpdates,
+    updatedAt: now,
+  });
+
+  return {
+    ...existing,
+    currentStatus: input.status,
+    estimatedCost: nextEstimatedCost,
+    updates: nextUpdates,
+    updatedAt: now,
+  };
+}
+
+export async function deleteFirestoreRepair(trackingId: string): Promise<void> {
+  await deleteDoc(doc(firestoreDb, 'repairs', trackingId.trim().toUpperCase()));
+}
