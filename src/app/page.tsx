@@ -64,7 +64,7 @@ export default function HomePage() {
         <div className="site-hero-service-overlay" />
 
         <div className="site-container relative flex min-h-[440px] items-center py-12 lg:min-h-[520px] lg:py-16">
-          <div className="max-w-2xl">
+          <div className="w-full min-w-0 max-w-2xl">
               <p className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-cyan-200">
                 <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-emerald-400" aria-hidden="true" />
                 <span>AC Service · All Over Chennai</span>
@@ -90,15 +90,15 @@ export default function HomePage() {
                 </Link>
               </div>
 
-              <p className="mt-5 text-base text-sky-100">
-                Prefer WhatsApp?{' '}
+              <p className="mt-5 flex flex-wrap items-center gap-x-2 gap-y-1 text-base text-sky-100">
+                <span>Prefer WhatsApp?</span>
                 <a
                   href={getWhatsAppUrl()}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 font-semibold text-white underline underline-offset-4 hover:text-cyan-200"
                 >
-                  <WhatsAppIcon variant="brand" className="h-5 w-5" />
+                  <WhatsAppIcon variant="brand" className="h-5 w-5 shrink-0" />
                   <span>Send a quick WhatsApp message</span>
                 </a>
               </p>
@@ -106,7 +106,7 @@ export default function HomePage() {
               {/* Faded Hero AMC Marquee */}
               <div
                 aria-label="AMC coverage offer"
-                className="mt-8 max-w-lg overflow-hidden py-2"
+                className="mt-8 w-full min-w-0 max-w-lg overflow-hidden py-2"
                 style={{
                   maskImage:
                     'linear-gradient(to right, transparent, black 14%, black 86%, transparent)',

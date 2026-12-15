@@ -18,6 +18,7 @@
   html {
     scroll-behavior: smooth;
     font-size: 16px;
+    overflow-x: clip;
   }
 
   body {
@@ -26,6 +27,7 @@
     line-height: 1.65;
     color: #1e293b;
     background-color: #ffffff;
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -592,6 +594,8 @@
 }
 
 .vr-marquee-wrap {
+  width: 100%;
+  max-width: 100%;
   overflow: hidden;
   -webkit-mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
   mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
