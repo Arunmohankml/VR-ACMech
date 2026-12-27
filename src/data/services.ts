@@ -7,6 +7,8 @@ export interface AcServiceItem {
   highlights: string[];
   image: string;
   imageAlt: string;
+  relatedBlogSlug?: string;
+  relatedBlogTitle?: string;
   iconKey:
     | 'install'
     | 'uninstall'
@@ -23,16 +25,19 @@ export const AC_SERVICES: AcServiceItem[] = [
     id: 'split-ac-installation',
     title: 'AC Installation',
     category: 'Installation',
-    shortSummary: 'Safe, level indoor & outdoor unit mounting for new or shifted ACs.',
+    shortSummary:
+      'Safe, level AC installation in Chennai for new or shifted indoor and outdoor units.',
     description:
-      'Proper mounting, copper piping connection, drain pipe setup, and cooling check so your AC runs quietly and efficiently at home.',
+      'Complete AC installation in Chennai with spirit-level wall mounting, insulated copper piping, proper drain slope, vacuuming, and cooling verification so your AC runs quietly and efficiently.',
     highlights: [
-      'Secure wall-bracket mounting & alignment',
-      'Indoor-to-outdoor piping & wiring check',
-      'Cooling & water-drainage test after setup',
+      'Level indoor & outdoor bracket mounting',
+      'Insulated copper piping, vacuuming & wiring check',
+      'Cooling output & water-drainage test after setup',
     ],
     image: '/images/ref-ac-outdoor-install.jpg',
     imageAlt: 'Technician mounting and connecting an outdoor AC condenser unit',
+    relatedBlogSlug: 'ac-installation-height-copper-pipe-drain-tips',
+    relatedBlogTitle: 'Proper AC Installation & Copper Pipe Tips',
     iconKey: 'install',
   },
   {
@@ -49,6 +54,8 @@ export const AC_SERVICES: AcServiceItem[] = [
     ],
     image: '/images/ref-ac-indoor-repair.jpg',
     imageAlt: 'Careful disconnection and handling of an indoor AC unit',
+    relatedBlogSlug: 'ac-installation-height-copper-pipe-drain-tips',
+    relatedBlogTitle: 'AC Shifting & Installation Guide',
     iconKey: 'uninstall',
   },
   {
@@ -65,6 +72,8 @@ export const AC_SERVICES: AcServiceItem[] = [
     ],
     image: '/images/ref-ac-service-team.jpg',
     imageAlt: 'Technicians servicing an indoor AC cooling assembly',
+    relatedBlogSlug: 'when-to-service-split-ac-in-chennai-summer',
+    relatedBlogTitle: 'AC Service Before Summer Guide',
     iconKey: 'general',
   },
   {
@@ -81,6 +90,8 @@ export const AC_SERVICES: AcServiceItem[] = [
     ],
     image: '/images/ref-ac-filter-mesh.png',
     imageAlt: 'Clean AC air filter mesh inside an indoor unit',
+    relatedBlogSlug: 'foul-smell-from-ac-causes-and-deep-cleaning',
+    relatedBlogTitle: 'AC Bad Smell & Deep Cleaning Guide',
     iconKey: 'cleaning',
   },
   {
@@ -97,38 +108,46 @@ export const AC_SERVICES: AcServiceItem[] = [
     ],
     image: '/images/ref-ac-coil-clean.png',
     imageAlt: 'AC cooling coil fins inspected for optimal cooling performance',
+    relatedBlogSlug: 'ac-gas-refilling-signs-r32-r410a-chennai',
+    relatedBlogTitle: 'AC Gas Refilling & Leak Check Guide',
     iconKey: 'gas',
   },
   {
     id: 'ac-repair-troubleshooting',
     title: 'AC Repair & Troubleshooting',
     category: 'Repair & Gas',
-    shortSummary: 'Clear diagnosis for cooling, noise, water-leak, or power faults.',
+    shortSummary:
+      'Fast AC repair in Chennai for cooling drops, water leaks, noise, or PCB power faults.',
     description:
-      'Step-by-step inspection and repair for ACs that fail to turn on, drip water indoors, make unusual sounds, or stop cooling.',
+      'Step-by-step AC repair in Chennai for units that blow warm air, drip water indoors, make unusual noises, or trip power due to capacitor, sensor, or inverter PCB faults.',
     highlights: [
-      'Power supply, sensor & PCB check',
+      'Power supply, capacitor, sensor & PCB diagnosis',
       'Indoor water dripping & drain block fix',
       'Honest explanation before any repair work',
     ],
     image: '/images/ref-ac-repair-pcb.jpg',
     imageAlt: 'Open AC indoor unit electrical control and coil assembly',
+    relatedBlogSlug: 'why-split-ac-drips-water-indoors-chennai-homes',
+    relatedBlogTitle: 'Why Water Drips from AC Indoor Unit',
     iconKey: 'repair',
   },
   {
     id: 'ac-maintenance',
-    title: 'AC Maintenance',
+    title: 'AC Maintenance & AMC',
     category: 'Maintenance',
-    shortSummary: 'Preventive care to keep your AC dependable through Chennai summers.',
+    shortSummary:
+      'Scheduled AC AMC in Chennai starting from Rs. 1,599 for year-round cooling reliability.',
     description:
-      'Scheduled preventive checks on electrical connections, thermostat response, coils, and outdoor units to avoid peak-summer trouble.',
+      'Preventive AC maintenance and Annual Maintenance Contracts (AC AMC in Chennai) covering scheduled coil cleaning, drain flushing, electrical checks, and priority summer support.',
     highlights: [
-      'Electrical terminal & capacitor inspection',
-      'Fan motor & vibration check',
-      'Helps maintain steady power usage',
+      'Scheduled general service & coil cleaning',
+      'Electrical terminal, capacitor & fan check',
+      'AC AMC plans starting from Rs. 1,599',
     ],
     image: '/images/ref-ac-filter-clean.jpg',
     imageAlt: 'Technician checking AC filter during routine maintenance',
+    relatedBlogSlug: 'why-ac-amc-annual-maintenance-worth-it-chennai',
+    relatedBlogTitle: 'Is AC AMC Worth It in Chennai?',
     iconKey: 'maintenance',
   },
   {
@@ -145,6 +164,8 @@ export const AC_SERVICES: AcServiceItem[] = [
     ],
     image: '/images/ref-ac-technician-smile.png',
     imageAlt: 'Friendly AC technician inspecting an AC unit',
+    relatedBlogSlug: 'split-ac-not-cooling-properly-checklist',
+    relatedBlogTitle: 'AC Not Cooling? 5 Quick Checks',
     iconKey: 'inspection',
   },
 ];
@@ -264,6 +285,11 @@ export const SERVICE_FAQS = [
     question: 'Will the technician explain the issue before doing repairs?',
     answer:
       'Yes. We always inspect the AC first and explain the problem and required work clearly before proceeding.',
+  },
+  {
+    question: 'Do you offer AC AMC in Chennai for homes and offices?',
+    answer:
+      'Yes. Our AC AMC coverage in Chennai starts from Rs. 1,599 and includes scheduled preventive cleaning, drain flushing, electrical checks, and priority support.',
   },
 ];
 

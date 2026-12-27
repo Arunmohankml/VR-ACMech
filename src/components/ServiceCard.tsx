@@ -99,6 +99,18 @@ export function ServiceCard({ service, variant = 'full' }: ServiceCardProps) {
               </li>
             ))}
           </ul>
+
+          {service.relatedBlogSlug && service.relatedBlogTitle && (
+            <p className="mt-3 text-sm text-slate-600">
+              Helpful guide:{' '}
+              <Link
+                href={`/blogs/${service.relatedBlogSlug}`}
+                className="font-semibold text-steel underline-offset-4 hover:underline"
+              >
+                {service.relatedBlogTitle}
+              </Link>
+            </p>
+          )}
         </div>
       </div>
 

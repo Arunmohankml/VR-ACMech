@@ -1,22 +1,81 @@
 import type { Metadata } from 'next';
-import { AlertCircle, Phone } from 'lucide-react';
+import Link from 'next/link';
+import { AlertCircle, ArrowRight, Phone } from 'lucide-react';
 import { CtaBanner } from '../../components/CtaBanner';
 import { FaqSection } from '../../components/FaqSection';
 import { PageHeader } from '../../components/PageHeader';
 import { RevealSection } from '../../components/RevealSection';
 import { ServicesDirectoryClient } from '../../components/ServicesDirectoryClient';
 import { BUSINESS_INFO } from '../../config/business';
-import { COMMON_AC_ISSUES } from '../../data/services';
+import { AC_SERVICES, COMMON_AC_ISSUES, SERVICE_FAQS } from '../../data/services';
 
 export const metadata: Metadata = {
-  title: 'Our Services | VR AC Technicians | AC Service & Repair in Chennai',
+  title: 'AC Service, Repair, Installation & AMC in Chennai | VR AC Technicians',
   description:
-    'Explore AC services by VR AC Technicians in Chennai: AC installation, uninstallation, general service, cleaning, gas refilling, repair, maintenance, and inspection.',
+    'Complete AC service in Chennai by VR AC Technicians: AC repair, AC installation, uninstallation, deep cleaning, gas refilling, and AC AMC plans starting from Rs. 1,599.',
+  alternates: {
+    canonical: '/services',
+  },
+  openGraph: {
+    title: 'AC Service, Repair, Installation & AMC in Chennai | VR AC Technicians',
+    description:
+      'Explore AC installation, AC repair, deep cleaning, gas refilling, and AC AMC in Chennai.',
+    type: 'website',
+  },
 };
 
 export default function ServicesPage() {
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.vractechnicians.com';
+
+  const servicesJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    serviceType: 'AC Service, Repair, Installation and AMC in Chennai',
+    provider: {
+      '@type': 'HVACBusiness',
+      name: BUSINESS_INFO.name,
+      telephone: BUSINESS_INFO.phoneDisplay,
+      url: siteUrl,
+    },
+    areaServed: 'Chennai, Tamil Nadu, India',
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'VR AC Technicians Chennai Services',
+      itemListElement: AC_SERVICES.map((svc) => ({
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: svc.title,
+          description: svc.description,
+          url: `${siteUrl}/services#${svc.id}`,
+        },
+      })),
+    },
+  };
+
+  const faqJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: SERVICE_FAQS.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.answer,
+      },
+    })),
+  };
+
   return (
     <div className="vr-page-enter">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(servicesJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
       <PageHeader
         title="AC Services"
         subtitle="Clear, straightforward AC services in Chennai. Call us directly or send a quick enquiry for any service below."
@@ -91,6 +150,56 @@ export default function ServicesPage() {
       </RevealSection>
 
       <FaqSection />
+
+      {/* Internal Links to Helpful AC Care Guides */}
+      <section aria-labelledby="service-guides-heading" className="border-t border-slate-200 bg-ice-bg py-10">
+        <div className="site-container">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <h2 id="service-guides-heading" className="text-xl font-bold text-navy-dark">
+                Helpful AC Service, Repair &amp; AMC Guides
+              </h2>
+              <p className="mt-1 text-base text-slate-600">
+                Read practical tips written for Chennai homeowners before booking a visit.
+              </p>
+            </div>
+            <Link
+              href="/blogs"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-steel no-underline hover:underline"
+            >
+              <span>View all AC guides</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <Link
+              href="/blogs/when-to-service-split-ac-in-chennai-summer"
+              className="rounded border border-slate-200 bg-white p-4 text-sm font-bold text-navy-dark no-underline transition hover:border-steel hover:text-steel"
+            >
+              AC Service Before Summer in Chennai
+            </Link>
+            <Link
+              href="/blogs/why-split-ac-drips-water-indoors-chennai-homes"
+              className="rounded border border-slate-200 bg-white p-4 text-sm font-bold text-navy-dark no-underline transition hover:border-steel hover:text-steel"
+            >
+              Why Water Drips from AC Indoor Unit
+            </Link>
+            <Link
+              href="/blogs/ac-installation-height-copper-pipe-drain-tips"
+              className="rounded border border-slate-200 bg-white p-4 text-sm font-bold text-navy-dark no-underline transition hover:border-steel hover:text-steel"
+            >
+              Proper AC Installation &amp; Piping Tips
+            </Link>
+            <Link
+              href="/blogs/why-ac-amc-annual-maintenance-worth-it-chennai"
+              className="rounded border border-slate-200 bg-white p-4 text-sm font-bold text-navy-dark no-underline transition hover:border-steel hover:text-steel"
+            >
+              Is AC AMC Worth It in Chennai?
+            </Link>
+          </div>
+        </div>
+      </section>
 
       <CtaBanner />
     </div>

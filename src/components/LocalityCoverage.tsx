@@ -12,8 +12,9 @@ export function LocalityCoverage() {
               AC Service Across Chennai
             </h2>
             <p className="site-subheading">
-              Serving customers across Chennai neighbourhoods. Select your locality to send a quick
-              enquiry.
+              Doorstep AC service, repair, installation, and AMC support across South, Central, and
+              West Chennai neighbourhoods, including Selayur, Tambaram, Velachery, Adyar, Anna
+              Nagar, T. Nagar, and OMR. Select your area to send a quick enquiry.
             </p>
           </div>
           <div className="inline-flex items-center gap-2 text-sm font-semibold text-navy-dark">

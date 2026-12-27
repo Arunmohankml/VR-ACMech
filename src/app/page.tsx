@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, Check, Phone } from 'lucide-react';
+import { AmcPlansSection } from '../components/AmcPlansSection';
 import { CtaBanner } from '../components/CtaBanner';
 import { HeroPhotoBackdrop } from '../components/HeroPhotoBackdrop';
 import { LocalityCoverage } from '../components/LocalityCoverage';
@@ -19,9 +20,18 @@ import {
 } from '../data/services';
 
 export const metadata: Metadata = {
-  title: 'VR AC Technicians | AC Service in Chennai',
+  title: 'AC Service in Chennai | AC Repair, Installation & AMC | VR AC Technicians',
   description:
-    'Reliable AC installation, cleaning, gas refilling, maintenance, and AC repair services in Chennai by VR AC Technicians.',
+    'Trusted AC service in Chennai by VR AC Technicians. Doorstep AC repair in Chennai, AC installation, deep cleaning, gas refilling, and AC AMC plans starting from Rs. 1,599.',
+  alternates: {
+    canonical: '/',
+  },
+  openGraph: {
+    title: 'AC Service in Chennai | AC Repair, Installation & AMC | VR AC Technicians',
+    description:
+      'Doorstep AC service, AC repair, AC installation, gas refilling, and AC AMC across Chennai by VR AC Technicians.',
+    type: 'website',
+  },
 };
 
 const TRUST_ICON_NAMES = ['home', 'handshake', 'shield', 'check'] as const;
@@ -123,7 +133,7 @@ export default function HomePage() {
                         className="flex shrink-0 items-center gap-8 pr-8"
                       >
                         <Link
-                          href="/contact?service=AC%20Maintenance"
+                          href="/amc"
                           tabIndex={dup === 1 ? -1 : undefined}
                           className="inline-flex items-center gap-2.5 whitespace-nowrap text-base font-bold tracking-wide text-amber-200 no-underline transition-colors hover:text-white sm:text-lg"
                         >
@@ -131,12 +141,12 @@ export default function HomePage() {
                           <span>AMC coverage starting from Rs. 1,599</span>
                         </Link>
                         <Link
-                          href="/contact?service=AC%20Maintenance"
+                          href="/services"
                           tabIndex={dup === 1 ? -1 : undefined}
                           className="inline-flex items-center gap-2.5 whitespace-nowrap text-base font-bold tracking-wide text-cyan-200 no-underline transition-colors hover:text-white sm:text-lg"
                         >
                           <span className="h-2.5 w-2.5 rounded-full bg-cyan-300" aria-hidden="true" />
-                          <span>AMC coverage starting from Rs. 1,599</span>
+                          <span>AC Service, Repair &amp; Installation Across Chennai</span>
                         </Link>
                       </div>
                     ))}
@@ -196,8 +206,14 @@ export default function HomePage() {
                       </li>
                     ))}
                   </ul>
-                  <div className="mt-6 border-t border-slate-200 pt-4 text-sm font-medium text-navy-dark">
-                     
+                  <div className="mt-6 border-t border-slate-200 pt-4 text-sm font-semibold">
+                    <Link
+                      href="/blogs"
+                      className="inline-flex items-center gap-1.5 text-steel no-underline hover:underline"
+                    >
+                      <span>Read AC Care &amp; Troubleshooting Guides</span>
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </Link>
                   </div>
                 </div>
               </div>
@@ -400,6 +416,8 @@ export default function HomePage() {
           </div>
         </section>
       </RevealSection>
+
+      <AmcPlansSection variant="preview" />
 
       <LocalityCoverage />
 
