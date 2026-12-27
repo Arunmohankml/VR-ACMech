@@ -69,6 +69,9 @@ export const metadata: Metadata = {
       'max-snippet': -1,
     },
   },
+  verification: {
+    google: '-81YCFIsPT7mLE0Ehgv7dTEx3-l4vBZKu9geGzlfv74',
+  },
   icons: {
     icon: '/images/vr-logo.png',
     apple: '/images/vr-logo.png',
