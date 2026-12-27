@@ -7,7 +7,7 @@ export const BUSINESS_INFO = {
   city: 'Chennai',
   state: 'Tamil Nadu',
   country: 'India',
-  fullLocation: 'Chennai, Tamil Nadu - 600 073',
+  fullLocation: 'Chennai, Tamil Nadu',
 
   // Primary & secondary contact numbers
   phoneDisplay: '+91 8122 130 646',
