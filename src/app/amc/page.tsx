@@ -116,7 +116,7 @@ export default function AmcPage() {
                   Want to Learn More Before Choosing?
                 </h3>
                 <p className="mt-2 text-base text-slate-600">
-                  Read our detailed Chennai AC AMC guide or explore all 8 AC services we offer.
+                  Read our detailed Chennai AMC guide or explore all AC services we offer.
                 </p>
                 <div className="mt-5 space-y-3">
                   <Link
@@ -127,7 +127,7 @@ export default function AmcPage() {
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
                   <Link href="/services" className="site-btn-outline w-full">
-                    <span>View All 8 AC Services</span>
+                    <span>View All AC Services</span>
                   </Link>
                 </div>
               </div>

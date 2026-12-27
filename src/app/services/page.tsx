@@ -90,7 +90,7 @@ export default function ServicesPage() {
               AC Service Directory
             </h2>
             <p className="site-subheading">
-              Filter by category or review all 8 AC services below.
+              Filter by category or review our AC services below.
             </p>
           </div>
 

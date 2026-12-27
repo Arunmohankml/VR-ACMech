@@ -329,7 +329,7 @@ export default function HomePage() {
                 </p>
               </div>
               <Link href="/services" className="site-btn-primary shrink-0">
-                <span>View All 8 Services</span>
+                <span>View All Services</span>
                 <ArrowRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
               </Link>
             </div>
