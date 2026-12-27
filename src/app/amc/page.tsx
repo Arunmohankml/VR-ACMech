@@ -68,7 +68,7 @@ export default function AmcPage() {
       />
 
       <PageHeader
-        title="AC AMC Plans in Chennai"
+        title="AMC Plans in Chennai"
         subtitle="Simple, transparent Annual Maintenance Contracts starting from Rs. 1,599 per AC per year for homes and offices across Chennai."
         breadcrumbLabel="AMC Plans"
         backgroundImage="/images/ref-ac-service-team.jpg"
@@ -85,7 +85,7 @@ export default function AmcPage() {
                 <span>Why Choose Annual AC Maintenance</span>
               </div>
               <h2 id="amc-benefits-heading" className="site-heading mt-2">
-                Why AC AMC Makes Sense in Chennai
+                Why AMC Makes Sense in Chennai
               </h2>
               <p className="mt-3 text-base leading-relaxed text-slate-700">
                 With Chennai temperatures staying warm for most of the year, regular preventive
@@ -123,7 +123,7 @@ export default function AmcPage() {
                     href="/blogs/why-ac-amc-annual-maintenance-worth-it-chennai"
                     className="site-btn-primary w-full"
                   >
-                    <span>Read: Is AC AMC Worth It in Chennai?</span>
+                    <span>Read: Is AMC Worth It in Chennai?</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
                   <Link href="/services" className="site-btn-outline w-full">

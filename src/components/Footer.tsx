@@ -40,7 +40,7 @@ export function Footer() {
               </li>
               <li>
                 <Link href="/amc" className="text-slate-300 no-underline hover:text-white">
-                  AC AMC Plans
+                  AMC Plans
                 </Link>
               </li>
               <li>

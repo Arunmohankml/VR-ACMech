@@ -44,7 +44,7 @@ export default function AboutPage() {
   return (
     <div className="vr-page-enter">
       <PageHeader
-        title={`About ${BUSINESS_INFO.name}`}
+        title={BUSINESS_INFO.name}
         subtitle="A Chennai-based AC service focused on straightforward, dependable AC care."
         breadcrumbLabel="About Us"
         backgroundImage="/images/ref-ac-indoor-repair.jpg"

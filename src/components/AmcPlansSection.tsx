@@ -23,7 +23,7 @@ export function AmcPlansSection({ variant = 'preview' }: AmcPlansSectionProps) {
               Annual Maintenance Contracts · Chennai
             </p>
             <h2 id="amc-plans-heading" className="site-heading mt-1">
-              AC AMC Plans in Chennai
+              AMC Plans in Chennai
             </h2>
             <p className="site-subheading">
               Keep your AC running smoothly all year with scheduled preventive servicing starting
