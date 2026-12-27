@@ -22,14 +22,14 @@ import {
 export const metadata: Metadata = {
   title: 'AC Service in Chennai | AC Repair, Installation & AMC | VR AC Technicians',
   description:
-    'Trusted AC service in Chennai by VR AC Technicians. Doorstep AC repair in Chennai, AC installation, deep cleaning, gas refilling, and AC AMC plans starting from Rs. 1,599.',
+    'Doorstep AC service in Chennai by VR AC Technicians. Split & Window AC service, AC repair, installation, gas charging, leak repair, compressor replacement, and AC AMC packages across South Chennai.',
   alternates: {
     canonical: '/',
   },
   openGraph: {
     title: 'AC Service in Chennai | AC Repair, Installation & AMC | VR AC Technicians',
     description:
-      'Doorstep AC service, AC repair, AC installation, gas refilling, and AC AMC across Chennai by VR AC Technicians.',
+      'Doorstep residential and commercial AC service, AC repair, AC installation, gas charging, and AC AMC packages in South Chennai and across Chennai.',
     type: 'website',
   },
 };
@@ -263,7 +263,7 @@ export default function HomePage() {
                   <div className="group relative overflow-hidden rounded border border-slate-200 bg-ice-bg">
                     <img
                       src="/images/ref-ac-filter-clean.jpg"
-                      alt="AC air filter inspection and cleaning"
+                      alt="Split AC air filter cleaning during doorstep AC service in South Chennai"
                       className="aspect-[4/3] w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                       loading="lazy"
                     />
@@ -274,7 +274,7 @@ export default function HomePage() {
                   <div className="group relative overflow-hidden rounded border border-slate-200 bg-ice-bg">
                     <img
                       src="/images/ref-ac-filter-mesh.png"
-                      alt="Clean turquoise AC indoor filter mesh"
+                      alt="Clean AC indoor filter mesh for residential and commercial AC service in Chennai"
                       className="aspect-[4/3] w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                       loading="lazy"
                     />
@@ -285,7 +285,7 @@ export default function HomePage() {
                   <div className="group relative overflow-hidden rounded border border-slate-200 bg-ice-bg">
                     <img
                       src="/images/ref-ac-technician-smile.png"
-                      alt="AC technician servicing an AC"
+                      alt="VR AC Technician inspecting Split and Window AC units in Chennai"
                       className="aspect-[4/3] w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
                       loading="lazy"
                     />
@@ -296,7 +296,7 @@ export default function HomePage() {
                   <div className="group relative overflow-hidden rounded border border-slate-200 bg-ice-bg">
                     <img
                       src="/images/ref-ac-blower-clean.jpg"
-                      alt="Cleaned AC blower fan and indoor drain channel"
+                      alt="Cleaned AC blower fan and indoor drain channel for AC maintenance in Chennai"
                       className="aspect-[4/3] w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                       loading="lazy"
                     />

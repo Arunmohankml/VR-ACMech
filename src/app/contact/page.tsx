@@ -8,9 +8,12 @@ import { WhatsAppIcon } from '../../components/WhatsAppIcon';
 import { BUSINESS_INFO, getWhatsAppUrl } from '../../config/business';
 
 export const metadata: Metadata = {
-  title: 'Contact Us | VR AC Technicians | Call or WhatsApp for AC Service in Chennai',
+  title: 'Contact Us | VR AC Technicians | Book Doorstep AC Service in Chennai',
   description:
-    'Contact VR AC Technicians in Chennai by phone, WhatsApp, or callback form for AC servicing, cleaning, installation, and repairs.',
+    'Call or WhatsApp VR AC Technicians for doorstep AC service, repair, installation, gas charging, and AMC packages in Madipakkam, Pallikaranai, Velachery, Medavakkam, and South Chennai.',
+  alternates: {
+    canonical: '/contact',
+  },
 };
 
 export default function ContactPage() {

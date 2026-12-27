@@ -8,16 +8,16 @@ import { BUSINESS_INFO } from '../../config/business';
 import { AMC_PLANS } from '../../data/amcPlans';
 
 export const metadata: Metadata = {
-  title: 'AC AMC in Chennai | Annual AC Maintenance Plans from Rs. 1,599 | VR AC Technicians',
+  title: 'AC AMC Packages in Chennai | Annual AC Maintenance from Rs. 1,599 | VR AC Technicians',
   description:
-    'Affordable AC AMC in Chennai by VR AC Technicians. Choose Basic AMC (Rs. 1,599), Standard AMC (Rs. 2,499), or Premium AMC (Rs. 3,499) per AC per year with priority support.',
+    'Affordable residential and commercial AC AMC packages in Chennai by VR AC Technicians. Basic AMC (Rs. 1,599), Standard AMC (Rs. 2,499), and Premium AMC (Rs. 3,499) across South Chennai.',
   alternates: {
     canonical: '/amc',
   },
   openGraph: {
-    title: 'AC AMC in Chennai | Annual Maintenance Plans | VR AC Technicians',
+    title: 'AC AMC Packages in Chennai | Annual Maintenance Plans | VR AC Technicians',
     description:
-      'Compare Basic, Standard, and Premium AC AMC plans in Chennai starting from Rs. 1,599 per AC per year.',
+      'Compare Basic, Standard, and Premium AC AMC packages in Chennai starting from Rs. 1,599 per AC per year.',
     type: 'website',
   },
 };

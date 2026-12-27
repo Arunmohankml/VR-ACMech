@@ -9,12 +9,13 @@ export function LocalityCoverage() {
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
             <h2 id="locality-heading" className="site-heading">
-              AC Service Across Chennai
+              Doorstep AC Service in South Chennai &amp; Beyond
             </h2>
             <p className="site-subheading">
-              Doorstep AC service, repair, installation, and AMC support across South, Central, and
-              West Chennai neighbourhoods, including Selayur, Tambaram, Velachery, Adyar, Anna
-              Nagar, T. Nagar, and OMR. Select your area to send a quick enquiry.
+              Focused doorstep AC service, repair, installation, gas charging, and AMC support across
+              South Chennai, including Madipakkam, Pallikaranai, Keelkattalai, Velachery,
+              Medavakkam, Adambakkam, and nearby Chennai neighbourhoods. Select your locality to
+              send a quick enquiry.
             </p>
           </div>
           <div className="inline-flex items-center gap-2 text-sm font-semibold text-navy-dark">

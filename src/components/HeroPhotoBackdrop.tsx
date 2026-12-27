@@ -34,7 +34,8 @@ export function HeroPhotoBackdrop() {
     <>
       <img
         src="/images/ref-ac-hero.jpg"
-        alt="Technician checking a wall-mounted AC unit in Chennai"
+        alt="Technician performing Split AC service in Chennai"
+        fetchPriority="high"
         className="absolute inset-0 h-full w-full object-cover object-center"
       />
       <video
@@ -43,7 +44,7 @@ export function HeroPhotoBackdrop() {
         muted
         loop
         playsInline
-        preload="auto"
+        preload="metadata"
         poster="/images/ref-ac-hero.jpg"
         aria-hidden="true"
         className="absolute inset-0 h-full w-full object-cover object-center"

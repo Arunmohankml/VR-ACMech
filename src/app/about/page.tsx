@@ -9,9 +9,12 @@ import { WhatsAppIcon } from '../../components/WhatsAppIcon';
 import { BUSINESS_INFO, getWhatsAppUrl } from '../../config/business';
 
 export const metadata: Metadata = {
-  title: 'About Us | VR AC Technicians | AC Service in Chennai',
+  title: 'About Us | VR AC Technicians | Doorstep AC Service in Chennai',
   description:
-    'Learn about VR AC Technicians, a Chennai-based air-conditioning service focused on friendly, reliable AC care.',
+    'Learn about VR AC Technicians, serving South Chennai and surrounding areas with doorstep Split AC, Window AC, residential and commercial AC servicing, installation, and repairs.',
+  alternates: {
+    canonical: '/about',
+  },
 };
 
 const APPROACH_VALUES = [
