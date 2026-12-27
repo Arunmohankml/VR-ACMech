@@ -17,6 +17,10 @@ export interface BlogPost {
     paragraphs: string[];
     bullets?: string[];
   }[];
+  faqs?: {
+    question: string;
+    answer: string;
+  }[];
 }
 
 export const BLOG_POSTS: BlogPost[] = [
@@ -24,10 +28,11 @@ export const BLOG_POSTS: BlogPost[] = [
     slug: 'when-to-service-split-ac-in-chennai-summer',
     title: 'When Should You Service Your AC Before Chennai Summer?',
     seoTitle:
-      'When to Service Your AC in Chennai | AC Care Guide | VR AC Technicians',
+      'AC Service Before Summer in Chennai | Best Time & Checklist | VR AC Technicians',
     metaDescription:
-      'Learn the best time to schedule AC general service and filter cleaning in Chennai before peak summer heat arrives, and what a checkup covers.',
+      'Learn the best time to schedule AC service before summer in Chennai, why pre-summer cleaning saves EB bills, and what a complete AC checkup covers.',
     keywords: [
+      'ac service before summer',
       'AC service Chennai',
       'AC general service Chennai',
       'when to service AC in Chennai',
@@ -71,19 +76,41 @@ export const BLOG_POSTS: BlogPost[] = [
         ],
       },
     ],
+    faqs: [
+      {
+        question: 'When should I do AC service before summer in Chennai?',
+        answer:
+          'February to mid-March is the ideal window for AC service before summer in Chennai, before peak heat and technician waitlists begin.',
+      },
+      {
+        question: 'Does AC service before summer reduce electricity bills?',
+        answer:
+          'Yes. Removing dust from indoor coils and outdoor condenser fins restores airflow so the compressor cools the room faster and draws less power.',
+      },
+    ],
   },
   {
     slug: 'why-split-ac-drips-water-indoors-chennai-homes',
-    title: 'Why Is Your AC Dripping Water Inside the Room? Causes and Fixes',
+    title: 'Why Water Is Dripping from Split AC Indoor Unit? Causes and Fixes',
     seoTitle:
-      'AC Water Leaking Inside Room | Causes & Solutions in Chennai | VR AC Technicians',
+      'Why Water Drops from Split AC Indoor Unit? 6 Causes & Fixes | VR AC Technicians',
     metaDescription:
-      'Discover why your wall-mounted AC leaks water indoors in humid Chennai weather and when to call an AC technician for drain cleaning or inspection.',
+      'Water dripping, falling, or droplets coming from your split AC indoor unit inside the room? See the main causes, safe checks, and fast Chennai repair.',
     keywords: [
-      'AC water leaking inside room Chennai',
-      'AC dripping water fix',
+      'water dripping from split ac indoor unit',
+      'why water drops from ac',
+      'ac dripping water inside',
+      'water droplets from ac',
+      'water drops from ac indoor unit',
+      'water is coming from ac indoor unit',
+      'water falling from ac indoor unit',
+      'ac water dripping inside room',
+      'water from ac indoor unit',
+      'why water is coming from ac indoor unit',
+      'why does water leak from ac indoor unit',
+      'why water leaks from ac indoor unit',
+      'why split ac indoor unit leaking water',
       'AC drain pipe cleaning Chennai',
-      'AC repair Chennai',
     ],
     category: 'Troubleshooting',
     readTime: '4 min read',
@@ -118,8 +145,37 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: 'Safe Checks Before Calling an AC Technician',
         paragraphs: [
           'Switch off the AC from the wall socket if water is dripping near electrical switches or furniture. You can safely lift the front flap to check whether the removable dust filters are visibly clogged and rinse them gently with plain water.',
-          'If the drip returns after cleaning the filters, avoid poking wires into the drain pipe yourself. An AC technician can flush the drain line cleanly, check coil icing, and inspect gas pressure in one visit.',
+          'If water is still coming from the AC indoor unit after cleaning the filters, avoid poking wires into the drain pipe yourself. An AC technician can flush the drain line cleanly, clear water droplets from the blower channel, check coil icing, and inspect gas pressure in one visit.',
         ],
+      },
+      {
+        heading: 'Why Water Droplets Spray from the Front Vent',
+        paragraphs: [
+          'Sometimes water is not pouring down the wall, and instead fine water droplets blow out from the indoor unit vent into the room. This usually happens when dust coats the indoor blower wheel or evaporator fins, causing condensation to fling off the spinning fan instead of sliding into the drain tray.',
+          'A proper deep coil and blower wash clears the hydrophobic grime so condensation drains smoothly outside again.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Why is water dripping from my split AC indoor unit?',
+        answer:
+          'The most common causes are a clogged condensate drain pipe, dirty indoor air filters or cooling coils, a tilted drain tray, or low refrigerant gas causing coil ice to melt indoors.',
+      },
+      {
+        question: 'Why are water droplets falling from my AC inside the room?',
+        answer:
+          'When dust and algae build up on the cooling fins or blower wheel, condensation cannot slide into the drain pan and instead drips or sprays as water droplets from the front vent.',
+      },
+      {
+        question: 'Why does water leak from an AC indoor unit even after cleaning filters?',
+        answer:
+          'If filters are clean, the blockage is usually deeper inside the condensate drain pipe, the back drain tray, or caused by ice melting from low refrigerant gas pressure.',
+      },
+      {
+        question: 'Is it safe to run an AC when water is coming from the indoor unit?',
+        answer:
+          'It is best to switch the AC off at the mains if water is dripping near a wall socket, TV, or wooden furniture, and book a drain flush and inspection.',
       },
     ],
   },
@@ -524,6 +580,63 @@ export const BLOG_POSTS: BlogPost[] = [
           'Draw curtains on west-facing windows during afternoon sun.',
           'Rinse the removable indoor dust filters gently every 3 to 4 weeks during heavy summer use.',
         ],
+      },
+    ],
+  },
+  {
+    slug: 'vrf-technician-service-repair-chennai',
+    title: 'VRF AC Technician Services in Chennai: Maintenance, Error Codes & Repair',
+    seoTitle:
+      'VRF Technician in Chennai | VRF AC Service & Repair | VR AC Technicians',
+    metaDescription:
+      'Looking for an experienced VRF technician in Chennai? Learn what VRF AC preventive servicing, PCB diagnostics, drain checks, and gas leak testing cover.',
+    keywords: [
+      'vrf technician',
+      'VRF technician Chennai',
+      'VRF AC service Chennai',
+      'VRF AC repair Chennai',
+      'VRV AC technician Chennai',
+    ],
+    category: 'VRF & Commercial Care',
+    readTime: '4 min read',
+    publishedLabel: 'VRF Guide',
+    image: '/images/ref-ac-repair-pcb.jpg',
+    imageAlt: 'VRF AC technician inspecting electronic control board and sensors',
+    excerpt:
+      'VRF systems connect multiple indoor units to a single outdoor condenser network. Proper VRF technician diagnostics keep multi-zone cooling balanced.',
+    relatedServiceId: 'ac-repair-troubleshooting',
+    relatedServiceTitle: 'AC Repair & Troubleshooting',
+    sections: [
+      {
+        heading: 'Why VRF Systems Need a Trained VRF Technician',
+        paragraphs: [
+          'Unlike single-room ACs, Variable Refrigerant Flow (VRF) systems use electronic expansion valves, multi-branch copper headers, communication wiring, and inverter compressor banks to cool multiple rooms or office zones at once.',
+          'When one indoor unit shows an error code, leaks water, or loses cooling, a VRF technician checks both the individual indoor unit and the shared outdoor condenser communication and pressure balance.',
+        ],
+      },
+      {
+        heading: 'Key Checks in VRF AC Servicing and Troubleshooting',
+        paragraphs: [
+          'Routine VRF servicing prevents downtime across connected rooms:',
+        ],
+        bullets: [
+          'Cleaning indoor cassette, ducted, or wall-mounted filters, coils, and condensate pumps.',
+          'Checking communication bus wiring and indoor/outdoor PCB error logs.',
+          'Inspecting electronic expansion valves (EEV) and branch pipe insulation.',
+          'Testing refrigerant pressure, nitrogen leak checks, and outdoor condenser airflow.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'When should I call a VRF technician in Chennai?',
+        answer:
+          'Call a VRF technician if multiple indoor units lose cooling together, an indoor cassette drips water, or the controller displays a communication or inverter error code.',
+      },
+      {
+        question: 'Do VRF indoor units need regular drain and filter cleaning?',
+        answer:
+          'Yes. Because VRF indoor units run for long hours, clogged drain pumps and dusty coils are the most common causes of indoor water leakage and weak airflow.',
       },
     ],
   },

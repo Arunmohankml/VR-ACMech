@@ -80,12 +80,34 @@ export default async function BlogDetailPage({
     areaServed: 'Chennai, Tamil Nadu, India',
   };
 
+  const faqJsonLd =
+    post.faqs && post.faqs.length > 0
+      ? {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: post.faqs.map((faq) => ({
+            '@type': 'Question',
+            name: faq.question,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: faq.answer,
+            },
+          })),
+        }
+      : null;
+
   return (
     <div className="vr-page-enter">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
       />
+      {faqJsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        />
+      )}
 
       {/* Editorial Article Header */}
       <section className="border-b border-slate-200 bg-ice-bg py-10 sm:py-12">
@@ -168,6 +190,24 @@ export default async function BlogDetailPage({
                   </section>
                 ))}
               </div>
+
+              {post.faqs && post.faqs.length > 0 && (
+                <section className="mt-10 rounded border border-slate-200 bg-ice-bg p-6">
+                  <h2 className="text-xl font-bold text-navy-dark">
+                    Frequently Asked Questions
+                  </h2>
+                  <div className="mt-4 space-y-4">
+                    {post.faqs.map((faq) => (
+                      <div key={faq.question} className="border-b border-slate-200 pb-4 last:border-b-0 last:pb-0">
+                        <h3 className="text-base font-bold text-navy-dark">{faq.question}</h3>
+                        <p className="mt-1.5 text-base leading-relaxed text-slate-700">
+                          {faq.answer}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              )}
 
               <div className="mt-10 border-t border-slate-200 pt-6">
                 <Link
