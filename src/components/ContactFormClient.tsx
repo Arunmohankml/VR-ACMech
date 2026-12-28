@@ -211,6 +211,7 @@ export function ContactFormClient() {
                   </option>
                 ))}
                 <option value="AC Not Working">AC Not Working</option>
+                <option value="AMC Booking / Enquiry">AMC Booking / Enquiry</option>
               </select>
             </div>
           </div>

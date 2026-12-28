@@ -6,6 +6,7 @@ import {
   Bell,
   CheckCircle2,
   ChevronDown,
+  Phone,
   Plus,
   Printer,
   RefreshCw,
@@ -20,12 +21,14 @@ import {
   createFirestoreAmc,
   deleteFirestoreAmc,
   listFirestoreAmcs,
+  listFirestoreEnquiries,
   makeNextAmcId,
   updateFirestoreAmc,
   type AmcComplaintEntry,
   type AmcRecord,
   type AmcServiceEntry,
 } from '../lib/firebaseDb';
+import type { EnquiryRecord } from '../lib/enquiryStore';
 import { WhatsAppIcon } from './WhatsAppIcon';
 
 interface AmcManagerClientProps {
@@ -161,6 +164,7 @@ function printAmcReceiptAndCard(item: AmcRecord) {
 
 export function AmcManagerClient({ role, userEmail }: AmcManagerClientProps) {
   const [amcs, setAmcs] = useState<AmcRecord[]>([]);
+  const [amcBookings, setAmcBookings] = useState<EnquiryRecord[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [showRegister, setShowRegister] = useState(true);
@@ -197,9 +201,15 @@ export function AmcManagerClient({ role, userEmail }: AmcManagerClientProps) {
     setLoading(true);
     setError('');
     try {
-      const items = await listFirestoreAmcs();
+      const [items, allEnquiries] = await Promise.all([
+        listFirestoreAmcs(),
+        listFirestoreEnquiries().catch(() => [] as EnquiryRecord[]),
+      ]);
       setAmcs(items);
       setAmcId(makeNextAmcId(items));
+      setAmcBookings(
+        allEnquiries.filter((e) => e.service.toLowerCase().includes('amc'))
+      );
     } catch {
       setError('Unable to load AMC records from Firestore.');
     } finally {
@@ -646,6 +656,61 @@ export function AmcManagerClient({ role, userEmail }: AmcManagerClientProps) {
             </div>
           </div>
         </form>
+      )}
+
+      {/* Recent AMC Callback Bookings */}
+      {amcBookings.length > 0 && (
+        <div className="-mx-4 w-[calc(100%+2rem)] divide-y divide-slate-200 overflow-hidden border-y border-slate-200 bg-white sm:mx-0 sm:w-full sm:rounded sm:border">
+          <div className="bg-ice-bg px-5 py-3">
+            <h3 className="text-sm font-bold uppercase tracking-wider text-navy-dark">
+              AMC Booking &amp; Callback Requests ({amcBookings.length})
+            </h3>
+          </div>
+          {amcBookings.slice(0, 10).map((bk) => {
+            let waDigits = bk.phone.replace(/\D/g, '');
+            if (waDigits.length === 10) waDigits = `91${waDigits}`;
+            return (
+              <div
+                key={bk.id}
+                className="flex flex-col justify-between gap-2 px-5 py-3.5 sm:flex-row sm:items-center"
+              >
+                <div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="font-bold text-navy-dark">{bk.name}</span>
+                    <span className="rounded border border-sky-200 bg-ice-bg px-2 py-0.5 text-xs font-semibold text-steel">
+                      {bk.service}
+                    </span>
+                  </div>
+                  <p className="mt-0.5 text-xs text-slate-600">
+                    Mobile: {bk.phone}
+                    {bk.locality ? ` · Area: ${bk.locality}` : ''} ·{' '}
+                    {formatDisplayDate(bk.createdAt)}
+                  </p>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  <a
+                    href={`tel:${bk.phone.replace(/[^+\d]/g, '')}`}
+                    className="site-btn-warm !min-h-[34px] !px-3 !py-1 !text-xs"
+                  >
+                    <Phone className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Call</span>
+                  </a>
+                  <a
+                    href={`https://wa.me/${waDigits}?text=${encodeURIComponent(
+                      `Hello ${bk.name}, thank you for requesting ${bk.service} with VR AC Technicians.`
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="site-btn-whatsapp !min-h-[34px] !px-3 !py-1 !text-xs"
+                  >
+                    <WhatsAppIcon className="h-3.5 w-3.5" />
+                    <span>WhatsApp</span>
+                  </a>
+                </div>
+              </div>
+            );
+          })}
+        </div>
       )}
 
       {/* Search & Filter */}
