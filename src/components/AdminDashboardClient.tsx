@@ -38,6 +38,7 @@ import {
   type AccessUserRecord,
   type LoginLogRecord,
 } from '../lib/firebaseDb';
+import { AmcManagerClient } from './AmcManagerClient';
 import { CertificateGeneratorClient } from './CertificateGeneratorClient';
 import { ReceiptGeneratorClient } from './ReceiptGeneratorClient';
 import { RepairTrackerManagerClient } from './RepairTrackerManagerClient';
@@ -98,9 +99,9 @@ export function AdminDashboardClient() {
   const [userName, setUserName] = useState('');
   const [accessDeniedEmail, setAccessDeniedEmail] = useState('');
   const [adminTab, setAdminTab] = useState<
-    'enquiries' | 'repairs' | 'receipt' | 'certificate' | 'team'
+    'enquiries' | 'repairs' | 'amc' | 'receipt' | 'certificate' | 'team'
   >('enquiries');
-  const [staffTab, setStaffTab] = useState<'receipt' | 'repairs'>('receipt');
+  const [staffTab, setStaffTab] = useState<'receipt' | 'repairs' | 'amc'>('receipt');
 
   // Google Login state
   const [loginError, setLoginError] = useState('');
@@ -546,9 +547,13 @@ export function AdminDashboardClient() {
               {role === 'staff'
                 ? staffTab === 'repairs'
                   ? 'Workshop AC Repair Tracker'
+                  : staffTab === 'amc'
+                  ? 'AMC Management System'
                   : 'Staff Receipt Generator'
                 : adminTab === 'repairs'
                 ? 'Workshop AC Repair Tracker'
+                : adminTab === 'amc'
+                ? 'AMC Management System'
                 : adminTab === 'receipt'
                 ? 'Service Receipt Generator'
                 : adminTab === 'certificate'
@@ -649,6 +654,20 @@ export function AdminDashboardClient() {
               <Wrench className="h-4 w-4" aria-hidden="true" />
               <span>Repair Tracker</span>
             </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={staffTab === 'amc'}
+              onClick={() => setStaffTab('amc')}
+              className={`vr-pill-sweep inline-flex min-h-[44px] items-center gap-2 border-b-2 px-4 py-2 text-sm font-bold [--btn-fill:var(--color-steel-soft)] ${
+                staffTab === 'amc'
+                  ? 'border-navy-dark text-navy-dark'
+                  : 'border-transparent text-slate-600 hover:text-navy-dark'
+              }`}
+            >
+              <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+              <span>AMC Management</span>
+            </button>
           </div>
         )}
 
@@ -686,6 +705,20 @@ export function AdminDashboardClient() {
             >
               <Wrench className="h-4 w-4" aria-hidden="true" />
               <span>Repair Tracker</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={adminTab === 'amc'}
+              onClick={() => setAdminTab('amc')}
+              className={`vr-pill-sweep inline-flex min-h-[44px] items-center gap-2 border-b-2 px-4 py-2 text-sm font-bold [--btn-fill:var(--color-steel-soft)] ${
+                adminTab === 'amc'
+                  ? 'border-navy-dark text-navy-dark'
+                  : 'border-transparent text-slate-600 hover:text-navy-dark'
+              }`}
+            >
+              <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+              <span>AMC Management</span>
             </button>
             <button
               type="button"
@@ -740,6 +773,11 @@ export function AdminDashboardClient() {
         {((role === 'staff' && staffTab === 'repairs') ||
           (role === 'admin' && adminTab === 'repairs')) && (
           <RepairTrackerManagerClient role={role} userEmail={userEmail} />
+        )}
+
+        {((role === 'staff' && staffTab === 'amc') ||
+          (role === 'admin' && adminTab === 'amc')) && (
+          <AmcManagerClient role={role} userEmail={userEmail} />
         )}
 
         {role === 'admin' && adminTab === 'certificate' && <CertificateGeneratorClient />}

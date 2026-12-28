@@ -10,7 +10,7 @@ import { AMC_PLANS } from '../../data/amcPlans';
 export const metadata: Metadata = {
   title: 'AC AMC Packages in Chennai | Annual AC Maintenance from Rs. 1,599 | VR AC Technicians',
   description:
-    'Affordable residential and commercial AC AMC packages in Chennai by VR AC Technicians. Basic AMC (Rs. 1,599), Standard AMC (Rs. 2,499), and Premium AMC (Rs. 3,499) across South Chennai.',
+    'Affordable residential and commercial AC AMC packages in Chennai by VR AC Technicians. Basic AMC (Rs. 1,599), Standard AMC (Rs. 2,499), and Premium AMC (Rs. 3,999) across South Chennai.',
   alternates: {
     canonical: '/amc',
   },

@@ -401,3 +401,149 @@ export async function addFirestoreRepairUpdate(
 export async function deleteFirestoreRepair(trackingId: string): Promise<void> {
   await deleteDoc(doc(firestoreDb, 'repairs', trackingId.trim().toUpperCase()));
 }
+
+export interface AmcServiceEntry {
+  id: string;
+  date: string;
+  title: string;
+  status: 'Completed' | 'Pending';
+}
+
+export interface AmcComplaintEntry {
+  id: string;
+  date: string;
+  issue: string;
+  resolution: string;
+}
+
+export interface AmcRecord {
+  amcId: string;
+  customerName: string;
+  customerPhone: string;
+  address: string;
+  acBrand: string;
+  acCapacity: string;
+  acType: string;
+  packageName: string;
+  amountPaid: string;
+  startDate: string;
+  expiryDate: string;
+  totalServices: number;
+  maxComplaints: number;
+  services: AmcServiceEntry[];
+  complaints: AmcComplaintEntry[];
+  createdBy: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export function makeNextAmcId(existing: AmcRecord[]): string {
+  let maxNum = 0;
+  for (const item of existing) {
+    const match = item.amcId.match(/(\d+)$/);
+    if (match) {
+      const n = Number.parseInt(match[1], 10);
+      if (Number.isFinite(n) && n > maxNum) maxNum = n;
+    }
+  }
+  return `VR-AMC-${String(maxNum + 1).padStart(4, '0')}`;
+}
+
+export async function listFirestoreAmcs(): Promise<AmcRecord[]> {
+  const q = query(collection(firestoreDb, 'amc_records'), orderBy('createdAt', 'desc'));
+  const snap = await getDocs(q);
+  return snap.docs.map((d) => {
+    const data = d.data() as Partial<AmcRecord>;
+    return {
+      amcId: data.amcId || d.id,
+      customerName: data.customerName || '',
+      customerPhone: data.customerPhone || '',
+      address: data.address || '',
+      acBrand: data.acBrand || '',
+      acCapacity: data.acCapacity || '',
+      acType: data.acType || 'Split AC',
+      packageName: data.packageName || 'Standard AMC',
+      amountPaid: data.amountPaid || 'Rs. 2,499',
+      startDate: data.startDate || '',
+      expiryDate: data.expiryDate || '',
+      totalServices: typeof data.totalServices === 'number' ? data.totalServices : 3,
+      maxComplaints: typeof data.maxComplaints === 'number' ? data.maxComplaints : 6,
+      services: Array.isArray(data.services) ? data.services : [],
+      complaints: Array.isArray(data.complaints) ? data.complaints : [],
+      createdBy: data.createdBy || '',
+      createdAt: data.createdAt || '',
+      updatedAt: data.updatedAt || '',
+    };
+  });
+}
+
+export async function createFirestoreAmc(input: {
+  amcId: string;
+  customerName: string;
+  customerPhone: string;
+  address: string;
+  acBrand: string;
+  acCapacity: string;
+  acType: string;
+  packageName: string;
+  amountPaid: string;
+  startDate: string;
+  expiryDate: string;
+  totalServices: number;
+  maxComplaints: number;
+  createdBy: string;
+}): Promise<AmcRecord> {
+  const amcId = input.amcId.trim().toUpperCase();
+  const now = new Date().toISOString();
+  const record: AmcRecord = {
+    amcId,
+    customerName: input.customerName.trim().slice(0, 120),
+    customerPhone: input.customerPhone.trim().slice(0, 40),
+    address: input.address.trim().slice(0, 300),
+    acBrand: input.acBrand.trim().slice(0, 80),
+    acCapacity: input.acCapacity.trim().slice(0, 40),
+    acType: input.acType.trim().slice(0, 60),
+    packageName: input.packageName.trim().slice(0, 80),
+    amountPaid: input.amountPaid.trim().slice(0, 40),
+    startDate: input.startDate.trim().slice(0, 40),
+    expiryDate: input.expiryDate.trim().slice(0, 40),
+    totalServices: Math.max(1, Math.min(24, Math.round(input.totalServices))),
+    maxComplaints: Math.max(0, Math.min(50, Math.round(input.maxComplaints))),
+    services: [],
+    complaints: [],
+    createdBy: input.createdBy.trim().slice(0, 160) || 'Admin',
+    createdAt: now,
+    updatedAt: now,
+  };
+  await setDoc(doc(firestoreDb, 'amc_records', amcId), record);
+  return record;
+}
+
+export async function updateFirestoreAmc(
+  amcId: string,
+  patch: Partial<
+    Pick<
+      AmcRecord,
+      | 'packageName'
+      | 'amountPaid'
+      | 'startDate'
+      | 'expiryDate'
+      | 'totalServices'
+      | 'maxComplaints'
+      | 'services'
+      | 'complaints'
+    >
+  >
+): Promise<string> {
+  const cleanId = amcId.trim().toUpperCase();
+  const updatedAt = new Date().toISOString();
+  await updateDoc(doc(firestoreDb, 'amc_records', cleanId), {
+    ...patch,
+    updatedAt,
+  });
+  return updatedAt;
+}
+
+export async function deleteFirestoreAmc(amcId: string): Promise<void> {
+  await deleteDoc(doc(firestoreDb, 'amc_records', amcId.trim().toUpperCase()));
+}

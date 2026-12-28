@@ -54,6 +54,28 @@ rules_version = '2';
 //   - createdAt: string (required, ISO 8601 date string, 19..64 chars, immutable)
 //   - updatedAt: string (required, ISO 8601 date string, 19..64 chars)
 //
+// Collection: amc_records
+// Document ID: {amcId}
+// Fields:
+//   - amcId: string (required, 4..40 chars, must equal {amcId}, immutable)
+//   - customerName: string (required, 1..120 chars)
+//   - customerPhone: string (required, 8..40 chars)
+//   - address: string (required, 1..300 chars)
+//   - acBrand: string (required, 0..80 chars)
+//   - acCapacity: string (required, 0..40 chars)
+//   - acType: string (required, 0..60 chars)
+//   - packageName: string (required, 1..80 chars)
+//   - amountPaid: string (required, 1..40 chars)
+//   - startDate: string (required, 8..40 chars)
+//   - expiryDate: string (required, 8..40 chars)
+//   - totalServices: number (required, int, 1..24)
+//   - maxComplaints: number (required, int, 0..50)
+//   - services: list (required, max 50 items)
+//   - complaints: list (required, max 50 items)
+//   - createdBy: string (required, 1..160 chars)
+//   - createdAt: string (required, ISO 8601 date string, 19..64 chars, immutable)
+//   - updatedAt: string (required, ISO 8601 date string, 19..64 chars)
+//
 // ===============================================================
 
 service cloud.firestore {
@@ -162,6 +184,75 @@ service cloud.firestore {
         isValidDateString(data.updatedAt);
     }
 
+    function isValidAmcRecord(data, amcId) {
+      return hasOnlyAllowedFields([
+          'amcId', 'customerName', 'customerPhone', 'address',
+          'acBrand', 'acCapacity', 'acType', 'packageName',
+          'amountPaid', 'startDate', 'expiryDate', 'totalServices',
+          'maxComplaints', 'services', 'complaints', 'createdBy',
+          'createdAt', 'updatedAt'
+        ]) &&
+        hasRequiredFields([
+          'amcId', 'customerName', 'customerPhone', 'address',
+          'acBrand', 'acCapacity', 'acType', 'packageName',
+          'amountPaid', 'startDate', 'expiryDate', 'totalServices',
+          'maxComplaints', 'services', 'complaints', 'createdBy',
+          'createdAt', 'updatedAt'
+        ]) &&
+        amcId is string &&
+        amcId.size() >= 4 &&
+        amcId.size() <= 40 &&
+        data.amcId is string &&
+        data.amcId.size() >= 4 &&
+        data.amcId.size() <= 40 &&
+        data.amcId == amcId &&
+        data.customerName is string &&
+        data.customerName.size() >= 1 &&
+        data.customerName.size() <= 120 &&
+        data.customerPhone is string &&
+        data.customerPhone.size() >= 8 &&
+        data.customerPhone.size() <= 40 &&
+        data.address is string &&
+        data.address.size() >= 1 &&
+        data.address.size() <= 300 &&
+        data.acBrand is string &&
+        data.acBrand.size() >= 0 &&
+        data.acBrand.size() <= 80 &&
+        data.acCapacity is string &&
+        data.acCapacity.size() >= 0 &&
+        data.acCapacity.size() <= 40 &&
+        data.acType is string &&
+        data.acType.size() >= 0 &&
+        data.acType.size() <= 60 &&
+        data.packageName is string &&
+        data.packageName.size() >= 1 &&
+        data.packageName.size() <= 80 &&
+        data.amountPaid is string &&
+        data.amountPaid.size() >= 1 &&
+        data.amountPaid.size() <= 40 &&
+        data.startDate is string &&
+        data.startDate.size() >= 8 &&
+        data.startDate.size() <= 40 &&
+        data.expiryDate is string &&
+        data.expiryDate.size() >= 8 &&
+        data.expiryDate.size() <= 40 &&
+        data.totalServices is int &&
+        data.totalServices >= 1 &&
+        data.totalServices <= 24 &&
+        data.maxComplaints is int &&
+        data.maxComplaints >= 0 &&
+        data.maxComplaints <= 50 &&
+        data.services is list &&
+        data.services.size() <= 50 &&
+        data.complaints is list &&
+        data.complaints.size() <= 50 &&
+        data.createdBy is string &&
+        data.createdBy.size() >= 1 &&
+        data.createdBy.size() <= 160 &&
+        isValidDateString(data.createdAt) &&
+        isValidDateString(data.updatedAt);
+    }
+
     function isValidEnquiry(data) {
       return hasOnlyAllowedFields([
           'name', 'phone', 'email', 'service', 'locality',
@@ -194,6 +285,75 @@ service cloud.firestore {
         data.adminNotes is string &&
         data.adminNotes.size() >= 0 &&
         data.adminNotes.size() <= 2000 &&
+        isValidDateString(data.createdAt) &&
+        isValidDateString(data.updatedAt);
+    }
+
+    function isValidAmcRecord(data, amcId) {
+      return hasOnlyAllowedFields([
+          'amcId', 'customerName', 'customerPhone', 'address',
+          'acBrand', 'acCapacity', 'acType', 'packageName',
+          'amountPaid', 'startDate', 'expiryDate', 'totalServices',
+          'maxComplaints', 'services', 'complaints', 'createdBy',
+          'createdAt', 'updatedAt'
+        ]) &&
+        hasRequiredFields([
+          'amcId', 'customerName', 'customerPhone', 'address',
+          'acBrand', 'acCapacity', 'acType', 'packageName',
+          'amountPaid', 'startDate', 'expiryDate', 'totalServices',
+          'maxComplaints', 'services', 'complaints', 'createdBy',
+          'createdAt', 'updatedAt'
+        ]) &&
+        amcId is string &&
+        amcId.size() >= 4 &&
+        amcId.size() <= 40 &&
+        data.amcId is string &&
+        data.amcId.size() >= 4 &&
+        data.amcId.size() <= 40 &&
+        data.amcId == amcId &&
+        data.customerName is string &&
+        data.customerName.size() >= 1 &&
+        data.customerName.size() <= 120 &&
+        data.customerPhone is string &&
+        data.customerPhone.size() >= 8 &&
+        data.customerPhone.size() <= 40 &&
+        data.address is string &&
+        data.address.size() >= 1 &&
+        data.address.size() <= 300 &&
+        data.acBrand is string &&
+        data.acBrand.size() >= 0 &&
+        data.acBrand.size() <= 80 &&
+        data.acCapacity is string &&
+        data.acCapacity.size() >= 0 &&
+        data.acCapacity.size() <= 40 &&
+        data.acType is string &&
+        data.acType.size() >= 0 &&
+        data.acType.size() <= 60 &&
+        data.packageName is string &&
+        data.packageName.size() >= 1 &&
+        data.packageName.size() <= 80 &&
+        data.amountPaid is string &&
+        data.amountPaid.size() >= 1 &&
+        data.amountPaid.size() <= 40 &&
+        data.startDate is string &&
+        data.startDate.size() >= 8 &&
+        data.startDate.size() <= 40 &&
+        data.expiryDate is string &&
+        data.expiryDate.size() >= 8 &&
+        data.expiryDate.size() <= 40 &&
+        data.totalServices is int &&
+        data.totalServices >= 1 &&
+        data.totalServices <= 24 &&
+        data.maxComplaints is int &&
+        data.maxComplaints >= 0 &&
+        data.maxComplaints <= 50 &&
+        data.services is list &&
+        data.services.size() <= 50 &&
+        data.complaints is list &&
+        data.complaints.size() <= 50 &&
+        data.createdBy is string &&
+        data.createdBy.size() >= 1 &&
+        data.createdBy.size() <= 160 &&
         isValidDateString(data.createdAt) &&
         isValidDateString(data.updatedAt);
     }
@@ -271,6 +431,75 @@ service cloud.firestore {
         isValidDateString(data.updatedAt);
     }
 
+    function isValidAmcRecord(data, amcId) {
+      return hasOnlyAllowedFields([
+          'amcId', 'customerName', 'customerPhone', 'address',
+          'acBrand', 'acCapacity', 'acType', 'packageName',
+          'amountPaid', 'startDate', 'expiryDate', 'totalServices',
+          'maxComplaints', 'services', 'complaints', 'createdBy',
+          'createdAt', 'updatedAt'
+        ]) &&
+        hasRequiredFields([
+          'amcId', 'customerName', 'customerPhone', 'address',
+          'acBrand', 'acCapacity', 'acType', 'packageName',
+          'amountPaid', 'startDate', 'expiryDate', 'totalServices',
+          'maxComplaints', 'services', 'complaints', 'createdBy',
+          'createdAt', 'updatedAt'
+        ]) &&
+        amcId is string &&
+        amcId.size() >= 4 &&
+        amcId.size() <= 40 &&
+        data.amcId is string &&
+        data.amcId.size() >= 4 &&
+        data.amcId.size() <= 40 &&
+        data.amcId == amcId &&
+        data.customerName is string &&
+        data.customerName.size() >= 1 &&
+        data.customerName.size() <= 120 &&
+        data.customerPhone is string &&
+        data.customerPhone.size() >= 8 &&
+        data.customerPhone.size() <= 40 &&
+        data.address is string &&
+        data.address.size() >= 1 &&
+        data.address.size() <= 300 &&
+        data.acBrand is string &&
+        data.acBrand.size() >= 0 &&
+        data.acBrand.size() <= 80 &&
+        data.acCapacity is string &&
+        data.acCapacity.size() >= 0 &&
+        data.acCapacity.size() <= 40 &&
+        data.acType is string &&
+        data.acType.size() >= 0 &&
+        data.acType.size() <= 60 &&
+        data.packageName is string &&
+        data.packageName.size() >= 1 &&
+        data.packageName.size() <= 80 &&
+        data.amountPaid is string &&
+        data.amountPaid.size() >= 1 &&
+        data.amountPaid.size() <= 40 &&
+        data.startDate is string &&
+        data.startDate.size() >= 8 &&
+        data.startDate.size() <= 40 &&
+        data.expiryDate is string &&
+        data.expiryDate.size() >= 8 &&
+        data.expiryDate.size() <= 40 &&
+        data.totalServices is int &&
+        data.totalServices >= 1 &&
+        data.totalServices <= 24 &&
+        data.maxComplaints is int &&
+        data.maxComplaints >= 0 &&
+        data.maxComplaints <= 50 &&
+        data.services is list &&
+        data.services.size() <= 50 &&
+        data.complaints is list &&
+        data.complaints.size() <= 50 &&
+        data.createdBy is string &&
+        data.createdBy.size() >= 1 &&
+        data.createdBy.size() <= 160 &&
+        isValidDateString(data.createdAt) &&
+        isValidDateString(data.updatedAt);
+    }
+
     // ===============================================================
     // Collection Rules
     // ===============================================================
@@ -317,6 +546,13 @@ service cloud.firestore {
       allow update: if isStaffOrAdmin() &&
         isValidRepair(request.resource.data, trackingId) &&
         areImmutableFieldsUnchanged(['trackingId', 'createdAt']);
+      allow delete: if isAdmin();
+    }
+
+    match /amc_records/{amcId} {
+      allow read: if isStaffOrAdmin();
+      allow create: if isStaffOrAdmin() && isValidAmcRecord(request.resource.data, amcId);
+      allow update: if isStaffOrAdmin() && isValidAmcRecord(request.resource.data, amcId) && areImmutableFieldsUnchanged(['amcId', 'createdAt']);
       allow delete: if isAdmin();
     }
 
