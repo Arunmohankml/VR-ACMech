@@ -422,6 +422,7 @@ export interface AmcRecord {
   customerPhone: string;
   address: string;
   acBrand: string;
+  acSerialNumber: string;
   acCapacity: string;
   acType: string;
   packageName: string;
@@ -460,6 +461,7 @@ export async function listFirestoreAmcs(): Promise<AmcRecord[]> {
       customerPhone: data.customerPhone || '',
       address: data.address || '',
       acBrand: data.acBrand || '',
+      acSerialNumber: data.acSerialNumber || '',
       acCapacity: data.acCapacity || '',
       acType: data.acType || 'Split AC',
       packageName: data.packageName || 'Standard AMC',
@@ -483,6 +485,7 @@ export async function createFirestoreAmc(input: {
   customerPhone: string;
   address: string;
   acBrand: string;
+  acSerialNumber: string;
   acCapacity: string;
   acType: string;
   packageName: string;
@@ -501,6 +504,7 @@ export async function createFirestoreAmc(input: {
     customerPhone: input.customerPhone.trim().slice(0, 40),
     address: input.address.trim().slice(0, 300),
     acBrand: input.acBrand.trim().slice(0, 80),
+    acSerialNumber: input.acSerialNumber.trim().slice(0, 80),
     acCapacity: input.acCapacity.trim().slice(0, 40),
     acType: input.acType.trim().slice(0, 60),
     packageName: input.packageName.trim().slice(0, 80),

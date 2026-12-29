@@ -62,6 +62,7 @@ rules_version = '2';
 //   - customerPhone: string (required, 8..40 chars)
 //   - address: string (required, 1..300 chars)
 //   - acBrand: string (required, 0..80 chars)
+//   - acSerialNumber: string (optional, 0..80 chars)
 //   - acCapacity: string (required, 0..40 chars)
 //   - acType: string (required, 0..60 chars)
 //   - packageName: string (required, 1..80 chars)
@@ -187,7 +188,7 @@ service cloud.firestore {
     function isValidAmcRecord(data, amcId) {
       return hasOnlyAllowedFields([
           'amcId', 'customerName', 'customerPhone', 'address',
-          'acBrand', 'acCapacity', 'acType', 'packageName',
+          'acBrand', 'acCapacity', 'acType', 'packageName', 'acSerialNumber',
           'amountPaid', 'startDate', 'expiryDate', 'totalServices',
           'maxComplaints', 'services', 'complaints', 'createdBy',
           'createdAt', 'updatedAt'
@@ -218,6 +219,8 @@ service cloud.firestore {
         data.acBrand is string &&
         data.acBrand.size() >= 0 &&
         data.acBrand.size() <= 80 &&
+        (!('acSerialNumber' in data) ||
+          (data.acSerialNumber is string && data.acSerialNumber.size() <= 80)) &&
         data.acCapacity is string &&
         data.acCapacity.size() >= 0 &&
         data.acCapacity.size() <= 40 &&
@@ -292,7 +295,7 @@ service cloud.firestore {
     function isValidAmcRecord(data, amcId) {
       return hasOnlyAllowedFields([
           'amcId', 'customerName', 'customerPhone', 'address',
-          'acBrand', 'acCapacity', 'acType', 'packageName',
+          'acBrand', 'acCapacity', 'acType', 'packageName', 'acSerialNumber',
           'amountPaid', 'startDate', 'expiryDate', 'totalServices',
           'maxComplaints', 'services', 'complaints', 'createdBy',
           'createdAt', 'updatedAt'
@@ -323,6 +326,8 @@ service cloud.firestore {
         data.acBrand is string &&
         data.acBrand.size() >= 0 &&
         data.acBrand.size() <= 80 &&
+        (!('acSerialNumber' in data) ||
+          (data.acSerialNumber is string && data.acSerialNumber.size() <= 80)) &&
         data.acCapacity is string &&
         data.acCapacity.size() >= 0 &&
         data.acCapacity.size() <= 40 &&
@@ -434,7 +439,7 @@ service cloud.firestore {
     function isValidAmcRecord(data, amcId) {
       return hasOnlyAllowedFields([
           'amcId', 'customerName', 'customerPhone', 'address',
-          'acBrand', 'acCapacity', 'acType', 'packageName',
+          'acBrand', 'acCapacity', 'acType', 'packageName', 'acSerialNumber',
           'amountPaid', 'startDate', 'expiryDate', 'totalServices',
           'maxComplaints', 'services', 'complaints', 'createdBy',
           'createdAt', 'updatedAt'
@@ -465,6 +470,8 @@ service cloud.firestore {
         data.acBrand is string &&
         data.acBrand.size() >= 0 &&
         data.acBrand.size() <= 80 &&
+        (!('acSerialNumber' in data) ||
+          (data.acSerialNumber is string && data.acSerialNumber.size() <= 80)) &&
         data.acCapacity is string &&
         data.acCapacity.size() >= 0 &&
         data.acCapacity.size() <= 40 &&

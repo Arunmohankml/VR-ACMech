@@ -78,6 +78,7 @@ function buildAmcWhatsAppCardHref(item: AmcRecord): string {
       `AMC ID: *${item.amcId}*\n` +
       `Customer: ${item.customerName}\n` +
       `AC Details: ${[item.acBrand, item.acCapacity, item.acType].filter(Boolean).join(' · ')}\n` +
+      (item.acSerialNumber ? `AC Serial Number: ${item.acSerialNumber}\n` : '') +
       `Package: *${item.packageName}* (${item.amountPaid})\n` +
       `Start Date: ${formatDisplayDate(item.startDate)}\n` +
       `Expiry Date: ${formatDisplayDate(item.expiryDate)}\n` +
@@ -136,6 +137,7 @@ function printAmcReceiptAndCard(item: AmcRecord) {
             <div class="box"><div class="label">Mobile Number</div><div class="val">${item.customerPhone}</div></div>
             <div class="box"><div class="label">Address</div><div class="val">${item.address}</div></div>
             <div class="box"><div class="label">AC Unit</div><div class="val">${[item.acBrand, item.acCapacity, item.acType].filter(Boolean).join(' · ')}</div></div>
+            ${item.acSerialNumber ? `<div class="box"><div class="label">AC Serial Number</div><div class="val">${item.acSerialNumber}</div></div>` : ''}
             <div class="box"><div class="label">AMC Package</div><div class="val">${item.packageName}</div></div>
             <div class="box"><div class="label">Amount Paid</div><div class="val">${item.amountPaid}</div></div>
             <div class="box"><div class="label">Start Date</div><div class="val">${formatDisplayDate(item.startDate)}</div></div>
@@ -178,6 +180,7 @@ export function AmcManagerClient({ role, userEmail }: AmcManagerClientProps) {
   const [customerPhone, setCustomerPhone] = useState('');
   const [address, setAddress] = useState('');
   const [acBrand, setAcBrand] = useState('');
+  const [acSerialNumber, setAcSerialNumber] = useState('');
   const [acCapacity, setAcCapacity] = useState('1.5 Ton');
   const [acType, setAcType] = useState('Split AC');
   const [packageName, setPackageName] = useState('Standard AMC');
@@ -247,6 +250,7 @@ export function AmcManagerClient({ role, userEmail }: AmcManagerClientProps) {
         customerPhone,
         address,
         acBrand,
+        acSerialNumber,
         acCapacity,
         acType,
         packageName,
@@ -265,6 +269,7 @@ export function AmcManagerClient({ role, userEmail }: AmcManagerClientProps) {
       setCustomerPhone('');
       setAddress('');
       setAcBrand('');
+      setAcSerialNumber('');
     } catch {
       setError('Could not register AMC record in Firestore.');
     } finally {
@@ -559,6 +564,20 @@ export function AmcManagerClient({ role, userEmail }: AmcManagerClientProps) {
               />
             </div>
             <div>
+              <label htmlFor="amc-serial" className="mb-1 block text-sm font-semibold text-navy-dark">
+                AC Serial Number
+              </label>
+              <input
+                id="amc-serial"
+                type="text"
+                maxLength={80}
+                placeholder="Enter AC serial number"
+                value={acSerialNumber}
+                onChange={(e) => setAcSerialNumber(e.target.value)}
+                className="site-input !min-h-[42px]"
+              />
+            </div>
+            <div>
               <label htmlFor="amc-cap" className="mb-1 block text-sm font-semibold text-navy-dark">
                 AC Capacity
               </label>
@@ -805,7 +824,7 @@ export function AmcManagerClient({ role, userEmail }: AmcManagerClientProps) {
                       </div>
                       <p className="mt-1 text-sm text-slate-700">
                         {[item.acBrand, item.acCapacity, item.acType].filter(Boolean).join(' · ')} ·{' '}
-                        {item.address}
+                        {item.address}{item.acSerialNumber ? ` · Serial: ${item.acSerialNumber}` : ''}
                       </p>
                       <p className="mt-0.5 text-xs text-slate-500">
                         Mobile: {item.customerPhone} · Services: {completedServices}/
